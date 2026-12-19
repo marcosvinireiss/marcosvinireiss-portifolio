@@ -131,6 +131,6 @@ thumb:
   desktop: /uploads/verto-capa.png
   mobile: /uploads/verto-capa-mobile.png
 links:
-  liveUrl: https://verto-lp.vercel.app/
+  liveUrl: https://vertobrasil.vercel.app
 gallery: []
 ---
