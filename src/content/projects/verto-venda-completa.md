@@ -6,9 +6,9 @@ client: Gustavo Castroide
 apresentacao:
   subtitle: Uma landing page para transformar presença digital em oportunidades
     comerciais.
-  description: Página comercial desenvolvida para apresentar a metodologia da
+  description: "Página comercial desenvolvida para apresentar a metodologia da
     Verto, fortalecer seu posicionamento e captar novos clientes por meio do
-    WhatsApp.
+    WhatsApp. "
 presentation:
   title: Verto | Venda Completa
   subtitle: A landing page turning digital presence into business opportunities.
