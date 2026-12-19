@@ -83,13 +83,13 @@ doc/
 Clone o repositório:
 
 ```bash
-git clone https://github.com/marcosreiss/portfolio-marcosreiss-astro.git
+git clone https://github.com/marcosreiss/marcosvinireiss-portifolio.git
 ```
 
 Entre no diretório:
 
 ```bash
-cd portfolio-marcosreiss-astro
+cd marcosvinireiss-portifolio
 ```
 
 Instale as dependências:

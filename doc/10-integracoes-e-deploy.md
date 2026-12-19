@@ -4,7 +4,7 @@
 
 Repositório GitHub:
 
-https://github.com/marcosreiss/portfolio-marcosreiss-astro
+https://github.com/marcosreiss/marcosvinireiss-portifolio
 
 Branch principal: `main`.
 
