@@ -1,5 +1,5 @@
 ---
-title: "Inflow Connect "
+title: "Inflow Connect"
 kind: detailed
 category: landing-page
 apresentacao:
@@ -65,7 +65,7 @@ highlight:
       interest into contact opportunities.
     metrics: []
 status: live
-featured: true
+featured: false
 published: true
 stack:
   - Next.js

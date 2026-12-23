@@ -132,7 +132,7 @@ highlight:
       - label: Monthly registrations
         value: "+10"
 status: live
-featured: false
+featured: true
 published: true
 stack:
   - Next.js

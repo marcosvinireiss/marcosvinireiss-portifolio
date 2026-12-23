@@ -1,5 +1,5 @@
 ---
-title: "Sindjus-MA "
+title: "Sindjus-MA"
 kind: detailed
 category: institutional-site
 client: Sindjus-MA
@@ -7,8 +7,8 @@ apresentacao:
   subtitle: Site institucional com gestão de conteúdo independente.
   description: >
     Plataforma digital para centralizar sua comunicação institucional e dar
-    autonomia total  à sua equipe para publicar notícias e editar páginas. Une
-    identidade visual profissional  e estrutura pronta para escalar conforme a
+    autonomia total à sua equipe para publicar notícias e editar páginas. Une
+    identidade visual profissional e estrutura pronta para escalar conforme a
     sua organização cresce.
 presentation:
   title: Sindjus-MA
@@ -46,42 +46,28 @@ caseStudy:
       funcionalidades sem exigir a reconstrução do site.
     features:
       - >
-        Gestão independente de páginas institucionais, permitindo organizar e
-        atualizar conteúdos conforme as necessidades de comunicação do
-        sindicato.
+        Criação e edição de páginas institucionais pela própria equipe.
       - >
-        Publicação de notícias pelo painel administrativo, mantendo a equipe
-        responsável pela atualização frequente do site.
+        Publicação de notícias pelo painel administrativo.
       - >
-        Gerenciamento das informações das diretorias, incluindo atualização de
-        fotografias e dados de seus integrantes.
+        Atualização das informações e fotografias das diretorias.
       - >
-        Organização de documentos e informações institucionais para facilitar o
-        acesso dos visitantes.
+        Organização de documentos e informações para facilitar o acesso dos
+        visitantes.
       - >
-        Estrutura de navegação integrada às páginas e conteúdos, facilitando a
-        organização das informações do sindicato.
-      - >
-        Gerenciamento de conteúdos de diferentes áreas do site por meio de um
-        único ambiente administrativo.
+        Um único ambiente para administrar o conteúdo das diferentes áreas do
+        site.
     results:
       - >
-        Média de aproximadamente 3 notícias publicadas por semana pela própria
-        equipe do sindicato.
+        Cerca de 3 notícias publicadas por semana pela própria equipe do
+        sindicato.
       - >
-        Conteúdos do site integralmente gerenciáveis pelo painel administrativo,
-        sem necessidade de alterações diretamente no código para atualizações
-        editoriais.
+        Atualizações editoriais feitas pelo painel, sem alterar o código.
       - >
-        Fotografias dos integrantes de todas as diretorias atualizadas,
-        facilitando a manutenção das informações institucionais.
+        Menos dependência de intervenção técnica nas tarefas do dia a dia.
       - >
-        Maior autonomia da equipe na manutenção da presença digital, reduzindo a
-        dependência de intervenções técnicas para tarefas editoriais do dia a
-        dia.
-      - >
-        Plataforma em evolução contínua, com suporte técnico e planejamento de
-        novas funcionalidades conforme as demandas do sindicato.
+        Plataforma em evolução contínua, com suporte e novas funcionalidades
+        conforme a demanda.
     role: >
       Responsável pelo desenvolvimento de praticamente toda a solução,
       abrangendo a implementação do frontend, integração com o sistema de
@@ -103,27 +89,14 @@ caseStudy:
       novos componentes e funcionalidades progressivamente.
     challenges:
       - >
-        Permitir a criação de diferentes páginas sem desenvolver uma
-        implementação exclusiva para cada uma. A solução utiliza rotas dinâmicas
-        por slug e composição de páginas por componentes configurados no CMS.
+        Criar diferentes páginas sem desenvolver cada uma do zero. A solução usa
+        rotas dinâmicas e composição por componentes configurados no CMS.
       - >
-        Manter a consistência visual mesmo com diferentes combinações de
-        conteúdo. Foi estabelecido um conjunto de componentes reutilizáveis e
-        padrões visuais compartilhados.
-      - >
-        Garantir a integração entre conteúdos, imagens e relações do CMS e suas
-        respectivas apresentações no frontend. Para isso, foram estruturadas
-        consultas específicas e uma configuração centralizada de carregamento de
-        dados.
+        Manter a consistência visual com combinações diferentes de conteúdo, por
+        meio de componentes reutilizáveis e padrões compartilhados.
       - >
         Modernizar a plataforma sem interromper as páginas existentes. A
-        migração foi organizada de forma gradual, permitindo a convivência entre
-        páginas antigas e dinâmicas.
-      - >
-        Preparar a solução para novas demandas sem comprometer as
-        funcionalidades existentes. A arquitetura prioriza componentes
-        independentes, tipagem explícita e reutilização de estruturas
-        compartilhadas.
+        migração foi gradual, com páginas antigas e dinâmicas convivendo.
   en:
     context: >
       SINDJUS-MA needed a digital presence capable of supporting its
@@ -146,39 +119,25 @@ caseStudy:
       without requiring the website to be rebuilt.
     features:
       - >
-        Independent institutional page management, allowing content to be
-        organized and updated according to the union's communication needs.
+        Institutional pages created and edited by the organization's own team.
       - >
-        News publishing through the administrative panel, keeping the team
-        responsible for regular website updates.
+        News publishing through the administrative panel.
       - >
-        Executive board information management, including updates to member
-        photographs and details.
+        Updates to executive board details and photographs.
       - >
-        Organization of institutional documents and information to make them
-        easier for visitors to access.
+        Organized documents and information that visitors can easily access.
       - >
-        Integrated navigation across pages and content, improving the
-        organization of institutional information.
-      - >
-        Management of content across different website sections through a single
-        administrative environment.
+        A single environment to manage content across the website.
     results:
       - >
-        Approximately 3 news articles published per week by the union's own team.
+        Around 3 news articles published per week by the union's own team.
       - >
-        All website content manageable through the administrative panel, without
-        requiring direct code changes for editorial updates.
+        Editorial updates made through the panel, with no code changes.
       - >
-        Photographs of members across all executive boards updated, making
-        institutional information easier to maintain.
+        Less reliance on technical help for everyday tasks.
       - >
-        Greater autonomy for the team in maintaining its digital presence,
-        reducing the need for technical intervention in everyday editorial
-        tasks.
-      - >
-        An evolving platform supported by ongoing technical assistance and
-        future feature planning based on the union's needs.
+        A platform that keeps evolving, with support and new features as needs
+        arise.
     role: >
       Responsible for developing practically the entire solution, including
       frontend implementation, CMS integration, functionality development and
@@ -199,24 +158,14 @@ caseStudy:
       features to be introduced progressively.
     challenges:
       - >
-        Enabling different pages to be created without developing a dedicated
-        implementation for each one. The solution uses slug-based dynamic routes
-        and page composition through CMS-configured components.
+        Creating different pages without building each one from scratch. The
+        solution uses dynamic routes and CMS-configured components.
       - >
-        Maintaining visual consistency across different content combinations.
-        Reusable components and shared visual standards were established.
-      - >
-        Ensuring proper integration between CMS content, images and
-        relationships and their frontend presentation. This required structured
-        queries and centralized data-loading configuration.
+        Keeping visual consistency across content combinations through reusable
+        components and shared standards.
       - >
         Modernizing the platform without disrupting existing pages. Migration
-        was organized incrementally, allowing legacy and dynamic pages to
-        coexist.
-      - >
-        Preparing the solution for future requirements without compromising
-        existing functionality. The architecture prioritizes independent
-        components, explicit typing and reusable shared structures.
+        was incremental, with legacy and dynamic pages coexisting.
 highlight:
   pt:
     outcome: >

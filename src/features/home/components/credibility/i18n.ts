@@ -44,7 +44,7 @@ export const credibilityCopy: Record<Lang, CredibilityCopy> = {
       {
         question: "E se eu precisar de ajuda depois da entrega?",
         answer:
-          "Todo projeto tem 30 dias de suporte gratuito, direto no WhatsApp com resposta em menos de meia hora. Na Gestão Treinamento meu cliente já é mais idoso, desenvolvi um painel simples, sob medida, para gerenciar professores, cursos e categorias. Treinei o uso depois da entrega e, até hoje, quando surge uma dúvida, ele chama e eu resolvo. Se o você quiser continuidade, existe plano mensal de suporte ou proposta para melhorias pontuais.",
+          "Todo projeto tem 30 dias de suporte gratuito, direto no WhatsApp com resposta em menos de meia hora. Na Gestão Treinamento meu cliente já é mais idoso, desenvolvi um painel simples, sob medida, para gerenciar professores, cursos e categorias. Treinei o uso depois da entrega e, até hoje, quando surge uma dúvida, ele chama e eu resolvo. Se você quiser continuidade, existe plano mensal de suporte ou proposta para melhorias pontuais.",
         proof: {
           project: "Gestão Treinamento",
           launch: "2024-10-16",

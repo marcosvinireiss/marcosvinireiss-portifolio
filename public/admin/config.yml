@@ -53,6 +53,14 @@ collections:
           hint: "Projetos com o mesmo cliente aparecem juntos na Home (ex.: Sindjus-MA e CONJUSMA).",
         }
 
+      - {
+          label: "Cliente em inglês",
+          name: "clientEn",
+          widget: "string",
+          required: false,
+          hint: "Preencha só quando o nome precisar de tradução.",
+        }
+
       - label: "Apresentação em português"
         name: "apresentacao"
         widget: "object"

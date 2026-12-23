@@ -1,5 +1,5 @@
 ---
-title: "Jardim di Berlim "
+title: "Jardim di Berlim"
 kind: detailed
 category: web-system
 client: Appia Engenharia
@@ -42,51 +42,32 @@ caseStudy:
       acompanhar a operação.
     features:
       - >
-        Landing page comercial com apresentação do empreendimento, localização,
-        diferenciais, infraestrutura e áreas de lazer.
+        Landing page com apresentação do empreendimento, localização,
+        diferenciais e áreas de lazer.
       - >
-        Mapa interativo com 171 lotes, permitindo visualizar disponibilidade,
-        reservas e vendas.
+        Mapa interativo com 171 lotes, mostrando disponibilidade, reservas e
+        vendas.
       - >
-        Cadastro e aprovação de imobiliárias parceiras, organizando o acesso à
-        operação comercial.
+        Cadastro e aprovação de imobiliárias parceiras, com três perfis de
+        acesso.
       - >
-        Gestão de três perfis de acesso, com permissões adequadas às diferentes
-        responsabilidades do sistema.
+        Cadastro de interessados e solicitação de reservas pelas imobiliárias,
+        com aprovação da administração.
       - >
-        Cadastro de leads pelas imobiliárias, permitindo registrar interessados
-        e relacioná-los aos lotes.
-      - >
-        Solicitação de reservas pelas imobiliárias, com aprovação dos
-        administradores antes da confirmação.
-      - >
-        Gerenciamento de reservas e vendas para acompanhar a situação comercial
-        de cada terreno.
-      - >
-        Dashboard financeiro com indicadores de vendas, reservas, VGV, receita
-        mensal e ticket médio.
-      - >
-        Relatórios comerciais com rankings de imobiliárias, distribuição de
-        pagamentos e desempenho por quadra.
+        Painel com indicadores de vendas, VGV, receita mensal, ticket médio e
+        ranking de imobiliárias.
     results:
       - >
-        Centralização do controle de lotes, imobiliárias, interessados e
-        negociações em um único sistema.
+        Lotes, imobiliárias, interessados e negociações controlados em um único
+        sistema.
       - >
-        Fluxo estruturado de cadastro de interessados e solicitação de reservas,
-        com aprovação administrativa.
+        Reservas passam pela aprovação da administração antes de serem
+        confirmadas.
       - >
-        Visualização consolidada da disponibilidade dos terrenos, facilitando o
-        acompanhamento da situação comercial.
+        Situação comercial de cada terreno visível em um só mapa.
       - >
-        Maior organização do relacionamento com imobiliárias parceiras e do
-        registro de potenciais compradores.
-      - >
-        Indicadores comerciais e financeiros reunidos em um dashboard,
-        facilitando a análise da operação.
-      - >
-        Presença digital estruturada para apresentar o empreendimento e
-        direcionar interessados ao processo comercial.
+        Um endereço próprio para apresentar o empreendimento e direcionar
+        interessados ao processo de venda.
     role: >
       Atuação no desenvolvimento frontend e backend da solução, incluindo a
       landing page, o sistema de gestão comercial, a implementação das
@@ -107,30 +88,14 @@ caseStudy:
       funcionalidades sem concentrar toda a lógica comercial no frontend.
     challenges:
       - >
-        Representar a disponibilidade de 171 lotes de forma visual e
-        compreensível. Foi implementado um mapa dinâmico que relaciona cada
-        terreno à sua situação comercial.
+        Representar a disponibilidade de 171 lotes de forma clara. Um mapa
+        dinâmico relaciona cada terreno à sua situação comercial.
       - >
-        Organizar o acesso de diferentes participantes da operação. A solução
-        contempla três perfis, considerando suas responsabilidades e
-        necessidades de acesso.
+        Organizar o fluxo entre imobiliárias e administração. Cada perfil acessa
+        o que precisa, e toda reserva passa por aprovação antes da confirmação.
       - >
-        Estruturar o fluxo comercial entre imobiliárias e administradores. O
-        processo permite cadastrar interessados, solicitar reservas e submeter
-        as solicitações à aprovação administrativa.
-      - >
-        Integrar o cadastro de interessados ao processo de reserva e venda. As
-        operações foram estruturadas para relacionar leads, lotes e seus
-        respectivos estados.
-      - >
-        Consolidar informações comerciais e financeiras provenientes de
-        diferentes operações. Foram criados endpoints específicos para reunir
-        indicadores e disponibilizá-los em um dashboard.
-      - >
-        Criar uma experiência de apresentação compatível com o posicionamento
-        premium do empreendimento. A landing page utiliza uma narrativa visual,
-        imagens imersivas e transições para conduzir o visitante pelos
-        diferenciais do projeto.
+        Apresentar o empreendimento com o posicionamento premium da marca. A
+        landing page usa narrativa visual, imagens imersivas e transições.
   en:
     context: >
       Appia Engenharia needed to structure the sales operation for Jardim di
@@ -155,51 +120,30 @@ caseStudy:
       and financial indicators to support operational monitoring.
     features:
       - >
-        Promotional landing page showcasing the development, location, features,
-        infrastructure and leisure facilities.
+        Landing page presenting the development, its location, features and
+        leisure facilities.
       - >
-        Interactive map with 171 lots, displaying availability, reservations and
-        completed sales.
+        Interactive map with 171 lots, showing availability, reservations and
+        sales.
       - >
-        Partner agency registration and approval, organizing access to the sales
-        operation.
+        Partner agency registration and approval, with three access roles.
       - >
-        Three access roles with permissions tailored to different system
-        responsibilities.
+        Lead registration and reservation requests by agencies, approved by
+        administrators.
       - >
-        Lead registration by real estate agencies, connecting potential buyers
-        to specific lots.
-      - >
-        Reservation requests submitted by agencies and reviewed by
-        administrators before confirmation.
-      - >
-        Reservation and sales management to track the commercial status of each
-        lot.
-      - >
-        Financial dashboard with sales, reservations, GDV, monthly revenue and
-        average ticket indicators.
-      - >
-        Commercial reports featuring agency rankings, payment distribution and
-        performance by block.
+        Dashboard with sales, GDV, monthly revenue, average ticket and agency
+        ranking.
     results:
       - >
-        Centralized management of lots, agencies, leads and sales opportunities
-        in one system.
+        Lots, agencies, leads and sales opportunities managed in a single
+        system.
       - >
-        Structured lead registration and reservation request workflow with
-        administrative approval.
+        Reservations are approved by administrators before being confirmed.
       - >
-        Consolidated visibility into land availability, making commercial status
-        easier to monitor.
+        The commercial status of every lot visible on a single map.
       - >
-        Better organization of partner agency relationships and potential
-        customer records.
-      - >
-        Commercial and financial indicators brought together in a dashboard to
-        support operational analysis.
-      - >
-        A structured digital presence to showcase the development and guide
-        potential buyers toward the sales process.
+        A dedicated website to present the development and guide buyers into the
+        sales process.
     role: >
       Contributed to frontend and backend development, including the landing
       page, sales management system, feature implementation, frontend and API
@@ -218,29 +162,16 @@ caseStudy:
       to evolve without concentrating all business logic in the frontend.
     challenges:
       - >
-        Representing the availability of 171 lots in a clear visual format. A
-        dynamic map was implemented to associate each lot with its commercial
-        status.
+        Representing the availability of 171 lots clearly. A dynamic map links
+        each lot to its commercial status.
       - >
-        Organizing access for different participants in the sales operation. The
-        solution supports three roles based on their responsibilities and access
-        needs.
+        Organizing the workflow between agencies and administrators. Each role
+        accesses what it needs, and every reservation is approved before
+        confirmation.
       - >
-        Structuring the workflow between agencies and administrators. The
-        process allows agencies to register leads, request reservations and
-        submit requests for administrative approval.
-      - >
-        Connecting lead registration to the reservation and sales process.
-        Operations were structured to associate leads, lots and their respective
-        statuses.
-      - >
-        Consolidating commercial and financial information from different
-        operations. Dedicated API endpoints were created to aggregate indicators
-        for the dashboard.
-      - >
-        Creating a presentation experience consistent with the development's
-        premium positioning. The landing page combines visual storytelling,
-        immersive imagery and transitions to guide visitors through the project.
+        Presenting the development in line with the brand's premium positioning.
+        The landing page uses visual storytelling, immersive imagery and
+        transitions.
 highlight:
   pt:
     outcome: >
@@ -273,7 +204,7 @@ thumb:
   desktop: /uploads/jdb-capa.png
   mobile: /uploads/jdb-capa-mobile.png
 links:
-  liveUrl: https://jardimdiberlim.com.br
+  liveUrl: https://jardimdiberlim.vercel.app/
 gallery:
   - src: /uploads/jdb-home-manifesto.png
     title: "Narrativa e posicionamento do empreendimento"

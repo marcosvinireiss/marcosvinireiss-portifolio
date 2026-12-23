@@ -59,7 +59,8 @@ caseStudy:
         estratégias de aquisição.
       - Garantir responsividade, consistência visual e fluidez na navegação.
     results:
-      - Site institucional publicado e utilizado oficialmente pela MIDAS.
+      - Site institucional entregue em 30 dias, utilizado oficialmente pela MIDAS
+        e atualizado depois, já em produção.
       - Presença digital estruturada para apresentar o portfólio de serviços e
         soluções da empresa.
       - Canal de aquisição comercial por meio de formulário e WhatsApp.
@@ -109,7 +110,8 @@ caseStudy:
         strategies.
       - Ensuring responsiveness, visual consistency and smooth navigation.
     results:
-      - Institutional website published and officially used by MIDAS.
+      - Institutional website delivered in 30 days, officially used by MIDAS and
+        updated afterwards, already in production.
       - Digital presence structured to showcase the company's services and
         solutions portfolio.
       - Commercial acquisition channels through the contact form and WhatsApp.
@@ -139,7 +141,7 @@ stack:
   - Google Search Console
   - Vercel
 startDate: 17-06-2025
-launchDate: 02-08-2025
+launchDate: 15-07-2025
 thumb:
   desktop: /uploads/midas-hero-section.png
   mobile: /uploads/midas-capa-mobile.png

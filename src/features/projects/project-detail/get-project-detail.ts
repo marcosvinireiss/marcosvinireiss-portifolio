@@ -88,7 +88,7 @@ export async function getProjectDetail(entry: Project, lang: ProjectLang) {
     highlight,
     category: data.category,
     status: data.status,
-    client: data.client,
+    client: lang === "en" ? (data.clientEn ?? data.client) : data.client,
     stack: data.stack,
     launchDate: date?.replaceAll("-", "/"),
     isoDate,

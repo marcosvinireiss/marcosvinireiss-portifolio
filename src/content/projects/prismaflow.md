@@ -2,7 +2,8 @@
 title: PrismaFlow
 kind: detailed
 category: saas-platform
-client: Empresa Pessoal
+client: Produto próprio
+clientEn: Own product
 apresentacao:
   subtitle: Plataforma SaaS de gestão e vendas para óticas independentes.
   description: >
@@ -37,45 +38,30 @@ caseStudy:
       automáticos de receitas vencidas e cobranças do dia.
     features:
       - >
-        Ficha clínica inteligente com matriz OD/OE e cálculo automático de grau
-        de perto pela adição.
+        Ficha clínica com matriz OD/OE e cálculo automático do grau de perto
+        pela adição.
       - >
-        Frente de caixa e vendas com vínculo direto entre cliente, receita,
-        armação, lente e serviços ópticos.
+        Vendas no balcão ligando cliente, receita, armação, lentes e serviços,
+        com controle de estoque.
       - >
-        Crediário próprio com parcelamento flexível, controle de inadimplência e
-        geração de carnê personalizado em A4.
+        Crediário próprio com parcelamento, controle de inadimplência e carnê em
+        A4.
       - >
-        Painel diário de ação rápida com alertas de parcelas a vencer, despesas,
-        aniversariantes e receitas vencidas.
+        Painel diário com parcelas a vencer, despesas, aniversariantes e
+        receitas vencidas.
       - >
-        Catálogo completo de produtos, marcas e serviços com movimentação e
-        rastreio de estoque em tempo real.
-      - >
-        Contas a pagar e receber com indicadores financeiros claros para
-        acompanhamento de margem e saldo diário.
-      - >
-        Arquitetura multi-empresa e multi-filial com ambientes isolados para
-        cada operação.
-      - >
-        Controle de acesso granular por perfil (RBAC) e trilha de auditoria para
-        rastreabilidade de alterações.
+        Várias empresas e filiais com dados isolados e acesso definido por
+        perfil.
     results:
       - >
-        Duas óticas reais operando diariamente em produção com ambientes
-        totalmente isolados.
+        Duas óticas reais operando em produção, com ambientes isolados.
       - >
-        Mais de 7.500 clientes e históricos migrados de sistemas legados com
-        integridade referencial preservada.
+        Mais de 7.500 clientes e históricos migrados de sistemas antigos,
+        preservando os vínculos.
       - >
-        Eliminação de controles paralelos em papel e redução drástica no tempo
-        de atendimento e fechamento de caixa.
+        Vendas, parcelas e caixa registrados no mesmo sistema.
       - >
-        Aumento na recorrência de vendas por meio de alertas automáticos de
-        vencimento de receitas.
-      - >
-        Base SaaS pronta para escalar novos clientes com baixo custo de
-        infraestrutura e manutenção.
+        Alertas de receitas vencidas para apoiar o retorno dos clientes.
     role: >
       Arquiteto e desenvolvedor responsável por 100% do ciclo do produto, da
       concepção e modelagem de dados ao deploy em produção. Liderei a engenharia
@@ -92,25 +78,15 @@ caseStudy:
       manutenção escalável.
     challenges:
       - >
-        Garantir isolamento total entre diferentes empresas na mesma
-        infraestrutura. Implementei arquitetura multi-tenant com escopo
-        obrigatório por tenant em todas as camadas de consulta e escrita.
+        Isolar os dados de cada empresa e filial na mesma infraestrutura, com
+        escopo obrigatório nas consultas e permissões por perfil.
       - >
-        Suportar óticas com múltiplas unidades e equipes distintas. Modelei uma
-        estrutura multi-branch vinculada ao RBAC para restringir dados e ações
-        conforme a filial e o cargo do usuário.
+        Migrar milhares de registros de bancos antigos sem perder vínculos entre
+        clientes, receitas e vendas, com mapeamento entre chaves antigas e
+        novas.
       - >
-        Migrar milhares de registros de bancos desktop antigos sem perder
-        vínculos. Desenvolvi pipelines de ETL com mapeamento de chaves antigas e
-        novas preservando todas as relações entre clientes, receitas e vendas.
-      - >
-        Manter consistência financeira entre vendas, parcelas e fluxo de caixa.
-        Estruturei serviços transacionais desacoplados para garantir precisão
-        contábil e rastreabilidade via auditoria.
-      - >
-        Entregar profundidade funcional sem poluir a interface. Projetei fluxos
-        guiados e telas responsivas focadas em velocidade operacional no
-        atendimento.
+        Entregar muitas funções sem poluir a interface, com fluxos guiados
+        pensados para o ritmo do balcão.
   en:
     context: >
       Independent optical shops are often stuck between error-prone manual
@@ -130,44 +106,31 @@ caseStudy:
       and expiring prescriptions.
     features:
       - >
-        Smart clinical prescription matrix (OD/OS) with automatic reading power
-        calculation from addition values.
+        Clinical prescription matrix (OD/OS) with automatic reading power
+        calculation.
       - >
-        Point-of-sale workflow linking customers, prescriptions, frames, lenses,
-        and custom optical services.
+        Point of sale linking customer, prescription, frame, lenses and
+        services, with inventory tracking.
       - >
-        In-house installment management with flexible terms, delinquency
-        tracking, and branded A4 payment booklets.
+        In-house installments with delinquency tracking and printable A4
+        booklets.
       - >
-        Actionable daily overview highlighting due installments, scheduled
-        expenses, birthdays, and expired prescriptions.
-      - |
-        Product, brand, and service catalog with real-time inventory tracking.
-      - >
-        Accounts payable and receivable with clear financial indicators for
-        daily cash flow monitoring.
-      - >
-        Multi-tenant and multi-branch architecture providing isolated
-        environments for every business.
-      - >
-        Role-based access control (RBAC) and operation audit logs for full data
-        traceability.
-    results:
-      - >
-        Two real optical businesses running daily operations in production on
-        isolated environments.
-      - >
-        Over 7,500 customer records and histories migrated from legacy systems
-        with full referential integrity.
-      - >
-        Elimination of parallel paper tracking and faster counter checkout and
-        daily cash reconciliation.
-      - >
-        Higher repeat sales driven by automated alerts for expiring customer
+        Daily overview of due installments, expenses, birthdays and expired
         prescriptions.
       - >
-        Scalable SaaS foundation ready to onboard new businesses with lean
-        infrastructure overhead.
+        Multiple businesses and branches with isolated data and role-based
+        access.
+    results:
+      - >
+        Two real optical businesses running in production, on isolated
+        environments.
+      - >
+        Over 7,500 customer records and histories migrated from legacy systems,
+        with relationships preserved.
+      - >
+        Sales, installments and cash flow recorded in one system.
+      - >
+        Expired prescription alerts to support customer follow-up.
     role: >
       End-to-end product architect and sole developer, taking PrismaFlow from
       initial domain modeling to production deployment. Led backend and frontend
@@ -183,24 +146,14 @@ caseStudy:
       clean maintainability.
     challenges:
       - >
-        Enforcing strict data isolation across multiple businesses on shared
-        infrastructure. Implemented tenant-scoped data access across all service
-        and repository layers.
+        Isolating each business and branch on shared infrastructure, with
+        mandatory data scoping and role-based permissions.
       - >
-        Supporting multi-location optical chains with distinct staff roles.
-        Designed a multi-branch model integrated with RBAC to restrict
-        visibility and actions by branch and role.
+        Migrating thousands of legacy records without breaking links between
+        customers, prescriptions and sales, using old-to-new key mapping.
       - >
-        Migrating thousands of legacy desktop records without breaking data
-        relationships. Built custom ETL scripts with old-to-new key mapping to
-        preserve links across customers, prescriptions, and sales.
-      - >
-        Maintaining financial accuracy across sales, installments, and cash
-        entries. Engineered transactional domain services backed by operation
-        audit logs.
-      - >
-        Delivering rich business capabilities without UI clutter. Designed
-        guided, mobile-first workflows optimized for speed at the sales counter.
+        Offering many capabilities without UI clutter, through guided flows
+        built for the pace of the sales counter.
 highlight:
   pt:
     outcome: >

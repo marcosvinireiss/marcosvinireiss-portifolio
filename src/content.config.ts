@@ -56,6 +56,7 @@ const projects = defineCollection({
         ])
         .default("other"),
       client: z.string().optional(),
+      clientEn: z.string().optional(),
 
       // Conteúdo principal em português.
       apresentacao: z.object({
