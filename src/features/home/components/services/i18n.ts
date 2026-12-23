@@ -74,7 +74,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "Jardim di Berlim",
-          link: "/projects/jardim-di-berlim",
+          link: "/projetos/jardim-di-berlim",
           text: "corretores, administração e investidores no mesmo sistema, com mapa de 171 lotes.",
         },
         cta: {
@@ -106,7 +106,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "Midas",
-          link: "/projects/midas-desenvolvimento",
+          link: "/projetos/midas-desenvolvimento",
           text: "site institucional de alto padrão, entregue em 30 dias.",
         },
         cta: {
@@ -137,7 +137,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "PrismaFlow",
-          link: "/projects/prismaflow",
+          link: "/projetos/prismaflow",
           text: "a API de um sistema de gestão para óticas, com várias lojas no mesmo sistema, cada uma com seus próprios dados.",
         },
         cta: {
