@@ -81,6 +81,11 @@ const closingLink = buildContactLink(copy.closing.message);
           >
             {/* Coluna visual: mockup 1:1 + controles da lente */}
             <div class="svc-figure flex w-full flex-col self-center">
+              {/* Até a largura de tablet a categoria vira o título acima da peça */}
+              <p class="m-0 mb-5 font-heading text-xl font-medium leading-tight tracking-tight text-primary-text sm:text-2xl lg:hidden">
+                {service.label}
+              </p>
+
               <div class="svc-piece svc-stage w-full self-center">
                 <div class="svc-layers" data-layers>
                   <div
@@ -130,14 +135,14 @@ const closingLink = buildContactLink(copy.closing.message);
             {/* Coluna editorial de texto */}
             <div class="relative flex flex-col self-center pt-7 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border-strong after:absolute after:-top-1 after:left-0 after:size-2 after:rounded-full after:bg-primary-text lg:pt-0 lg:before:hidden lg:after:hidden">
               {/* Numeração e categoria */}
-              <p class="m-0 font-mono text-xs font-medium uppercase tracking-[0.08em] text-primary-text sm:text-[0.8rem]">
+              <p class="m-0 hidden font-mono text-[0.8rem] font-medium uppercase tracking-[0.08em] text-primary-text lg:block">
                 {service.label}
               </p>
 
               {/* Título principal do serviço com mais destaque */}
               <h3
                 id={`svc-${service.id}`}
-                class="mt-3 max-w-2xl font-heading text-2xl font-semibold leading-[1.14] tracking-[-0.03em] text-foreground sm:text-[1.85rem] lg:text-[2.15rem]"
+                class="max-w-2xl font-heading text-2xl font-semibold leading-[1.14] tracking-[-0.03em] text-foreground sm:text-[1.85rem] lg:mt-3 lg:text-[2.15rem]"
               >
                 {service.headline}
               </h3>
@@ -190,31 +195,6 @@ const closingLink = buildContactLink(copy.closing.message);
                 {": "}
                 {service.proof.text}
               </p>
-
-              {/* Prazo e preço */}
-              {service.pricing.type === "tiers" ? (
-                <dl class="mt-7 mb-0 max-w-2xl font-mono text-xs tracking-[0.02em] text-muted">
-                  {service.pricing.tiers.map((tier) => (
-                    <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-dashed border-border-strong py-2.5 first:border-t">
-                      <dt class="m-0 text-foreground">{tier.name}</dt>
-                      <dd class="m-0">
-                        {tier.time} ·{" "}
-                        <b class="font-semibold text-primary-text">
-                          {tier.price}
-                        </b>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : (
-                <p class="mt-7 mb-0 flex max-w-2xl items-center gap-2.5 border-y border-dashed border-border-strong py-2.5 font-mono text-xs tracking-[0.02em] text-muted">
-                  <span
-                    class="size-1.5 shrink-0 rounded-full bg-primary-text"
-                    aria-hidden="true"
-                  />
-                  {service.pricing.text}
-                </p>
-              )}
 
               {/* CTA por serviço */}
               <a

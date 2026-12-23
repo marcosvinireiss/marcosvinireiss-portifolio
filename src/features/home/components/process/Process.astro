@@ -150,10 +150,9 @@ const mobileCtaLink = buildContactLink(
         return (
           <details
             name="process-options"
-            open={option.id === initialId}
             class="process-accordion-item group border-b border-border-strong"
           >
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-8 py-6 transition-colors hover:bg-surface/40 [&::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-8 px-5 py-6 transition-colors hover:bg-surface/40 [&::-webkit-details-marker]:hidden">
               <div class="flex items-baseline gap-5">
                 <span class="font-mono text-xs text-primary-text">
                   {String(optIndex + 1).padStart(2, "0")}
@@ -190,7 +189,7 @@ const mobileCtaLink = buildContactLink(
             </summary>
 
             {/* Conteúdo expandido do accordion */}
-            <div class="pb-10 pt-2">
+            <div class="px-5 pb-10 pt-2">
               <p class="m-0 max-w-[60ch] text-[0.85rem] leading-[1.7] text-muted">
                 {option.note}
               </p>
@@ -201,7 +200,7 @@ const mobileCtaLink = buildContactLink(
                 aria-label={copy.stepsLabel}
               >
                 {option.steps.map((step, index) => (
-                  <li class="process-desktop-step relative flex h-full min-w-0 flex-col pr-7 last:pr-0">
+                  <li class="process-desktop-step relative row-span-4 grid min-w-0 grid-rows-subgrid pr-7 last:pr-0">
                     <div
                       class="mb-6 grid size-7 shrink-0 place-items-center border border-border-strong bg-background font-mono text-[0.65rem] text-primary-text"
                       aria-hidden="true"
@@ -217,7 +216,7 @@ const mobileCtaLink = buildContactLink(
                       {step.description}
                     </p>
 
-                    <div class="mt-auto border-t border-border pt-4">
+                    <div class="border-t border-border pt-4">
                       <span class="font-mono text-[0.65rem] uppercase tracking-[0.04em] text-primary-text">
                         {copy.deliveryLabel}
                       </span>
@@ -252,7 +251,7 @@ const mobileCtaLink = buildContactLink(
     </div>
 
     <!-- Acordos adicionais (pagamento e alterações) -->
-    <div class="mt-12 grid gap-x-10 border-t border-border lg:grid-cols-2">
+    <div class="mt-12 grid gap-x-10 border-t border-border lg:grid-cols-2 lg:items-start">
       {copy.agreements.map((agreement) => (
         <details class="process-accordion-item min-w-0 border-b border-border">
           <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[0.9rem] font-medium text-foreground [&::-webkit-details-marker]:hidden">

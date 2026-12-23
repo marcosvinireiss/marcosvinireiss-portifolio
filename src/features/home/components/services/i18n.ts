@@ -1,10 +1,6 @@
 export type Lang = "pt" | "en";
 export type ServiceId = "systems" | "sites" | "apis";
 
-export type Pricing =
-  | { type: "custom"; text: string }
-  | { type: "tiers"; tiers: { name: string; time: string; price: string }[] };
-
 export type Service = {
   id: ServiceId;
   piece: 1 | 2 | 3;
@@ -18,7 +14,6 @@ export type Service = {
     link: string;
     text: string;
   };
-  pricing: Pricing;
   cta: { label: string; message: string };
   pieceLabel: { outside: string; inside: string };
 };
@@ -82,16 +77,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           link: "/projects/jardim-di-berlim",
           text: "corretores, administração e investidores no mesmo sistema, com mapa de 171 lotes.",
         },
-        pricing: {
-          type: "tiers",
-          tiers: [
-            {
-              name: "Sistemas web personalizados (conforme complexidade)",
-              time: "a partir de 30 dias",
-              price: "R$ 1.500",
-            },
-          ],
-        },
         cta: {
           label: "Conversar sobre sistemas",
           message:
@@ -124,21 +109,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           link: "/projects/midas-desenvolvimento",
           text: "site institucional de alto padrão, entregue em 30 dias.",
         },
-        pricing: {
-          type: "tiers",
-          tiers: [
-            {
-              name: "Landing page",
-              time: "a partir de 7 dias",
-              price: "R$ 400",
-            },
-            {
-              name: "Site institucional",
-              time: "a partir de 15 dias",
-              price: "R$ 800",
-            },
-          ],
-        },
         cta: {
           label: "Conversar sobre meu site",
           message:
@@ -170,7 +140,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           link: "/projects/prismaflow",
           text: "a API de um sistema de gestão para óticas, com várias lojas no mesmo sistema, cada uma com seus próprios dados.",
         },
-        pricing: { type: "custom", text: "Conforme a complexidade" },
         cta: {
           label: "Conversar sobre integrações",
           message:
@@ -227,16 +196,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           link: "/en/projects/jardim-di-berlim",
           text: "brokers, admins and investors in the same system, with a map of 171 lots.",
         },
-        pricing: {
-          type: "tiers",
-          tiers: [
-            {
-              name: "Custom web systems (based on complexity)",
-              time: "from 30 days",
-              price: "R$ 1,500",
-            },
-          ],
-        },
         cta: {
           label: "Talk about systems",
           message:
@@ -270,13 +229,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           link: "/en/projects/midas-desenvolvimento",
           text: "high-standard corporate website, delivered in 30 days.",
         },
-        pricing: {
-          type: "tiers",
-          tiers: [
-            { name: "Landing page", time: "from 7 days", price: "R$ 400" },
-            { name: "Corporate site", time: "from 15 days", price: "R$ 800" },
-          ],
-        },
         cta: {
           label: "Talk about my website",
           message:
@@ -307,7 +259,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           link: "/en/projects/prismaflow",
           text: "the API behind a management system for optical shops, with many stores in one system, each with its own data.",
         },
-        pricing: { type: "custom", text: "Depends on complexity" },
         cta: {
           label: "Talk about integrations",
           message:
