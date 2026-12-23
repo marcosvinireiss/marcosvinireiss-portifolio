@@ -4,6 +4,8 @@
 
 ## CMS
 
+Existem dois CMS, o de produção e o local, cada um com o próprio `config.yml`. Os campos são os mesmos nos dois; só o backend muda.
+
 | Painel | Configuração | Grava em |
 |---|---|---|
 | `/admin/` (produção) | `public/admin/config.yml` (`turbo-github`, branch `main`) | GitHub |
