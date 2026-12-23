@@ -40,7 +40,7 @@
     "favicon": "/uploads/favicon.png",
     "logoLight": "/uploads/logo-tema-claro.png",
     "logoDark": "/uploads/logo-tema-escuro.png",
-    "defaultOgImage": "/uploads/open-graph.png"
+    "defaultOgImage": "/og-image.png"
   },
   "seo": {
     "siteTitle": "Marcos Reis — Desenvolvedor Full Stack",
