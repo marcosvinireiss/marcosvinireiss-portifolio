@@ -14,6 +14,7 @@
 | `src/i18n/utils.ts` | Idiomas suportados e detecção pela URL |
 | `src/lib/` | Busca de projetos e depoimentos, datas (`date.ts`) e scroll suave (`lenis.ts`, desligado com movimento reduzido) |
 | `src/styles/global.css` | Tokens de tema e estilos globais |
+| `src/styles/mock-theme.css` | Cores dos mocks, usadas pelo hero (`.mock-theme`) e por serviços (`.svc-stage`) |
 | `public/` | Painéis do CMS, uploads, ícones e `site.webmanifest` |
 
 Imports usam o alias `@/` (`src/`).
@@ -33,6 +34,10 @@ Os textos de interface ficam no `i18n.ts` da seção ou no próprio componente. 
 ## Home
 
 A ordem das seções está em `src/pages/index.astro` e `src/pages/en/index.astro`. Os projetos exibidos são a lista fixa `targetIds` em `components/sections/projects/Projects.astro`.
+
+No hero, `HeroMock.astro` aparece a partir de `lg` e `HeroFlow.astro` abaixo disso; os textos dos dois ficam em `hero/i18n.ts`.
+
+O botão do WhatsApp vira uma barra no rodapé no celular e some enquanto um `[data-primary-cta]` ou o footer estão na tela.
 
 ## SEO e ícones
 

@@ -22,37 +22,3 @@
   );
 mask-image: radial-gradient(ellipse 60% 60% at 70% 45%, black, transparent);
 }
-
-.hv-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  animation: hv-blob 18s ease-in-out infinite alternate;
-}
-
-.hv-blob--a {
-  width: 34rem;
-  height: 34rem;
-  right: -6rem;
-  top: -8rem;
-  background: var(--primary);
-  opacity: 0.22;
-}
-
-.hv-blob--b {
-  width: 26rem;
-  height: 26rem;
-  right: 18%;
-  bottom: -10rem;
-  background: var(--accent);
-  opacity: 0.14;
-  animation-duration: 22s;
-  animation-delay: -6s;
-}
-
-@keyframes hv-blob {
-  to {
-    translate: -4rem 3rem;
-    scale: 1.15;
-  }
-}

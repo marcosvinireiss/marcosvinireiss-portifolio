@@ -29,7 +29,7 @@ O tema segue o sistema até o visitante escolher; os dois temas têm a mesma qua
 
 ## Movimento
 
-Moderado e com propósito. CSS antes de JavaScript, sem biblioteca externa de animação. Cada seção mantém as próprias animações. Respeitar `prefers-reduced-motion` e nunca esconder conteúdo essencial à espera de script.
+Moderado e com propósito. CSS antes de JavaScript, sem biblioteca externa de animação. Cada seção mantém as próprias animações. Respeitar `prefers-reduced-motion` e nunca esconder conteúdo essencial à espera de script. Exceção: no hero, selo, descrição e botões entram junto com a digitação da segunda frase, com liberação automática se o script falhar.
 
 ## Acessibilidade
 

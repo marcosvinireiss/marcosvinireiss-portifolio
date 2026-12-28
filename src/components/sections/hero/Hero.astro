@@ -1,6 +1,7 @@
 ---
 // src/components/sections/hero/Hero.astro
 
+import "@/styles/mock-theme.css";
 import "@/components/sections/hero/hero.css";
 
 import { siteSettings } from "@/data/site-settings";
@@ -11,48 +12,13 @@ import Badge from "@/components/ui/Badge.astro";
 import Button from "@/components/ui/Button.astro";
 
 import HeroMock from "@/components/sections/hero/HeroMock.astro";
+import HeroFlow from "@/components/sections/hero/HeroFlow.astro";
+import { heroCopy } from "@/components/sections/hero/i18n";
 import { ArrowUpRight } from "lucide-react";
 
 const lang = getLangFromUrl(Astro.url);
 
-const content = {
-  "pt-br": {
-    eyebrow: "DESENVOLVIMENTO FULL STACK · SOLUÇÕES DIGITAIS",
-    title: "Seu negócio precisa de mais do que um site.",
-    highlight: "Precisa da solução certa.",
-    description:
-      "Desenvolvo sistemas web, sites e experiências digitais sob medida para empresas e empreendedores que querem organizar processos, fortalecer sua presença digital e tirar novos projetos do papel.",
-    contact: "Conversar sobre meu projeto",
-    projects: "Explorar projetos",
-    portfolio: "PORTFÓLIO",
-    location: "BRASIL · SÃO LUÍS, MA",
-    whatsappMessage:
-      "Olá! Encontrei seu portfólio e gostaria de conversar sobre um projeto.",
-    availability: {
-      available: "Disponível para projetos",
-      upcoming: "Disponível em breve",
-      unavailable: "Indisponível no momento",
-    },
-  },
-  en: {
-    eyebrow: "FULL STACK DEVELOPMENT · DIGITAL SOLUTIONS",
-    title: "Your business needs more than a website.",
-    highlight: "It needs the right solution.",
-    description:
-      "I build custom web systems, websites, and digital experiences for businesses and entrepreneurs looking to streamline processes, strengthen their digital presence, and bring new projects to life.",
-    contact: "Let's discuss your project",
-    projects: "Explore projects",
-    portfolio: "PORTFOLIO",
-    location: "BRAZIL · SÃO LUÍS, MA",
-    whatsappMessage:
-      "Hello! I found your portfolio and would like to discuss a project.",
-    availability: {
-      available: "Available for projects",
-      upcoming: "Available soon",
-      unavailable: "Currently unavailable",
-    },
-  },
-}[lang === "en" ? "en" : "pt-br"];
+const content = heroCopy[lang];
 
 const { personal, contact, availability } = siteSettings;
 
@@ -75,37 +41,30 @@ const availabilityVariants = {
 const showAvailability = availability.showBadge;
 const availabilityMessage = availability.message;
 
-// Título "digitado": cada letra recebe seu tempo (c).
-// Pausa de 2 ticks entre palavras e 6 extras antes da linha destacada.
+// Só a frase de destaque é "digitada": cada letra recebe seu tempo (c),
+// com pausa de 2 ticks entre palavras. A primeira frase já nasce visível.
 let tick = 0;
 
-const tokenize = (text: string, endPause: number) => {
-  const words = text.trim().split(/\s+/);
-
-  return words.map((word, idx) => {
-    const items = [...word].map((ch) => ({ ch, c: tick++ }));
-    tick += idx === words.length - 1 ? endPause : 2;
-    return items;
+const highlightWords = content.highlight
+  .trim()
+  .split(/\s+/)
+  .map((word) => {
+    const letters = [...word].map((ch) => ({ ch, c: tick++ }));
+    tick += 2;
+    return letters;
   });
-};
-
-const titleWords = tokenize(content.title, 6);
-const highlightWords = tokenize(content.highlight, 0);
-const totalTicks = tick;
+const totalTicks = tick - 2;
 const fullTitle = `${content.title} ${content.highlight}`;
 ---
 
 <section
   id="inicio"
   class:list={[
-    "relative z-10 flex min-h-screen items-start overflow-x-clip",
+    "relative z-10 flex items-start overflow-x-clip lg:min-h-screen",
     "py-5 sm:py-24 lg:py-0",
   ]}
 >
-  <div class="hv-bg" aria-hidden="true">
-    <!-- <span class="hv-blob hv-blob--a"></span>
-    <span class="hv-blob hv-blob--b"></span> -->
-  </div>
+  <div class="hv-bg" aria-hidden="true"></div>
 
   <Container
     size="wide"
@@ -113,11 +72,6 @@ const fullTitle = `${content.title} ${content.highlight}`;
   >
     <!-- Coluna do texto -->
     <div data-hero-copy class="relative z-2 lg:max-w-170">
-      <!-- <Eyebrow className="hv-first mb-7 text-primary-text">
-        <span class="size-2 shrink-0 rounded-full bg-primary" />
-        {content.eyebrow}
-      </Eyebrow> -->
-
       <!-- Disponibilidade -->
       {showAvailability && (
         <div
@@ -141,29 +95,16 @@ const fullTitle = `${content.title} ${content.highlight}`;
         data-state="idle"
         class:list={[
           "hv-typing m-0 font-heading font-semibold",
-          "text-[4rem] md:text-[4.5rem] lg:text-[clamp(2.5rem,3.8vw,5rem)] leading-[1.1]",
-          "leading-[1.04] tracking-[-.065em]",
+          "text-[clamp(2.25rem,10.5vw,2.75rem)] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[clamp(2.5rem,3.8vw,5rem)]",
+          "leading-[1.04] tracking-[-.055em] text-balance",
           "text-foreground",
         ]}
       >
         <span class="sr-only">{fullTitle}</span>
 
-        <span aria-hidden="true">
-          {titleWords.map((word, i) => (
-            <>
-              <span class="hv-word">
-                {word.map(({ ch, c }) => (
-                  <span class="hv-ch" data-c={c}>
-                    {ch}
-                  </span>
-                ))}
-              </span>
-              {i < titleWords.length - 1 && " "}
-            </>
-          ))}
-        </span>
+        <span class="block" aria-hidden="true">{content.title}</span>
 
-        <span class="block text-primary-text" aria-hidden="true">
+        <span class="mt-2 block text-[1.15em] text-primary-text sm:mt-0 sm:text-[1em]" aria-hidden="true">
           {highlightWords.map((word, i) => (
             <>
               <span class="hv-word">
@@ -182,17 +123,19 @@ const fullTitle = `${content.title} ${content.highlight}`;
 
       <!-- descrição -->
       <p
-        class="hv-after mt-7 max-w-130 text-base leading-[1.8] text-muted sm:text-lg"
+        class="hv-after mt-4 max-w-130 text-base leading-[1.6] text-muted sm:mt-7 sm:text-lg sm:leading-[1.8]"
         style="--k:0"
       >
-        {content.description}
+        <span class="sm:hidden">{content.descriptionShort}</span>
+        <span class="max-sm:hidden">{content.description}</span>
       </p>
 
       <!-- CTA Buttons -->
       <div
-        class="hv-after mt-8 flex flex-wrap gap-3 max-sm:flex-col"
+        class="hv-after mt-5 flex flex-wrap gap-3 max-sm:flex-col max-sm:gap-1 sm:mt-8"
         style="--k:2"
       >
+        <div data-primary-cta class="max-sm:w-full">
         <Button
           href={contactHref}
           variant="accent"
@@ -203,16 +146,21 @@ const fullTitle = `${content.title} ${content.highlight}`;
           {content.contact}
           <ArrowUpRight class:list={"ml-2 h-4 w-4"} aria-hidden="true" />
         </Button>
+        </div>
 
         <Button
           href="/#projetos"
           variant="secondary"
           size="lg"
-          className="hv-sec max-sm:w-full"
+          className="hv-sec max-sm:min-h-11 max-sm:w-full max-sm:border-transparent max-sm:py-2"
         >
           {content.projects}
           <span aria-hidden="true">↓</span>
         </Button>
+      </div>
+
+      <div class="mt-6 lg:hidden">
+        <HeroFlow />
       </div>
 
       <!-- Nome e Cargo -->
@@ -227,7 +175,7 @@ const fullTitle = `${content.title} ${content.highlight}`;
     </div>
 
     <!-- Coluna do mock -->
-    <div class="mx-auto w-full min-w-0 lg:mx-0 hidden lg:block">
+    <div class="hidden w-full min-w-0 lg:block">
       <HeroMock />
     </div>
   </Container>

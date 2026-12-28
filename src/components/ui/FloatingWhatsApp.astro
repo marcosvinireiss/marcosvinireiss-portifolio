@@ -14,13 +14,15 @@ const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 
 const defaults = {
   pt: {
-    label: "Conversar com Marcos pelo WhatsApp",
+    label: "Conversar pelo WhatsApp com Marcos",
+    cta: "Conversar pelo WhatsApp",
     message:
       "Olá, Marcos! Vi seu portfólio e gostaria de conversar sobre um projeto.",
     hint: "Vamos conversar?",
   },
   en: {
-    label: "Chat with Marcos on WhatsApp",
+    label: "Chat on WhatsApp with Marcos",
+    cta: "Chat on WhatsApp",
     message:
       "Hi Marcos! I saw your portfolio and would like to discuss a project.",
     hint: "Let's talk?",
@@ -77,6 +79,8 @@ const safeDelay =
           fill="currentColor"
         />
       </svg>
+
+      <span class="floating-whatsapp-text">{defaults.cta}</span>
     </a>
   )
 }
@@ -131,6 +135,10 @@ const safeDelay =
     height: 1.75rem;
   }
 
+  .floating-whatsapp-text {
+    display: none;
+  }
+
   .floating-whatsapp:hover,
   .floating-whatsapp:focus-visible {
     border-color: var(--primary-hover);
@@ -176,10 +184,32 @@ const safeDelay =
     }
   }
 
+  /* Celular: barra no rodapé da tela, no lugar do círculo que cobria o texto. */
   @media (max-width: 639px) {
     .floating-whatsapp {
-      --floating-whatsapp-gap: 1rem;
-      --floating-whatsapp-size: 3.25rem;
+      right: max(1rem, env(safe-area-inset-right, 0px));
+      bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+      left: max(1rem, env(safe-area-inset-left, 0px));
+
+      display: flex;
+      width: auto;
+      height: 3.25rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border-radius: 0.25rem;
+
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .floating-whatsapp svg {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+
+    .floating-whatsapp-text {
+      display: inline;
     }
 
     .floating-whatsapp-hint {
@@ -207,11 +237,15 @@ const safeDelay =
 <script>
   // src/components/ui/FloatingWhatsApp.astro — comportamento
 
+  // Aparece depois do atraso e some enquanto um botão principal
+  // ([data-primary-cta]) ou o rodapé estiverem na tela.
   let timers: number[] = [];
+  let observer: IntersectionObserver | undefined;
 
   function clearFloatingWhatsAppTimers() {
     timers.forEach((timer) => window.clearTimeout(timer));
     timers = [];
+    observer?.disconnect();
   }
 
   function initFloatingWhatsApp() {
@@ -220,19 +254,37 @@ const safeDelay =
     document
       .querySelectorAll<HTMLAnchorElement>("[data-floating-whatsapp]")
       .forEach((link) => {
-        link.hidden = true;
+        const targets = document.querySelectorAll(
+          "[data-primary-cta], body > footer",
+        );
+        const onScreen = new Set<Element>();
+        let waited = false;
+
+        const update = () => {
+          link.hidden = !waited || onScreen.size > 0;
+        };
+
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) onScreen.add(entry.target);
+            else onScreen.delete(entry.target);
+          });
+          update();
+        });
+        targets.forEach((target) => observer?.observe(target));
 
         const rawDelay = Number(link.dataset.delay);
         const delay =
           Number.isFinite(rawDelay) && rawDelay >= 0 ? rawDelay : 5000;
 
-        const timer = window.setTimeout(() => {
-          if (link.isConnected) {
-            link.hidden = false;
-          }
-        }, delay);
+        link.hidden = true;
 
-        timers.push(timer);
+        timers.push(
+          window.setTimeout(() => {
+            waited = true;
+            if (link.isConnected) update();
+          }, delay),
+        );
       });
   }
 

@@ -1,0 +1,76 @@
+---
+// src/components/sections/hero/HeroFlow.astro
+// Versão do celular e tablet: a mesma história, na vertical e com texto legível.
+
+import { heroCopy } from "./i18n";
+import { getLangFromUrl } from "@/i18n/utils";
+
+const { flow } = heroCopy[getLangFromUrl(Astro.url)];
+---
+
+<div data-hero-flow class="mock-theme hm w-full max-w-md" role="img" aria-label={flow.label}>
+  <div aria-hidden="true">
+    <p class="m-0 mb-2 font-mono text-[.7rem] uppercase tracking-[.06em] text-muted">{flow.inboxTitle}</p>
+
+    <ul class="m-0 flex list-none flex-col gap-2 p-0">
+      {flow.items.map((item, i) => (
+        <li
+          class:list={[
+            "hm-msg hm-card w-fit max-w-[85%] rounded-2xl rounded-tl-none px-3 py-2 text-sm text-(--hm-text)",
+            i === 1 && "self-end",
+          ]}
+          style={`--i:${i}`}
+        >
+          {item.message}
+        </li>
+      ))}
+    </ul>
+
+    <div class="hm-arrow py-2 text-center text-xl text-primary-text">↓</div>
+
+    <section class="hm-card rounded-2xl p-4">
+      <header class="flex items-center justify-between border-b border-(--hm-line) pb-2">
+        <p class="m-0 text-base font-semibold text-(--hm-text)">{flow.boardTitle}</p>
+        <span class="rounded-full bg-(--hm-primary-soft) px-2.5 py-0.5 text-xs text-(--hm-primary-text)">
+          {flow.boardHint}
+        </span>
+      </header>
+
+      <ul class="m-0 list-none p-0">
+        {flow.items.map((item, i) => (
+          <li class="hm-row flex items-center justify-between gap-3 border-b border-(--hm-line) py-3" style={`--i:${i}`}>
+            <span class="min-w-0">
+              <strong class="block text-sm font-medium text-(--hm-text)">{item.result}</strong>
+              <span class="block text-xs text-(--hm-muted)">{item.detail}</span>
+            </span>
+            <span class="hm-status shrink-0 rounded-full px-2.5 py-1 text-xs font-medium" data-tone={item.tone}>
+              {item.status}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <p class="m-0 pt-2 text-xs text-(--hm-muted)">{flow.boardFooter}</p>
+    </section>
+  </div>
+</div>
+
+<script>
+  // Segura a animação até o elemento aparecer na tela.
+  const flow = document.querySelector<HTMLElement>("[data-hero-flow]");
+
+  if (flow && "IntersectionObserver" in window) {
+    flow.dataset.play = "false";
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        flow.dataset.play = "true";
+        observer.disconnect();
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(flow);
+  }
+</script>

@@ -1,8 +1,9 @@
-/* src/components/sections/hero/styles/mock-theme.css */
+/* src/styles/mock-theme.css
+   Tema compartilhado pelos mocks (.mock-theme) e pelas peças de serviços (.svc-stage). */
 
 /* Site claro -> mock escuro | Site escuro -> mock claro */
 
-.hero-mock,
+.mock-theme,
 .svc-stage {
   /* Superfícies com maior separação de profundidade */
   --hm-panel: #131720;
@@ -38,7 +39,7 @@
   --hm-glow: #6384ff4d;
 }
 
-.dark .hero-mock,
+.dark .mock-theme,
 .dark .svc-stage {
   /* Superfícies com maior separação entre papel e elevação */
   --hm-panel: #ffffff;
@@ -76,7 +77,7 @@
 
 /* Fallback sem JS: preferência do sistema */
 @media (prefers-color-scheme: dark) {
-  :root:not(.light):not(.dark) .hero-mock,
+  :root:not(.light):not(.dark) .mock-theme,
   :root:not(.light):not(.dark) .svc-stage {
     --hm-panel: #ffffff;
     --hm-surface: #f2efe7;
