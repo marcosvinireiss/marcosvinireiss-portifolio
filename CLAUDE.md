@@ -2,6 +2,8 @@
 
 Site estático em Astro, pt-br e en, publicado em https://marcosvinireiss.vercel.app.
 
+Astro 7, TypeScript, Tailwind CSS 4, React 19, Decap CMS e Vercel. Node `>=22.23.4`.
+
 ## Comportamento
 
 - Pergunta se responde no chat.
@@ -34,6 +36,7 @@ Ao mudar o código, atualizar o doc correspondente: curto, só o que existe, sem
 - Nada de segredos no Git nem em `public/` ou `site-settings.json`.
 - Não editar `dist/`, `.astro/`, `.vercel/` nem `node_modules/`.
 - Publicar somente depoimentos e métricas reais.
+- Operações destrutivas (apagar conteúdo, `git reset`, `git clean`) só a pedido.
 
 ## Idioma
 
