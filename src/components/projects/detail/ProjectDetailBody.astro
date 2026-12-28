@@ -1,0 +1,107 @@
+---
+// src/components/projects/detail/ProjectDetailBody.astro
+import type { ProjectLang } from "@/lib/get-project-detail";
+import ProjectCoverAndHighlight from "./ProjectCoverAndHighlight.astro";
+import ProjectFeaturesAndResults from "./ProjectFeaturesAndResults.astro";
+import ProjectMediaGallery from "./ProjectMediaGallery.astro";
+import ProjectNarrative from "./ProjectNarrative.astro";
+import ProjectTechnicalDetails from "./ProjectTechnicalDetails.astro";
+
+interface Metric {
+  label: string;
+  value: string;
+}
+
+interface GalleryImage {
+  src: string;
+  alt?: string;
+  title?: string;
+  description?: string;
+}
+
+interface Props {
+  lang: ProjectLang;
+  title: string;
+  coverSrc?: string;
+  coverAlt: string;
+  mobileSrc?: string;
+  highlight?: {
+    outcome?: string;
+    metrics: Metric[];
+  };
+  caseStudy: {
+    context?: string;
+    challenge?: string;
+    solution?: string;
+    features: (string | undefined)[];
+    results: (string | undefined)[];
+    role?: string;
+    architecture?: string;
+    challenges: (string | undefined)[];
+  };
+  images: GalleryImage[];
+  video?: {
+    src?: string;
+    poster?: string;
+  };
+  stack: string[];
+  liveUrl?: string;
+}
+
+const {
+  lang,
+  title,
+  coverSrc,
+  coverAlt,
+  mobileSrc,
+  highlight,
+  caseStudy,
+  images,
+  video,
+  stack,
+  liveUrl
+} = Astro.props;
+---
+
+<ProjectCoverAndHighlight
+  lang={lang}
+  coverSrc={coverSrc}
+  coverAlt={coverAlt}
+  mobileSrc={mobileSrc}
+  highlight={highlight}
+/>
+
+<ProjectNarrative
+  lang={lang}
+  context={caseStudy.context}
+  challenge={caseStudy.challenge}
+  solution={caseStudy.solution}
+/>
+
+<ProjectFeaturesAndResults
+  lang={lang}
+  variant="features"
+  items={caseStudy.features}
+/>
+
+<ProjectMediaGallery
+  lang={lang}
+  title={title}
+  images={images}
+  video={video}
+  liveUrl={liveUrl}
+/>
+
+<ProjectFeaturesAndResults
+  lang={lang}
+  variant="results"
+  items={caseStudy.results}
+/>
+
+<ProjectTechnicalDetails
+  lang={lang}
+  role={caseStudy.role}
+  architecture={caseStudy.architecture}
+  challenges={caseStudy.challenges}
+  stack={stack}
+/>

@@ -4,7 +4,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ProjectDetail from "@/features/projects/project-detail/ProjectDetail.astro";
+import ProjectDetail from "@/components/projects/detail/ProjectDetail.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection(
@@ -30,6 +30,10 @@ const description =
   project.data.apresentacao.subtitle;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  alternateUrl={`/en/projects/${project.id}/`}
+>
   <ProjectDetail project={project} lang="pt" />
 </BaseLayout>

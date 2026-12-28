@@ -1,0 +1,435 @@
+---
+// src/components/sections/services/Services.astro
+
+import "./services.css";
+
+import { ArrowUpRight, Search } from "lucide-react";
+
+import { getLangFromUrl } from "@/i18n/utils";
+
+import Button from "@/components/ui/Button.astro";
+import Container from "@/components/ui/Container.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+
+import { servicesCopy } from "./i18n";
+import { buildContactLink } from "./contact";
+import {
+  Piece1Inside,
+  Piece1Outside,
+  Piece2Inside,
+  Piece2Outside,
+  Piece3Inside,
+  Piece3Outside,
+} from "./pieces";
+
+const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
+const copy = servicesCopy[lang];
+
+const pieces = {
+  1: { Outside: Piece1Outside, Inside: Piece1Inside },
+  2: { Outside: Piece2Outside, Inside: Piece2Inside },
+  3: { Outside: Piece3Outside, Inside: Piece3Inside },
+} as const;
+
+const outsideVariants = {
+  1: "mockup",
+  2: "mockup",
+  3: "mockup",
+} as const;
+
+const closingLink = buildContactLink(copy.closing.message);
+---
+
+<section
+  id="servicos"
+  aria-labelledby="services-title"
+  class="svc relative pt-24 sm:pt-28 lg:pt-40"
+>
+  <Container size="wide">
+    <!-- Cabeçalho: título à esquerda, descrição à direita, alinhados pela base -->
+    <header class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+      <div class="lg:col-span-7">
+        <Eyebrow className="mb-5 text-primary-text sm:mb-6">
+          {copy.eyebrow}
+        </Eyebrow>
+
+        <h2
+          id="services-title"
+          class="m-0 font-heading text-[clamp(2.15rem,4.5vw,3.75rem)] font-semibold leading-[1.06] tracking-tighter text-foreground"
+        >
+          {copy.title}
+        </h2>
+      </div>
+
+      <p class="m-0 max-w-md text-base leading-[1.8] text-muted sm:text-lg lg:col-span-4 lg:col-start-9">
+        {copy.description}
+      </p>
+    </header>
+
+    <!-- Bancada: mobile empilhado, desktop em linhas editoriais -->
+    <div class="mt-16 grid gap-20 lg:mt-24 lg:gap-0">
+      {copy.services.map((service) => {
+        const { Outside, Inside } = pieces[service.piece];
+        const outsideVariant = outsideVariants[service.piece];
+        const link = buildContactLink(service.cta.message);
+
+        return (
+          <article
+            class="svc-col flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-center lg:gap-x-[clamp(3rem,6.5vw,6.5rem)] lg:border-t lg:border-border-strong lg:py-16 lg:last:border-b"
+            data-service={service.id}
+            aria-labelledby={`svc-${service.id}`}
+          >
+            {/* Coluna visual: mockup 1:1 + controles da lente */}
+            <div class="svc-figure flex w-full flex-col self-center">
+              {/* Até a largura de tablet a categoria vira o título acima da peça */}
+              <p class="m-0 mb-5 font-heading text-xl font-medium leading-tight tracking-tight text-primary-text sm:text-2xl lg:hidden">
+                {service.label}
+              </p>
+
+              <div class="svc-piece svc-stage w-full self-center">
+                <div class="svc-layers" data-layers>
+                  <div
+                    class="svc-layer svc-layer--outside"
+                    role="img"
+                    aria-label={service.pieceLabel.outside}
+                  >
+                    <Outside class="w-full" variant={outsideVariant} />
+                  </div>
+
+                  <div
+                    class="svc-layer svc-layer--inside"
+                    role="img"
+                    aria-label={service.pieceLabel.inside}
+                    aria-hidden="true"
+                  >
+                    <Inside class="w-full" />
+                  </div>
+
+                  <span
+                    class="svc-lens"
+                    data-label={copy.ui.lensLabel}
+                    aria-hidden="true"
+                  />
+                </div>
+              </div>
+
+              <div class="svc-controls">
+                <p class="svc-hint" aria-hidden="true">
+                  {copy.ui.lensHint}
+                </p>
+
+                <button
+                  type="button"
+                  class="svc-toggle"
+                  aria-pressed="false"
+                  data-toggle
+                  data-label-show={copy.ui.showInside}
+                  data-label-hide={copy.ui.showOutside}
+                >
+                  <Search className="size-3 shrink-0" aria-hidden="true" />
+                  <span data-toggle-label>{copy.ui.showInside}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Coluna editorial de texto */}
+            <div class="relative flex flex-col self-center pt-7 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border-strong after:absolute after:-top-1 after:left-0 after:size-2 after:rounded-full after:bg-primary-text lg:pt-0 lg:before:hidden lg:after:hidden">
+              {/* Numeração e categoria */}
+              <p class="m-0 hidden font-mono text-[0.8rem] font-medium uppercase tracking-[0.08em] text-primary-text lg:block">
+                {service.label}
+              </p>
+
+              {/* Título principal do serviço com mais destaque */}
+              <h3
+                id={`svc-${service.id}`}
+                class="max-w-2xl font-heading text-2xl font-semibold leading-[1.14] tracking-[-0.03em] text-foreground sm:text-[1.85rem] lg:mt-3 lg:text-[2.15rem]"
+              >
+                {service.headline}
+              </h3>
+
+              {/* Hoje vs. Como fica (leitura editorial limpa) */}
+              <div class="mt-6 grid max-w-2xl divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                <div class="py-4 sm:pr-5">
+                  <span class="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted">
+                    {copy.ui.today}
+                  </span>
+                  <p class="mt-1.5 mb-0 text-[0.94rem] leading-[1.6] text-muted">
+                    {service.today}
+                  </p>
+                </div>
+
+                <div class="py-4 sm:pl-5">
+                  <span class="block font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-primary-text">
+                    {copy.ui.after}
+                  </span>
+                  <p class="mt-1.5 mb-0 text-[0.94rem] leading-[1.6] text-foreground">
+                    {service.after}
+                  </p>
+                </div>
+              </div>
+
+              {/* Chips informativos */}
+              <ul class="mt-6 flex list-none flex-wrap gap-1.5 p-0">
+                {service.chips.map((chip) => (
+                  <li class="border border-border px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.02em] text-muted">
+                    {chip}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Case real com link para detalhes do projeto */}
+              <p class="mt-6 mb-0 max-w-2xl text-[0.92rem] leading-[1.6] text-muted">
+                <span class="mr-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-primary-text">
+                  {copy.ui.proof}
+                </span>
+                <a
+                  href={service.proof.link}
+                  class="group inline-flex items-center gap-0.5 font-semibold text-foreground underline decoration-border-strong underline-offset-[0.3em] transition-colors hover:text-primary-text hover:decoration-primary-text"
+                >
+                  <span>{service.proof.project}</span>
+                  <ArrowUpRight
+                    className="size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                {": "}
+                {service.proof.text}
+              </p>
+
+              {/* CTA por serviço */}
+              <a
+                class="group mt-7 inline-flex items-center gap-1.5 self-start font-medium text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text"
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+              >
+                <span>{service.cta.label}</span>
+                <ArrowUpRight
+                  className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Fechamento: único botão laranja da seção -->
+    <div class="mt-20 flex flex-col gap-8 border-t border-border pt-10 lg:mt-28 lg:flex-row lg:items-center lg:justify-between">
+      <p class="m-0 max-w-lg font-heading text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.3] tracking-[-.03em] text-foreground">
+        {copy.closing.text}
+      </p>
+
+      <div class="flex flex-col gap-3 lg:items-end">
+        <Button
+          href={closingLink.href}
+          variant="primary"
+          size="lg"
+          external={closingLink.external}
+          className="border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover hover:text-on-accent"
+        >
+          <span>{copy.closing.cta}</span>
+          <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+        </Button>
+
+        <p class="m-0 font-mono text-[.7rem] tracking-[.04em] text-muted">
+          {copy.closing.response}
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  /**
+   * Lente "ver por dentro".
+   * - Mouse: o círculo acompanha o cursor e revela a camada interna.
+   * - Botão: fixa a camada interna (toque, teclado, leitores de tela).
+   * - Demonstração: uma varredura curta quando a peça entra na tela (uma vez).
+   * A posição vai por CSS vars (--lx / --ly); o raio é animado pelo CSS (--lr).
+   */
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const clamp = (n: number, min: number, max: number) =>
+    Math.min(Math.max(n, min), max);
+  const easeInOut = (t: number) =>
+    t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  function initPiece(figure: HTMLElement, index: number) {
+    const layers = figure.querySelector<HTMLElement>("[data-layers]");
+    const outside = figure.querySelector<HTMLElement>(".svc-layer--outside");
+    const inside = figure.querySelector<HTMLElement>(".svc-layer--inside");
+    const toggle = figure.querySelector<HTMLButtonElement>("[data-toggle]");
+    const toggleLabel = figure.querySelector<HTMLElement>(
+      "[data-toggle-label]",
+    );
+
+    if (!layers || !outside || !inside) return;
+
+    let cx = 0;
+    let cy = 0;
+    let tx = 0;
+    let ty = 0;
+    let raf = 0;
+    let peekFrame = 0;
+    let pinned = false;
+    let interacted = false;
+
+    const setPos = (x: number, y: number) => {
+      layers.style.setProperty("--lx", `${x.toFixed(1)}px`);
+      layers.style.setProperty("--ly", `${y.toFixed(1)}px`);
+    };
+
+    const setRadius = () => {
+      const w = layers.getBoundingClientRect().width;
+      layers.style.setProperty(
+        "--lens-r",
+        `${clamp(w * 0.17, 56, 120).toFixed(0)}px`,
+      );
+    };
+
+    const local = (e: PointerEvent) => {
+      const r = layers.getBoundingClientRect();
+      return {
+        x: clamp(e.clientX - r.left, 0, r.width),
+        y: clamp(e.clientY - r.top, 0, r.height),
+      };
+    };
+
+    const stopPeek = () => {
+      if (peekFrame) cancelAnimationFrame(peekFrame);
+      peekFrame = 0;
+    };
+
+    const markUsed = () => {
+      interacted = true;
+      figure.dataset.used = "true";
+      stopPeek();
+    };
+
+    // Segue o cursor com suavização (sem suavização em reduced-motion)
+    const follow = () => {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      setPos(cx, cy);
+
+      raf =
+        Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3
+          ? requestAnimationFrame(follow)
+          : 0;
+    };
+
+    layers.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch" || pinned) return;
+
+      markUsed();
+      setRadius();
+
+      const p = local(e);
+      cx = tx = p.x;
+      cy = ty = p.y;
+      setPos(cx, cy);
+
+      layers.dataset.lens = "on";
+    });
+
+    layers.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || pinned) return;
+
+      const p = local(e);
+      tx = p.x;
+      ty = p.y;
+
+      if (reducedMotion.matches) {
+        cx = tx;
+        cy = ty;
+        setPos(cx, cy);
+      } else if (!raf) {
+        raf = requestAnimationFrame(follow);
+      }
+    });
+
+    layers.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "touch") return;
+      layers.dataset.lens = "off";
+    });
+
+    // Botão: fixa/solta a camada interna
+    toggle?.addEventListener("click", () => {
+      pinned = !pinned;
+      markUsed();
+
+      layers.dataset.pinned = String(pinned);
+      layers.dataset.lens = "off";
+
+      toggle.setAttribute("aria-pressed", String(pinned));
+      inside.setAttribute("aria-hidden", String(!pinned));
+      outside.setAttribute("aria-hidden", String(pinned));
+
+      if (toggleLabel) {
+        toggleLabel.textContent = pinned
+          ? (toggle.dataset.labelHide ?? "")
+          : (toggle.dataset.labelShow ?? "");
+      }
+    });
+
+    // Demonstração única: a lente atravessa a peça quando ela aparece
+    const peek = () => {
+      if (interacted || pinned) return;
+
+      const r = layers.getBoundingClientRect();
+      const from = { x: r.width * 0.2, y: r.height * 0.34 };
+      const to = { x: r.width * 0.78, y: r.height * 0.66 };
+      const duration = 1800;
+      const t0 = performance.now();
+
+      setRadius();
+      setPos(from.x, from.y);
+      layers.dataset.lens = "on";
+
+      const step = (now: number) => {
+        const t = clamp((now - t0) / duration, 0, 1);
+        const e = easeInOut(t);
+
+        cx = from.x + (to.x - from.x) * e;
+        cy =
+          from.y +
+          (to.y - from.y) * e -
+          Math.sin(t * Math.PI) * r.height * 0.06;
+        setPos(cx, cy);
+
+        if (t < 1) {
+          peekFrame = requestAnimationFrame(step);
+        } else {
+          peekFrame = 0;
+          layers.dataset.lens = "off";
+        }
+      };
+
+      peekFrame = requestAnimationFrame(step);
+    };
+
+    if (!reducedMotion.matches) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          io.disconnect();
+          window.setTimeout(peek, 350 + index * 450);
+        },
+        { threshold: 0.65 },
+      );
+
+      io.observe(layers);
+    }
+  }
+
+  function initServicesLens() {
+    document
+      .querySelectorAll<HTMLElement>(".svc-figure")
+      .forEach((figure, index) => initPiece(figure, index));
+  }
+
+  initServicesLens();
+</script>

@@ -4,7 +4,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-import { isValidDateString, isDateBefore } from "./utils/date";
+import { isValidDateString, isDateBefore } from "./lib/date";
 
 const dateSchema = z.string().refine(isValidDateString, {
   message: "Informe uma data válida no formato DD-MM-YYYY.",

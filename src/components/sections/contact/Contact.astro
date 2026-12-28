@@ -1,0 +1,267 @@
+---
+/* src/components/sections/contact/Contact.astro */
+
+import Container from "@/components/ui/Container.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+
+import { siteSettings } from "@/data/site-settings";
+import { getLangFromUrl } from "@/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
+
+const copy = {
+  pt: {
+    eyebrow: "Vamos conversar",
+    title: "Você não precisa chegar com tudo definido.",
+    description:
+      "Me conte o que precisa melhorar no seu negócio. O primeiro passo é entender se posso ajudar.",
+    whatsapp: "Conversar pelo WhatsApp",
+    email: "Conversar por e-mail",
+    emailAlternative: "Prefere e-mail?",
+    copy: "Copiar e-mail",
+    copied: "E-mail copiado",
+    copyError: "Não foi possível copiar. Você pode selecionar o endereço.",
+    note: "Primeira conversa gratuita, sem compromisso.",
+    message:
+      "Olá, Marcos! Vi seu portfólio e gostaria de conversar sobre uma necessidade do meu negócio.",
+    subject: "Vamos conversar sobre um projeto",
+  },
+  en: {
+    eyebrow: "Let's talk",
+    title: "You don't need to have everything figured out.",
+    description:
+      "Tell me what needs to improve in your business. The first step is understanding whether I can help.",
+    whatsapp: "Chat on WhatsApp",
+    email: "Get in touch by email",
+    emailAlternative: "Prefer email?",
+    copy: "Copy email",
+    copied: "Email copied",
+    copyError: "Couldn't copy the address. You can select it instead.",
+    note: "A free first conversation, with no commitment.",
+    message:
+      "Hi Marcos! I saw your portfolio and would like to discuss something my business needs.",
+    subject: "Let's talk about a project",
+  },
+}[lang];
+
+const email = siteSettings.contact.email.trim();
+const whatsapp = siteSettings.contact.whatsapp?.replace(/\D/g, "") ?? "";
+
+const whatsappHref = whatsapp
+  ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(copy.message)}`
+  : undefined;
+
+const emailHref = email
+  ? `mailto:${email}?subject=${encodeURIComponent(copy.subject)}`
+  : undefined;
+
+const primaryHref = whatsappHref ?? emailHref;
+---
+
+{primaryHref && (
+  <section
+    id="contato"
+    aria-labelledby="contact-title"
+    data-contact-section
+    class:list={[
+      "relative border-t border-border",
+      "pt-32.5 bg-surface-elevated",
+    ]}
+  >
+    <Container size="wide">
+      <div class:list={["max-w-260"]}>
+        <Eyebrow className="mb-7 text-primary-text">{copy.eyebrow}</Eyebrow>
+
+        <h2
+          id="contact-title"
+          class:list={[
+            "m-0 max-w-[18ch] text-foreground",
+            "font-heading",
+            "text-[clamp(2.6rem,6.5vw,6rem)]",
+            "font-medium leading-[1.04] tracking-[-0.06em]",
+          ]}
+        >
+          {copy.title}
+        </h2>
+
+        <p
+          class:list={[
+            "mt-7 mb-0 max-w-[45ch]",
+            "text-muted",
+            "text-[clamp(1rem,1.5vw,1.2rem)]",
+            "leading-[1.8]",
+          ]}
+        >
+          {copy.description}
+        </p>
+
+        <div class:list={["mt-10 flex flex-col items-start gap-4"]}>
+          <a
+            href={primaryHref}
+            target={whatsappHref ? "_blank" : undefined}
+            rel={whatsappHref ? "noopener noreferrer" : undefined}
+            class:list={[
+              "group inline-flex min-h-14 items-center justify-between",
+              "gap-8 border border-accent",
+              "bg-accent px-[1.4rem] py-4",
+              "text-[0.95rem] font-semibold leading-normal",
+              "text-on-accent no-underline",
+              "transition-colors duration-180",
+              "hover:border-accent-hover hover:bg-accent-hover",
+              "focus-visible:outline-2 focus-visible:outline-offset-4",
+              "focus-visible:outline-accent",
+              "max-[639px]:w-full",
+              "motion-reduce:transition-none",
+            ]}
+          >
+            {whatsappHref ? copy.whatsapp : copy.email}
+
+            <span
+              aria-hidden="true"
+              class:list={[
+                "text-xl",
+                "transition-transform duration-180 ease-out",
+                "group-hover:translate-x-0.75",
+                "group-hover:-translate-y-0.75",
+                "group-focus-visible:translate-x-0.75",
+                "group-focus-visible:-translate-y-0.75",
+                "motion-reduce:transition-none",
+              ]}
+            >
+              ↗
+            </span>
+          </a>
+
+          <p
+            class:list={[
+              "m-0 text-muted",
+              "font-mono",
+              "text-[0.7rem] leading-[1.7]",
+            ]}
+          >
+            {copy.note}
+          </p>
+        </div>
+
+        {email && (
+          <div class:list={["mt-[clamp(2.5rem,5vw,4rem)]"]}>
+            <p class:list={["mb-2 mt-0 text-[0.85rem]", "text-muted"]}>
+              {whatsappHref ? copy.emailAlternative : copy.email}
+            </p>
+
+            <div
+              class:list={["flex flex-wrap items-center", "gap-x-6 gap-y-2"]}
+            >
+              <a
+                href={emailHref}
+                class:list={[
+                  "inline-flex min-w-0 items-baseline gap-2.5",
+                  "py-2 text-foreground",
+                  "font-heading",
+                  "text-[clamp(1rem,2vw,1.6rem)]",
+                  "leading-normal tracking-tight",
+                  "break-all underline decoration-border-strong",
+                  "underline-offset-[0.3em]",
+                  "hover:text-primary-text",
+                  "focus-visible:outline-2 focus-visible:outline-offset-4",
+                  "focus-visible:outline-primary-text",
+                ]}
+              >
+                {email}
+
+                <span
+                  aria-hidden="true"
+                  class:list={["shrink-0 text-primary-text"]}
+                >
+                  ↗
+                </span>
+              </a>
+
+              <button
+                type="button"
+                data-copy-email={email}
+                data-label-default={copy.copy}
+                data-label-success={copy.copied}
+                data-label-error={copy.copyError}
+                hidden
+                class:list={[
+                  "inline-flex min-h-11 items-center",
+                  "border-0 bg-transparent py-2",
+                  "font-mono",
+                  "text-[0.7rem] text-primary-text",
+                  "underline underline-offset-[0.3em]",
+                  "hover:text-foreground",
+                  "focus-visible:outline-2 focus-visible:outline-offset-4",
+                  "focus-visible:outline-primary-text",
+                  "disabled:cursor-wait disabled:opacity-50",
+                  "[[hidden]]:hidden!",
+                ]}
+              >
+                {copy.copy}
+              </button>
+            </div>
+
+            <p
+              role="status"
+              aria-atomic="true"
+              data-copy-status
+              class:list={[
+                "mt-2 mb-0 min-h-[1.5em]",
+                "text-[0.8rem] leading-normal",
+                "text-muted",
+              ]}
+            />
+          </div>
+        )}
+      </div>
+    </Container>
+  </section>
+)}
+
+<script>
+  function initContactCopy() {
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-copy-email]")
+      .forEach((button) => {
+        if (button.dataset.initialized === "true") return;
+        if (!navigator.clipboard?.writeText) return;
+
+        const root = button.closest("[data-contact-section]");
+        const status = root?.querySelector<HTMLElement>("[data-copy-status]");
+
+        button.dataset.initialized = "true";
+        button.hidden = false;
+
+        button.addEventListener("click", async () => {
+          const email = button.dataset.copyEmail;
+          if (!email) return;
+
+          button.disabled = true;
+          if (status) status.textContent = "";
+
+          try {
+            await navigator.clipboard.writeText(email);
+
+            if (status) {
+              status.textContent = button.dataset.labelSuccess ?? "";
+            }
+          } catch {
+            if (status) {
+              status.textContent = button.dataset.labelError ?? "";
+            }
+          } finally {
+            button.disabled = false;
+          }
+        });
+      });
+  }
+
+  initContactCopy();
+  document.addEventListener("astro:page-load", initContactCopy);
+
+  if (import.meta.hot) {
+    import.meta.hot.dispose(() => {
+      document.removeEventListener("astro:page-load", initContactCopy);
+    });
+  }
+</script>

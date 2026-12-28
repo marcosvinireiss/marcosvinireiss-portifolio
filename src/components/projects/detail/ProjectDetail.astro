@@ -1,0 +1,62 @@
+---
+// src/components/projects/detail/ProjectDetail.astro
+
+import type { CollectionEntry } from "astro:content";
+
+import Container from "@/components/ui/Container.astro";
+
+import ProjectDetailBody from "./ProjectDetailBody.astro";
+import ProjectDetailFooter from "./ProjectDetailFooter.astro";
+import ProjectDetailHeader from "./ProjectDetailHeader.astro";
+import { getProjectDetail, type ProjectLang } from "@/lib/get-project-detail";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  lang: ProjectLang;
+}
+
+const { project, lang } = Astro.props;
+const detail = await getProjectDetail(project, lang);
+
+const backHref = lang === "en" ? "/en/projects/" : "/projetos/";
+---
+
+<article class="py-[clamp(3rem,6vw,5rem)]" aria-labelledby="project-title">
+  <Container size="wide">
+    <ProjectDetailHeader
+      lang={lang}
+      backHref={backHref}
+      category={detail.category}
+      status={detail.status}
+      title={detail.title}
+      subtitle={detail.presentation.subtitle}
+      description={detail.presentation.description}
+      client={detail.client}
+      launchDate={detail.launchDate}
+      isoDate={detail.isoDate}
+      liveUrl={detail.liveUrl}
+      repoUrl={detail.repoUrl}
+    />
+
+    <ProjectDetailBody
+      lang={lang}
+      title={detail.title}
+      coverSrc={detail.coverSrc}
+      coverAlt={detail.coverAlt}
+      mobileSrc={detail.mobileSrc}
+      highlight={detail.highlight}
+      caseStudy={detail.caseStudy}
+      images={detail.images}
+      video={detail.video}
+      stack={detail.stack}
+      liveUrl={detail.liveUrl}
+    />
+
+    <ProjectDetailFooter
+      lang={lang}
+      projectTitle={detail.title}
+      backHref={backHref}
+      next={detail.next}
+    />
+  </Container>
+</article>

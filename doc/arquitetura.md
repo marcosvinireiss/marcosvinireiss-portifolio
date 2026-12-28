@@ -7,13 +7,12 @@
 | `src/pages/` | Rotas |
 | `src/layouts/BaseLayout.astro` | Layout único: metadados, tema, header, footer, scroll suave |
 | `src/components/ui/`, `layout/` | Componentes genéricos, header e footer |
-| `src/features/home/components/` | Uma pasta por seção da Home |
-| `src/features/projects/` | Listagem e detalhe de projetos |
+| `src/components/sections/` | Uma pasta por seção da Home, com textos, estilos e scripts |
+| `src/components/projects/` | `list/` e `detail/` de projetos |
 | `src/content/` | Coleções `projects` e `testimonials` |
 | `src/data/` | Configurações globais do site |
 | `src/i18n/utils.ts` | Idiomas suportados e detecção pela URL |
-| `src/lib/lenis.ts` | Scroll suave, desligado com movimento reduzido |
-| `src/utils/date.ts` | Validação, formatação e comparação de datas |
+| `src/lib/` | Busca de projetos e depoimentos, datas (`date.ts`) e scroll suave (`lenis.ts`, desligado com movimento reduzido) |
 | `src/styles/global.css` | Tokens de tema e estilos globais |
 | `public/` | Painéis do CMS, uploads, ícones e `site.webmanifest` |
 
@@ -33,7 +32,7 @@ Os textos de interface ficam no `i18n.ts` da seção ou no próprio componente. 
 
 ## Home
 
-A ordem das seções está em `src/pages/index.astro` e `src/pages/en/index.astro`. Os projetos exibidos são a lista fixa `targetIds` em `features/home/components/projects/Projects.astro`.
+A ordem das seções está em `src/pages/index.astro` e `src/pages/en/index.astro`. Os projetos exibidos são a lista fixa `targetIds` em `components/sections/projects/Projects.astro`.
 
 ## SEO e ícones
 
