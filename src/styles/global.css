@@ -11,7 +11,8 @@
    Design tokens - Light
 ======================================== */
 
-:root {
+:root,
+.theme-light { /* trecho que fica claro nos dois temas, como o mock do hero */
   color-scheme: light;
 
   /* Structure */

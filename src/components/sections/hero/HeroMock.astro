@@ -1,64 +1,237 @@
 ---
 // src/components/sections/hero/HeroMock.astro
-// Mock do desktop: mensagens soltas viram um dia organizado.
+// Site e painel genéricos, sempre no tema claro.
+// Telefone com o site à frente; atrás, o painel (computador) ou o site (abaixo de lg).
+
+import "./styles/product-mock.css";
 
 import { heroCopy } from "./i18n";
 import { getLangFromUrl } from "@/i18n/utils";
 
-const { flow } = heroCopy[getLangFromUrl(Astro.url)];
+interface Props {
+  /** Letras (em ticks) até o fim do título e até o fim da digitação. */
+  titleTicks: number;
+  totalTicks: number;
+}
+
+const { titleTicks, totalTicks } = Astro.props;
+const { product } = heroCopy[getLangFromUrl(Astro.url)];
+const { site, panel } = product;
+
+// Mesmos valores de --hv-start e --hv-speed (styles/copy.css).
+const at = (ticks: number) => `${300 + ticks * 45}ms`;
+
+// Gráfico: um ponto no centro de cada coluna (viewBox 300x80).
+const values = [28, 31, 30, 37, 42, 48.2];
+const points = values.map((v, i) => ({
+  x: 25 + i * 50,
+  y: 74 - ((v - 24) / 26) * 62,
+}));
+const line = points
+  .map((p, i) => {
+    if (i === 0) return `M${p.x} ${p.y}`;
+    const mid = (points[i - 1].x + p.x) / 2;
+    return `C${mid} ${points[i - 1].y} ${mid} ${p.y} ${p.x} ${p.y}`;
+  })
+  .join(" ");
+const area = `${line}V80H${points[0].x}Z`;
+
+const funnel = [
+  { width: 100, total: 320 },
+  { width: 68, total: 140 },
+  { width: 42, total: 58 },
+];
 ---
 
-<div class="mock-theme hm relative aspect-6/5 w-full @container" role="img" aria-label={flow.label}>
+<div
+  data-hero-mock
+  class="hx theme-light relative w-full @container"
+  style={`--sync-site:300ms; --sync-panel:${at(titleTicks)}; --sync-done:${at(totalTicks)}`}
+  role="img"
+  aria-label={product.label}
+>
   <div aria-hidden="true">
-    <!-- Caixa de entrada -->
-    <section class="hm-card absolute left-0 top-[3%] w-[50%] -rotate-2 rounded-[2.4cqw] p-[3cqw]">
-      <header class="flex items-start justify-between gap-[2cqw]">
-        <div>
-          <p class="m-0 text-[2.7cqw] font-semibold text-(--hm-text)">{flow.inboxTitle}</p>
-          <p class="m-0 text-[2.1cqw] text-(--hm-muted)">{flow.inboxHint}</p>
-        </div>
-        <span class="grid size-[4.6cqw] shrink-0 place-items-center rounded-full bg-(--hm-accent-soft) font-mono text-[2.2cqw] text-(--hm-accent-text)">
-          {flow.items.length}
-        </span>
-      </header>
+    <!-- Site no computador -->
+    <section class="hx-window hx-site">
+      <div class="hx-bar">
+        <i></i><i></i><i></i>
+        <span>{site.url}</span>
+      </div>
 
-      <ul class="m-0 mt-[2.6cqw] flex list-none flex-col gap-[1.8cqw] p-0">
-        {flow.items.map((item, i) => (
-          <li class="hm-msg rounded-[1.8cqw] rounded-tl-none bg-(--hm-chip) px-[2.2cqw] py-[1.6cqw]" style={`--i:${i}`}>
-            <span class="flex gap-[1.2cqw] text-[1.9cqw] text-(--hm-muted)">
-              <strong class="font-medium">{item.customer}</strong>
-              <time class="font-mono">{item.time}</time>
-            </span>
-            <span class="block text-[2.4cqw] leading-snug text-(--hm-text)">{item.message}</span>
-          </li>
-        ))}
-      </ul>
+      <div class="hx-viewport">
+        <div class="hx-page">
+          <header class="hx-nav">
+            <b>{site.brand}<em>.</em></b>
+            {site.nav.map((item) => <span>{item}</span>)}
+          </header>
+
+          <div class="hx-banner">
+            <div>
+              <p class="hx-headline">{site.headline}</p>
+              <p class="hx-sub">{site.sub}</p>
+              <span class="hx-button">{site.cta}</span>
+              <p class="hx-rating"><em>★★★★★</em> {site.rating}</p>
+            </div>
+
+            <svg viewBox="0 0 120 120" class="hx-art">
+              <rect width="120" height="120" rx="12" class="a-soft" />
+              <circle cx="94" cy="24" r="10" class="a-accent" />
+              <rect x="22" y="56" width="76" height="46" rx="3" class="a-surface" />
+              <path d="M18 56l8-18h68l8 18Z" class="a-primary" />
+              <path d="M18 56a10.5 8 0 0 0 21 0 10.5 8 0 0 0 21 0 10.5 8 0 0 0 21 0 10.5 8 0 0 0 21 0Z" class="a-accent" />
+              <rect x="32" y="74" width="22" height="28" class="a-primary" />
+              <rect x="62" y="74" width="28" height="17" class="a-soft" />
+              <path d="M12 102h96" class="a-line" />
+            </svg>
+          </div>
+
+          <p class="hx-heading">{site.servicesTitle}</p>
+          <ul class="hx-services">
+            {site.services.map((item, i) => (
+              <li>
+                <svg viewBox="0 0 60 36">
+                  <rect width="60" height="36" rx="5" class="a-soft" />
+                  {i === 0 && <path d="M22 13l8-4 8 4v10l-8 4-8-4Z" class="a-primary" />}
+                  {i === 1 && <circle cx="30" cy="18" r="8" class="a-accent" />}
+                  {i === 2 && <path d="M20 10h20v13H29l-6 5v-5h-3Z" class="a-primary" />}
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="hx-quote">
+            <p>“{site.quote}”</p>
+            <span class="hx-button">{site.cta}</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Painel organizado -->
-    <section class="hm-card absolute bottom-[3%] right-0 z-1 w-[56%] rotate-1 rounded-[2.4cqw] p-[3cqw]">
-      <header class="flex items-center justify-between border-b border-(--hm-line) pb-[2cqw]">
-        <p class="m-0 text-[3.1cqw] font-semibold text-(--hm-text)">{flow.boardTitle}</p>
-        <span class="rounded-full bg-(--hm-primary-soft) px-[1.8cqw] py-[.4cqw] text-[2cqw] text-(--hm-primary-text)">
-          {flow.boardHint}
-        </span>
-      </header>
+    <!-- Site no telefone -->
+    <section class="hx-window hx-phone">
+      <span class="hx-notch"></span>
 
-      <ul class="m-0 list-none p-0">
-        {flow.items.map((item, i) => (
-          <li class="hm-row flex items-center justify-between gap-[2cqw] border-b border-(--hm-line) py-[2.2cqw]" style={`--i:${i}`}>
-            <span class="min-w-0">
-              <strong class="block text-[2.6cqw] font-medium text-(--hm-text)">{item.result}</strong>
-              <span class="block text-[2.1cqw] text-(--hm-muted)">{item.detail}</span>
-            </span>
-            <span class="hm-status shrink-0 rounded-full px-[1.8cqw] py-[.6cqw] text-[2cqw] font-medium" data-tone={item.tone}>
-              {item.status}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div class="hx-screen">
+        <div class="hx-mpage">
+          <header class="hx-mnav">
+            <b>{site.brand}<em>.</em></b>
+            <i></i>
+          </header>
 
-      <p class="m-0 pt-[2cqw] text-[2.1cqw] text-(--hm-muted)">{flow.boardFooter}</p>
+          <p class="hx-headline">{site.headline}</p>
+          <p class="hx-sub">{site.sub}</p>
+          <span class="hx-button">{site.cta}</span>
+
+          <svg viewBox="0 0 120 84" class="hx-art">
+            <rect width="120" height="84" rx="10" class="a-soft" />
+            <rect x="24" y="38" width="72" height="36" rx="3" class="a-surface" />
+            <path d="M20 38l8-18h64l8 18Z" class="a-primary" />
+            <path d="M20 38a10 8 0 0 0 20 0 10 8 0 0 0 20 0 10 8 0 0 0 20 0 10 8 0 0 0 20 0Z" class="a-accent" />
+            <rect x="34" y="52" width="20" height="22" class="a-primary" />
+            <rect x="62" y="52" width="26" height="13" class="a-soft" />
+          </svg>
+
+          <p class="hx-heading">{site.servicesTitle}</p>
+          <ul class="hx-mlist">
+            {site.services.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <div class="hx-quote">
+            <p>“{site.quote}”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel (computador) -->
+    <section class="hx-window hx-panel">
+      <nav class="hx-side">
+        <b></b>
+        <i class="is-on"></i><i></i><i></i><i></i>
+      </nav>
+
+      <div class="hx-main">
+        <header class="hx-top">
+          <b>{panel.title}</b>
+          <span>{panel.period}</span>
+        </header>
+
+        <div class="hx-kpis">
+          <div>
+            <span>{panel.revenueLabel}</span>
+            <b>{panel.revenue}</b>
+            <em>▲ 18%</em>
+          </div>
+          <div>
+            <span>{panel.ordersLabel}</span>
+            <b>{panel.orders}</b>
+            <em>▲ 12%</em>
+          </div>
+        </div>
+
+        <div class="hx-chart">
+          <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+            <path d="M0 20H300M0 45H300M0 70H300" class="hx-grid" />
+            <path d={area} class="hx-area" />
+            <path d={line} class="hx-line" pathLength="1" />
+          </svg>
+
+          <div class="hx-cols">
+            {points.map((p, i) => (
+              <span style={`--y:${(p.y / 80) * 100}%`}>
+                <i></i>
+                <small>{panel.months[i]} · {panel.monthly[i]}</small>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="hx-bottom">
+          <div>
+            <p>{panel.funnelTitle}</p>
+            {panel.funnel.map((step, i) => (
+              <span class="hx-step">
+                <i style={`width:${funnel[i].width}%; --i:${i}`}></i>
+                <small>{step}</small>
+                <b>{funnel[i].total}</b>
+              </span>
+            ))}
+          </div>
+
+          <div>
+            <p>{panel.tasksTitle}</p>
+            {panel.tasks.map((item, i) => (
+              <span class="hx-task" style={`--i:${i}`}>
+                <i></i>
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 </div>
+
+<script>
+  // Segura a animação até o mock aparecer na tela.
+  if ("IntersectionObserver" in window) {
+    document
+      .querySelectorAll<HTMLElement>("[data-hero-mock]")
+      .forEach((mock) => {
+        mock.dataset.play = "false";
+
+        const observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            mock.dataset.play = "true";
+            observer.disconnect();
+          },
+          { threshold: 0.2 },
+        );
+
+        observer.observe(mock);
+      });
+  }
+</script>

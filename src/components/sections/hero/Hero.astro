@@ -1,7 +1,6 @@
 ---
 // src/components/sections/hero/Hero.astro
 
-import "@/styles/mock-theme.css";
 import "@/components/sections/hero/hero.css";
 
 import { siteSettings } from "@/data/site-settings";
@@ -12,7 +11,6 @@ import Badge from "@/components/ui/Badge.astro";
 import Button from "@/components/ui/Button.astro";
 
 import HeroMock from "@/components/sections/hero/HeroMock.astro";
-import HeroFlow from "@/components/sections/hero/HeroFlow.astro";
 import { heroCopy } from "@/components/sections/hero/i18n";
 import { ArrowUpRight } from "lucide-react";
 
@@ -60,6 +58,7 @@ const tokenize = (text: string, endPause: number) => {
 };
 
 const titleWords = tokenize(content.title, 6);
+const titleTicks = tick;
 const highlightWords = tokenize(content.highlight, 0);
 const totalTicks = tick;
 const fullTitle = `${content.title} ${content.highlight}`;
@@ -180,8 +179,8 @@ const fullTitle = `${content.title} ${content.highlight}`;
         </Button>
       </div>
 
-      <div class="mt-6 lg:hidden">
-        <HeroFlow />
+      <div class="mx-auto mt-6 w-full max-w-md lg:hidden">
+        <HeroMock titleTicks={titleTicks} totalTicks={totalTicks} />
       </div>
 
       <!-- Nome e Cargo -->
@@ -197,7 +196,7 @@ const fullTitle = `${content.title} ${content.highlight}`;
 
     <!-- Coluna do mock -->
     <div class="hidden w-full min-w-0 lg:block">
-      <HeroMock />
+      <HeroMock titleTicks={titleTicks} totalTicks={totalTicks} />
     </div>
   </Container>
 </section>

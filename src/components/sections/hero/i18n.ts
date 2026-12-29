@@ -2,16 +2,35 @@
 
 import type { Language } from "@/i18n/utils";
 
-export type FlowTone = "scheduled" | "progress" | "paid";
-
-export interface FlowItem {
-  customer: string;
-  message: string;
-  time: string;
-  result: string;
-  detail: string;
-  status: string;
-  tone: FlowTone;
+/** Textos da página e do painel genéricos desenhados no hero. */
+interface ProductCopy {
+  label: string;
+  site: {
+    url: string;
+    brand: string;
+    nav: string[];
+    headline: string;
+    sub: string;
+    cta: string;
+    rating: string;
+    servicesTitle: string;
+    services: string[];
+    quote: string;
+  };
+  panel: {
+    title: string;
+    period: string;
+    revenueLabel: string;
+    revenue: string;
+    ordersLabel: string;
+    orders: string;
+    months: string[];
+    monthly: string[];
+    funnelTitle: string;
+    funnel: string[];
+    tasksTitle: string;
+    tasks: string[];
+  };
 }
 
 interface HeroCopy {
@@ -23,18 +42,10 @@ interface HeroCopy {
   projects: string;
   whatsappMessage: string;
   availability: Record<"available" | "upcoming" | "unavailable", string>;
-  flow: {
-    label: string;
-    inboxTitle: string;
-    inboxHint: string;
-    boardTitle: string;
-    boardHint: string;
-    boardFooter: string;
-    items: FlowItem[];
-  };
+  product: ProductCopy;
 }
 
-// Os dados do mock são ilustrativos: não representam clientes nem resultados.
+// A marca e os dados dos mocks são ilustrativos: não representam clientes nem resultados.
 export const heroCopy: Record<Language, HeroCopy> = {
   "pt-br": {
     title: "Seu negócio precisa de mais do que um site.",
@@ -52,43 +63,35 @@ export const heroCopy: Record<Language, HeroCopy> = {
       upcoming: "Disponível em breve",
       unavailable: "Indisponível no momento",
     },
-    flow: {
+    product: {
       label:
-        "Ilustração: mensagens soltas de clientes viram agenda, pedidos e pagamentos organizados",
-      inboxTitle: "Mensagens sem resposta",
-      inboxHint: "Tudo misturado no celular",
-      boardTitle: "Seu dia organizado",
-      boardHint: "Hoje",
-      boardFooter: "Agenda, pedidos e pagamentos em um só lugar",
-      items: [
-        {
-          customer: "Ana",
-          message: "Tem horário sexta à tarde?",
-          time: "09:12",
-          result: "Ana · sexta, 15h",
-          detail: "Horário reservado",
-          status: "Agendado",
-          tone: "scheduled",
-        },
-        {
-          customer: "Carlos",
-          message: "Meu pedido já saiu?",
-          time: "09:15",
-          result: "Pedido 128 · Carlos",
-          detail: "Entrega no seu bairro",
-          status: "A caminho",
-          tone: "progress",
-        },
-        {
-          customer: "Júlia",
-          message: "Posso pagar no Pix?",
-          time: "09:31",
-          result: "R$ 86,00 · Júlia",
-          detail: "Pagamento por Pix",
-          status: "Pago",
-          tone: "paid",
-        },
-      ],
+        "Ilustração: um site no computador e no celular, e o painel que organiza o negócio",
+      site: {
+        url: "suaempresa.com.br",
+        brand: "suamarca",
+        nav: ["Início", "Serviços", "Contato"],
+        headline: "Seu negócio aberto o dia todo",
+        sub: "Uma página rápida que transforma visitas em contatos",
+        cta: "Pedir orçamento",
+        rating: "4,9 · avaliações de clientes",
+        servicesTitle: "O que oferecemos",
+        services: ["Produtos", "Serviços", "Suporte"],
+        quote: "Achei pelo site e pedi na hora.",
+      },
+      panel: {
+        title: "Painel",
+        period: "Últimos 6 meses",
+        revenueLabel: "Faturamento",
+        revenue: "R$ 48,2 mil",
+        ordersLabel: "Pedidos",
+        orders: "126",
+        months: ["Jul", "Ago", "Set", "Out", "Nov", "Dez"],
+        monthly: ["R$ 28 mil", "R$ 31 mil", "R$ 30 mil", "R$ 37 mil", "R$ 42 mil", "R$ 48,2 mil"],
+        funnelTitle: "Funil de vendas",
+        funnel: ["Contatos", "Propostas", "Fechados"],
+        tasksTitle: "Para hoje",
+        tasks: ["09:00 · Orçamento", "11:30 · Entrega", "15:00 · Reunião"],
+      },
     },
   },
   en: {
@@ -107,43 +110,35 @@ export const heroCopy: Record<Language, HeroCopy> = {
       upcoming: "Available soon",
       unavailable: "Currently unavailable",
     },
-    flow: {
+    product: {
       label:
-        "Illustration: scattered customer messages become an organized schedule, orders and payments",
-      inboxTitle: "Unanswered messages",
-      inboxHint: "All mixed up on your phone",
-      boardTitle: "Your day, organized",
-      boardHint: "Today",
-      boardFooter: "Schedule, orders and payments in one place",
-      items: [
-        {
-          customer: "Anna",
-          message: "Any slot on Friday afternoon?",
-          time: "9:12",
-          result: "Anna · Friday, 3 pm",
-          detail: "Time slot booked",
-          status: "Booked",
-          tone: "scheduled",
-        },
-        {
-          customer: "Chris",
-          message: "Has my order shipped?",
-          time: "9:15",
-          result: "Order 128 · Chris",
-          detail: "Delivery in your area",
-          status: "On the way",
-          tone: "progress",
-        },
-        {
-          customer: "Julia",
-          message: "Can I pay online?",
-          time: "9:31",
-          result: "$24.00 · Julia",
-          detail: "Online payment",
-          status: "Paid",
-          tone: "paid",
-        },
-      ],
+        "Illustration: a website on desktop and phone, and the dashboard that organizes the business",
+      site: {
+        url: "yourcompany.com",
+        brand: "yourbrand",
+        nav: ["Home", "Services", "Contact"],
+        headline: "Your business open all day",
+        sub: "A fast page that turns visits into contacts",
+        cta: "Request a quote",
+        rating: "4.9 · customer reviews",
+        servicesTitle: "What we offer",
+        services: ["Products", "Services", "Support"],
+        quote: "Found the site and ordered right away.",
+      },
+      panel: {
+        title: "Dashboard",
+        period: "Last 6 months",
+        revenueLabel: "Revenue",
+        revenue: "$48.2k",
+        ordersLabel: "Orders",
+        orders: "126",
+        months: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        monthly: ["$28k", "$31k", "$30k", "$37k", "$42k", "$48.2k"],
+        funnelTitle: "Sales funnel",
+        funnel: ["Leads", "Proposals", "Closed"],
+        tasksTitle: "For today",
+        tasks: ["9:00 · Quote", "11:30 · Delivery", "3:00 · Meeting"],
+      },
     },
   },
 };
