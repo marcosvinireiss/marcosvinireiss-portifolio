@@ -29,6 +29,7 @@ Um Markdown por projeto em `src/content/projects/`. O corpo do arquivo não apar
 | `status` | `live`, `migrating`, `private`, `offline`; projeto externo só tem link em `live` ou `migrating` |
 | `startDate`, `launchDate` | `DD-MM-YYYY`; lançamento não pode ser anterior ao início |
 | `featured`, `published` | Destaque e publicação |
+| `thumb.desktop`, `thumb.mobile` | Capas em WebP (desktop com até 1600px de largura). Na Home, o celular mostra a `mobile` |
 
 A listagem ordena por destaque, data (`launchDate` ou `startDate`, mais recente primeiro) e título. A Home usa lista própria (ver [Arquitetura](arquitetura.md#home)).
 

@@ -197,8 +197,8 @@ stack:
 startDate: 05-12-2025
 launchDate: 30-03-2026
 thumb:
-  desktop: /uploads/sindjusma-capa.png
-  mobile: /uploads/sindjusma-capa-mobile.png
+  desktop: /uploads/sindjusma-capa.webp
+  mobile: /uploads/sindjusma-capa-mobile.webp
 links:
   liveUrl: https://sindjusma.com.br
 gallery:

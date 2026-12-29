@@ -80,8 +80,8 @@ stack:
 startDate: 10-08-2025
 launchDate: 30-09-2025
 thumb:
-  desktop: /uploads/inflow-capa.png
-  mobile: /uploads/inflow-hero-mobile.png
+  desktop: /uploads/inflow-capa.webp
+  mobile: /uploads/inflow-hero-mobile.webp
 links:
   liveUrl: https://inflowconnect.vercel.app/
 gallery: []

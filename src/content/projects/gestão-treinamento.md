@@ -145,8 +145,8 @@ stack:
 startDate: 16-10-2024
 launchDate: 20-11-2024
 thumb:
-  desktop: /uploads/gt-capa.png
-  mobile: /uploads/gt-capa-mobile.png
+  desktop: /uploads/gt-capa.webp
+  mobile: /uploads/gt-capa-mobile.webp
 links:
   liveUrl: https://gestaotreinamento.com.br/
 gallery:

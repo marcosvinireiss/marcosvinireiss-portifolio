@@ -187,8 +187,8 @@ stack:
 startDate: 01-06-2025
 launchDate: 20-10-2025
 thumb:
-  desktop: /uploads/prismaflow-capa.png
-  mobile: /uploads/prismaflow-capa-mobile.png
+  desktop: /uploads/prismaflow-capa.webp
+  mobile: /uploads/prismaflow-capa-mobile.webp
 links:
   liveUrl: https://prismaflow.vercel.app/
 gallery: []
