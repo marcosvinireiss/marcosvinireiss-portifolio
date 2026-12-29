@@ -97,6 +97,7 @@ const primaryHref = whatsappHref ?? emailHref;
 
         <div class:list={["mt-10 flex flex-col items-start gap-4"]}>
           <a
+            data-primary-cta
             href={primaryHref}
             target={whatsappHref ? "_blank" : undefined}
             rel={whatsappHref ? "noopener noreferrer" : undefined}
@@ -136,7 +137,7 @@ const primaryHref = whatsappHref ?? emailHref;
             class:list={[
               "m-0 text-muted",
               "font-mono",
-              "text-[0.7rem] leading-[1.7]",
+              "text-xs leading-[1.7]",
             ]}
           >
             {copy.note}

@@ -43,7 +43,7 @@ Publicar somente depoimentos reais e autorizados.
 
 ## Configurações do site
 
-`src/data/site-settings.json`, validado por `src/data/site-settings.ts`: dados pessoais, contato, local, disponibilidade, marca, SEO e analytics. Importar sempre de `site-settings.ts`. O arquivo é público: não guardar segredos.
+`src/data/site-settings.json`, validado por `src/data/site-settings.ts`: dados pessoais, contato, local, disponibilidade, marca, SEO e analytics. Importar sempre de `site-settings.ts`. O arquivo é público: não guardar segredos. `whatsappMessage` vale só para o português; o inglês usa textos próprios nos componentes.
 
 ## Como escrever um projeto
 

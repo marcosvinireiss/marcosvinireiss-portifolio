@@ -513,6 +513,7 @@ collections:
               - {
                   label: "Mensagem padrão do WhatsApp",
                   name: "whatsappMessage",
+                  hint: "Usada na versão em português. A versão em inglês tem texto próprio no código.",
                   widget: "text",
                   required: false,
                 }

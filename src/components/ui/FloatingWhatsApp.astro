@@ -30,7 +30,9 @@ const defaults = {
 }[lang];
 
 const {
-  message = siteSettings.contact.whatsappMessage || defaults.message,
+  // A mensagem das configurações é em português.
+  message = (lang === "pt" && siteSettings.contact.whatsappMessage) ||
+    defaults.message,
   label = defaults.label,
   delay = 5000,
 } = Astro.props;

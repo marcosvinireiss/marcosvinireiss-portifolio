@@ -24,7 +24,11 @@ const { personal, contact, availability } = siteSettings;
 
 const whatsappNumber = contact.whatsapp?.replace(/\D/g, "");
 
-const whatsappMessage = contact.whatsappMessage || content.whatsappMessage;
+// A mensagem das configurações é em português; o inglês usa o texto da seção.
+const whatsappMessage =
+  lang === "en"
+    ? content.whatsappMessage
+    : contact.whatsappMessage || content.whatsappMessage;
 
 const contactHref = whatsappNumber
   ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`

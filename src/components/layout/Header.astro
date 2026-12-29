@@ -90,8 +90,12 @@ const languageUrl =
   alternateUrl ?? resolveAlternateUrl(currentPath, !isEnglish);
 
 const whatsappNumber = siteSettings.contact.whatsapp?.replace(/\D/g, "");
+// A mensagem das configurações é em português; o inglês usa texto próprio.
+const whatsappMessage = isEnglish
+  ? "Hello! I found your portfolio and would like to discuss a project."
+  : siteSettings.contact.whatsappMessage || "";
 const whatsappUrl = whatsappNumber
-  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(siteSettings.contact.whatsappMessage || "")}`
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
   : undefined;
 
 const logoLight = siteSettings.branding.logoLight;
