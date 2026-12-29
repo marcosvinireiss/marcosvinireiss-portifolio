@@ -97,7 +97,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         },
         pieceLabel: {
           outside:
-            "Ilustração de um painel de gestão com mapa de lotes e aprovações pendentes",
+            "Comparação: planilha e mensagens soltas viram um quadro com os pedidos do dia",
           inside:
             "Esquema técnico do painel: perfis de acesso e relações entre as informações do sistema",
         },
@@ -246,7 +246,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         },
         pieceLabel: {
           outside:
-            "Illustration of a management panel with a lot map and pending approvals",
+            "Comparison: a spreadsheet and scattered messages become a board with the day's orders",
           inside:
             "Technical diagram of the panel: access roles and how the data relates",
         },

@@ -15,9 +15,8 @@ import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { servicesCopy } from "./i18n";
 import { buildContactLink } from "./contact";
 import ServiceFlow from "./ServiceFlow.astro";
+import SystemsCompare from "./SystemsCompare.astro";
 import {
-  Piece1Inside,
-  Piece1Outside,
   Piece2Inside,
   Piece2Outside,
   Piece3Inside,
@@ -28,13 +27,11 @@ const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 const copy = servicesCopy[lang];
 
 const pieces = {
-  1: { Outside: Piece1Outside, Inside: Piece1Inside },
   2: { Outside: Piece2Outside, Inside: Piece2Inside },
   3: { Outside: Piece3Outside, Inside: Piece3Inside },
 } as const;
 
 const outsideVariants = {
-  1: "mockup",
   2: "mockup",
   3: "mockup",
 } as const;
@@ -71,8 +68,11 @@ const closingLink = buildContactLink(copy.closing.message);
     <!-- Bancada: mobile empilhado, desktop em linhas editoriais -->
     <div class="mt-16 grid gap-20 lg:mt-24 lg:gap-0">
       {copy.services.map((service) => {
-        const { Outside, Inside } = pieces[service.piece];
-        const outsideVariant = outsideVariants[service.piece];
+        // A peça 1 é a comparação com divisória; as demais, a lente.
+        const lens =
+          service.piece === 1
+            ? null
+            : { ...pieces[service.piece], variant: outsideVariants[service.piece] };
         const link = buildContactLink(service.cta.message);
 
         return (
@@ -81,52 +81,60 @@ const closingLink = buildContactLink(copy.closing.message);
             data-service={service.id}
             aria-labelledby={`svc-${service.id}`}
           >
-            {/* Coluna visual (só no computador): mockup 1:1 + controles da lente */}
+            {/* Coluna visual (só no computador): peça 1:1 */}
             <div class="svc-figure hidden w-full flex-col self-center lg:flex">
-              <div class="svc-piece svc-stage w-full self-center">
-                <div class="svc-layers" data-layers>
-                  <div
-                    class="svc-layer svc-layer--outside"
-                    role="img"
-                    aria-label={service.pieceLabel.outside}
-                  >
-                    <Outside class="w-full" variant={outsideVariant} />
-                  </div>
-
-                  <div
-                    class="svc-layer svc-layer--inside"
-                    role="img"
-                    aria-label={service.pieceLabel.inside}
-                    aria-hidden="true"
-                  >
-                    <Inside class="w-full" />
-                  </div>
-
-                  <span
-                    class="svc-lens"
-                    data-label={copy.ui.lensLabel}
-                    aria-hidden="true"
-                  />
+              {!lens ? (
+                <div class="w-full self-center">
+                  <SystemsCompare label={service.pieceLabel.outside} />
                 </div>
-              </div>
+              ) : (
+                <>
+                  <div class="svc-piece svc-stage w-full self-center">
+                    <div class="svc-layers" data-layers>
+                      <div
+                        class="svc-layer svc-layer--outside"
+                        role="img"
+                        aria-label={service.pieceLabel.outside}
+                      >
+                        <lens.Outside class="w-full" variant={lens.variant} />
+                      </div>
 
-              <div class="svc-controls">
-                <p class="svc-hint" aria-hidden="true">
-                  {copy.ui.lensHint}
-                </p>
+                      <div
+                        class="svc-layer svc-layer--inside"
+                        role="img"
+                        aria-label={service.pieceLabel.inside}
+                        aria-hidden="true"
+                      >
+                        <lens.Inside class="w-full" />
+                      </div>
 
-                <button
-                  type="button"
-                  class="svc-toggle"
-                  aria-pressed="false"
-                  data-toggle
-                  data-label-show={copy.ui.showInside}
-                  data-label-hide={copy.ui.showOutside}
-                >
-                  <Search className="size-3 shrink-0" aria-hidden="true" />
-                  <span data-toggle-label>{copy.ui.showInside}</span>
-                </button>
-              </div>
+                      <span
+                        class="svc-lens"
+                        data-label={copy.ui.lensLabel}
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="svc-controls">
+                    <p class="svc-hint" aria-hidden="true">
+                      {copy.ui.lensHint}
+                    </p>
+
+                    <button
+                      type="button"
+                      class="svc-toggle"
+                      aria-pressed="false"
+                      data-toggle
+                      data-label-show={copy.ui.showInside}
+                      data-label-hide={copy.ui.showOutside}
+                    >
+                      <Search className="size-3 shrink-0" aria-hidden="true" />
+                      <span data-toggle-label>{copy.ui.showInside}</span>
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Coluna editorial de texto */}
@@ -144,18 +152,29 @@ const closingLink = buildContactLink(copy.closing.message);
                 {service.headline}
               </h3>
 
-              {/* Celular e tablet: antes e depois visual */}
-              <ServiceFlow
-                todayLabel={copy.ui.today}
-                today={service.today}
-                before={service.before}
-                afterLabel={copy.ui.after}
-                after={service.after}
-                gains={service.gains}
-              />
+              {/* Celular e tablet: a comparação (sistemas) ou o antes e depois */}
+              {!lens ? (
+                <div class="mt-6 w-full max-w-md lg:hidden">
+                  <SystemsCompare label={service.pieceLabel.outside} />
+                </div>
+              ) : (
+                <ServiceFlow
+                  todayLabel={copy.ui.today}
+                  today={service.today}
+                  before={service.before}
+                  afterLabel={copy.ui.after}
+                  after={service.after}
+                  gains={service.gains}
+                />
+              )}
 
               {/* Computador: Hoje vs. Como fica (leitura editorial limpa) */}
-              <div class="mt-6 hidden max-w-2xl lg:grid divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              <div
+                class:list={[
+                  "max-w-2xl divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:mt-6",
+                  lens ? "mt-6 hidden lg:grid" : "grid",
+                ]}
+              >
                 <div class="py-4 sm:pr-5">
                   <span class="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted">
                     {copy.ui.today}

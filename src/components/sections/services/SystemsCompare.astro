@@ -1,0 +1,205 @@
+---
+// src/components/sections/services/SystemsCompare.astro
+// Peça de sistemas: a divisória compara o "Hoje" com o quadro de pedidos.
+// Sempre no tema claro. Nomes e pedidos são ilustrativos.
+
+import "./systems-compare.css";
+
+import { getLangFromUrl } from "@/i18n/utils";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+
+const copy = {
+  pt: {
+    hint: "Arraste a divisória para comparar",
+    range: "Comparar antes e depois: quanto do “Hoje” aparece",
+    today: "Hoje",
+    after: "Com o sistema",
+    title: "Pedidos de hoje",
+    live: "ao vivo",
+    accept: "Aceitar",
+    paid: "Pago",
+    columns: ["Novo", "Em andamento", "Entregue"],
+    ana: "Pedido 131 · sexta, 15h",
+    pedro: "Orçamento",
+    carlos: "Entrega às 11h30",
+    bia: "Retirada às 17h",
+    julia: "R$ 86 · Pix",
+    rafa: "R$ 140 · cartão",
+    totals: [["6", "pedidos"], ["R$ 226", "recebidos"], ["1", "para aceitar"]],
+    sheet: "pedidos_final_v3.xlsx",
+    rows: [["Ana", "131??", "sexta"], ["Carlos", "ok", "#REF!"], ["Júlia", "pagou?", ""], ["Pedro", "ligar", ""], ["Bia", "??", "17h?"]],
+    chats: [["Ana", "Conseguiu ver meu pedido?"], ["Carlos", "Já saiu pra entrega?"], ["Júlia", "Mandei o Pix ontem, viu?"]],
+    note: "Cobrar quem mesmo?",
+  },
+  en: {
+    hint: "Drag the divider to compare",
+    range: "Compare before and after: how much of “Today” shows",
+    today: "Today",
+    after: "With the system",
+    title: "Today's orders",
+    live: "live",
+    accept: "Accept",
+    paid: "Paid",
+    columns: ["New", "In progress", "Delivered"],
+    ana: "Order 131 · Friday, 3 pm",
+    pedro: "Quote",
+    carlos: "Delivery at 11:30",
+    bia: "Pickup at 5 pm",
+    julia: "$24 · online",
+    rafa: "$38 · card",
+    totals: [["6", "orders"], ["$62", "received"], ["1", "to accept"]],
+    sheet: "orders_final_v3.xlsx",
+    rows: [["Anna", "131??", "Fri"], ["Chris", "ok", "#REF!"], ["Julia", "paid?", ""], ["Peter", "call", ""], ["Bea", "??", "5pm?"]],
+    chats: [["Anna", "Did you see my order?"], ["Chris", "Has it shipped yet?"], ["Julia", "I paid yesterday, got it?"]],
+    note: "Who still owes us?",
+  },
+}[getLangFromUrl(Astro.url) === "en" ? "en" : "pt"];
+
+const [ana, carlos, julia, pedro, bia] = copy.rows.map((row) => row[0]);
+
+const columns = [
+  [{ name: ana, detail: copy.ana, accept: true }, { name: pedro, detail: copy.pedro }],
+  [{ name: carlos, detail: copy.carlos, progress: 70 }, { name: bia, detail: copy.bia, progress: 35 }],
+  [{ name: julia, detail: copy.julia, paid: true }, { name: "Rafael", detail: copy.rafa, paid: true }],
+];
+---
+
+<div class="sx theme-light" data-compare role="group" aria-label={label}>
+  <!-- Com o sistema -->
+  <div class="sx-layer sx-after" aria-hidden="true">
+    <nav class="sx-side"><b></b><i class="is-on"></i><i></i><i></i></nav>
+
+    <div class="sx-main">
+      <header class="sx-top">
+        <b>{copy.title}</b>
+        <span>{copy.live}</span>
+      </header>
+
+      <div class="sx-board">
+        {columns.map((cards, i) => (
+          <div>
+            <p>{copy.columns[i]}</p>
+            {cards.map((card) => (
+              <div class="sx-card">
+                <b>{card.name}</b>
+                <small>{card.detail}</small>
+                {"accept" in card && <span class="sx-button">{copy.accept}</span>}
+                {"progress" in card && <span class="sx-progress"><i style={`width:${card.progress}%`}></i></span>}
+                {"paid" in card && <em>✓ {copy.paid}</em>}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <footer class="sx-totals">
+        {copy.totals.map(([value, name]) => (
+          <p><b>{value}</b> {name}</p>
+        ))}
+      </footer>
+    </div>
+    <span class="sx-tag sx-tag--after">{copy.after}</span>
+  </div>
+
+  <!-- Hoje -->
+  <div class="sx-layer sx-before" aria-hidden="true">
+    <div class="sx-sheet">
+      <p>{copy.sheet}</p>
+      <table>
+        {copy.rows.map((row) => (
+          <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+        ))}
+      </table>
+    </div>
+
+    {copy.chats.map(([name, text], i) => (
+      <p class="sx-chat" style={`--i:${i}`}><b>{name}</b> {text}</p>
+    ))}
+
+    <p class="sx-note">{copy.note}</p>
+    <span class="sx-tag sx-tag--before">{copy.today}</span>
+  </div>
+
+
+  <span class="sx-divider" aria-hidden="true"><i>↔</i></span>
+  <input type="range" min="0" max="100" value="50" class="sr-only" aria-label={copy.range} />
+</div>
+
+<p class="sx-hint" aria-hidden="true">{copy.hint}</p>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLElement>("[data-compare]").forEach((root) => {
+    const range = root.querySelector<HTMLInputElement>("input");
+    if (!range) return;
+
+    let frame = 0;
+    let used = false;
+
+    const set = (value: number) => {
+      const p = Math.min(Math.max(value, 0), 100);
+      root.style.setProperty("--p", `${p.toFixed(2)}%`);
+      range.value = String(Math.round(p));
+    };
+
+    const stop = () => {
+      used = true;
+      cancelAnimationFrame(frame);
+    };
+
+    const drag = (e: PointerEvent) => {
+      const box = root.getBoundingClientRect();
+      set(((e.clientX - box.left) / box.width) * 100);
+    };
+
+    root.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      stop();
+      root.setPointerCapture(e.pointerId);
+      // No toque, espera o gesto: rolar a página não move a divisória.
+      if (e.pointerType !== "touch") drag(e);
+    });
+
+    root.addEventListener("pointerup", (e) => {
+      if (root.hasPointerCapture(e.pointerId)) drag(e);
+    });
+
+    root.addEventListener("pointermove", (e) => {
+      if (root.hasPointerCapture(e.pointerId)) drag(e);
+    });
+
+    range.addEventListener("input", () => {
+      stop();
+      set(Number(range.value));
+    });
+
+    // Demonstração única: a divisória desliza quando a peça aparece.
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (used) return;
+
+        const start = performance.now();
+        const step = (now: number) => {
+          const t = Math.min((now - start) / 1600, 1);
+          set(88 - 38 * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) frame = requestAnimationFrame(step);
+        };
+        frame = requestAnimationFrame(step);
+      },
+      { threshold: 0.6 },
+    );
+
+    observer.observe(root);
+  });
+</script>
