@@ -9,7 +9,7 @@ import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 
 import { credibilityCopy } from "./i18n";
-import { siteSettings } from "@/data/site-settings";
+import { buildContactLink } from "../services/contact";
 
 const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 const copy = credibilityCopy[lang];
@@ -27,6 +27,7 @@ function daysSince(iso: string, now: Date = new Date()): number {
 
 const formatDays = (iso: string) => numberFormat.format(daysSince(iso));
 const total = String(copy.items.length).padStart(2, "0");
+const bridgeLink = buildContactLink(copy.bridgeMessage);
 ---
 
 <section
@@ -70,7 +71,7 @@ const total = String(copy.items.length).padStart(2, "0");
       <p
         class:list={[
           "mt-8 flex flex-wrap gap-x-3 gap-y-1",
-          "font-mono text-[.72rem]",
+          "font-mono text-xs",
           "tracking-[.04em] text-muted",
         ]}
       >
@@ -105,7 +106,7 @@ const total = String(copy.items.length).padStart(2, "0");
               <span
                 class:list={[
                   "mb-5 block font-mono",
-                  "text-[.7rem] tracking-widest text-muted",
+                  "text-xs tracking-widest text-muted",
                 ]}
               >
                 {String(i + 1).padStart(2, "0")} / {total}
@@ -145,10 +146,16 @@ const total = String(copy.items.length).padStart(2, "0");
                 </svg>
 
                 <div>
+                  <!-- Celular e tablet: resposta enxuta -->
+                  <p class="m-0 text-base leading-[1.8] text-muted sm:text-lg lg:hidden">
+                    {item.answerShort}
+                  </p>
+
                   <p
                     class:list={[
                       "m-0 text-base leading-[1.8]",
                       "text-muted sm:text-lg",
+                      "max-lg:hidden",
                     ]}
                   >
                     {item.answer}
@@ -159,7 +166,7 @@ const total = String(copy.items.length).padStart(2, "0");
                       "group mt-5 inline-flex flex-wrap",
                       "items-center gap-x-2.5 gap-y-1",
                       "border border-border-strong px-3 py-2",
-                      "font-mono text-[.72rem] tracking-[.04em]",
+                      "font-mono text-xs tracking-[.04em]",
                       "text-primary-text no-underline",
                       "transition-colors duration-300",
                       "hover:border-primary-text hover:bg-primary-soft",
@@ -229,7 +236,7 @@ const total = String(copy.items.length).padStart(2, "0");
 
                       <figcaption
                         class:list={[
-                          "mt-3 font-mono text-[.7rem]",
+                          "mt-3 font-mono text-xs",
                           "tracking-[.04em] text-muted",
                         ]}
                       >
@@ -264,7 +271,7 @@ const total = String(copy.items.length).padStart(2, "0");
             "underline-offset-[.35em]",
             "transition-colors hover:decoration-accent",
           ]}
-          href={siteSettings.contact.whatsapp}
+          href={bridgeLink.href}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -323,61 +330,68 @@ const total = String(copy.items.length).padStart(2, "0");
       });
   }
 
+  let motion: AbortController | undefined;
+
   /**
-   * Activates credibility items when they reach the viewport.
-   * Each item animates independently of scroll progress.
+   * Animação guiada pela rolagem:
+   * - a resposta aparece conforme a pergunta sobe na tela;
+   * - perto do fim da resposta, a pergunta é riscada e a linha avança.
    */
   function initCredibilityMotion() {
+    motion?.abort();
+
     const root = document.querySelector<HTMLElement>("[data-credibility]");
-    if (!root) return;
+    const list = root?.querySelector<HTMLElement>(".credibility-list");
+    if (!list) return;
 
-    const list = root.querySelector<HTMLElement>(".credibility-list");
-    const items = root.querySelectorAll<HTMLElement>(".credibility-item");
+    // Com movimento reduzido, o CSS já mostra tudo no estado final.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (!list || !items.length) return;
+    const items = [...list.querySelectorAll<HTMLElement>(".credibility-item")];
+    let frame = 0;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    );
+    const update = () => {
+      frame = 0;
+      const height = window.innerHeight;
+      const listTop = list.getBoundingClientRect().top;
+      let rail = 0;
 
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-      list.classList.add("is-visible");
-      items.forEach((item) => item.classList.add("is-visible"));
-      return;
-    }
+      items.forEach((item) => {
+        const question = item.querySelector("h3");
+        const answer = item.querySelector(".credibility-answer");
+        if (!question || !answer) return;
 
-    const listObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
+        // De 0 (pergunta a 92% da tela) a 1 (pergunta a 62%).
+        const progress =
+          (height * 0.92 - question.getBoundingClientRect().bottom) /
+          (height * 0.3);
+        const reveal = Math.min(Math.max(progress, 0), 1);
+        item.style.setProperty("--reveal", reveal.toFixed(3));
 
-          list.classList.add("is-visible");
-          observer.disconnect();
-        });
-      },
-      {
-        threshold: 0.05,
-      },
-    );
+        if (reveal === 1 && answer.getBoundingClientRect().bottom <= height * 0.8) {
+          item.classList.add("is-done");
+        }
 
-    listObserver.observe(list);
+        if (item.classList.contains("is-done")) {
+          rail = item.getBoundingClientRect().bottom - listTop;
+        }
+      });
 
-    const itemObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
+      list.style.setProperty(
+        "--rail",
+        String(Math.min(rail / list.offsetHeight, 1)),
+      );
+    };
 
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -70% 0px",
-      },
-    );
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
 
-    items.forEach((item) => itemObserver.observe(item));
+    motion = new AbortController();
+    const options = { passive: true, signal: motion.signal };
+    window.addEventListener("scroll", schedule, options);
+    window.addEventListener("resize", schedule, options);
+    update();
   }
 
   function initCredibility() {

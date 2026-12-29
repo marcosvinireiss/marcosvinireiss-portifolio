@@ -28,9 +28,9 @@
   position: absolute;
   inset: 0;
   background: var(--primary-text);
-  transform: scaleY(0);
+  transform: scaleY(var(--rail, 0));
   transform-origin: top;
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Check icon: prepares the SVG path for the drawing animation. */
@@ -39,34 +39,21 @@
   stroke-dashoffset: 1;
 }
 
-/* Initial state: items remain hidden until activated. */
+/* A resposta acompanha a rolagem: o script define --reveal de 0 a 1.
+   Sem JavaScript, fica visível. */
 .credibility-item .credibility-answer {
-  opacity: 0;
-  translate: 0 1.25rem;
+  opacity: var(--reveal, 1);
+  translate: 0 calc((1 - var(--reveal, 1)) * 1.25rem);
 }
 
-.credibility-item .credibility-check path {
-  stroke-dashoffset: 1;
-}
-
-/* Activated state: all item animations run independently of scroll. */
-.credibility-item.is-visible .credibility-question-text {
+/* Fim da leitura: risca a pergunta e desenha o check. */
+.credibility-item.is-done .credibility-question-text {
   animation: credibility-strike 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.credibility-item.is-visible .credibility-answer {
-  animation: credibility-answer 800ms cubic-bezier(0.22, 1, 0.36, 1) 100ms
+.credibility-item.is-done .credibility-check path {
+  animation: credibility-draw 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms
     forwards;
-}
-
-.credibility-item.is-visible .credibility-check path {
-  animation: credibility-draw 600ms cubic-bezier(0.22, 1, 0.36, 1) 250ms
-    forwards;
-}
-
-/* Activated state: progress rail fills when the section enters view. */
-.credibility-list.is-visible .credibility-rail-fill {
-  transform: scaleY(1);
 }
 
 /* Animates the question strike-through and text color. */
@@ -79,19 +66,6 @@
   to {
     color: var(--muted);
     background-size: 100% 0.07em;
-  }
-}
-
-/* Reveals the answer with a vertical entrance. */
-@keyframes credibility-answer {
-  from {
-    opacity: 0;
-    translate: 0 1.25rem;
-  }
-
-  to {
-    opacity: 1;
-    translate: 0 0;
   }
 }
 
@@ -127,9 +101,8 @@
     transition: none;
   }
 
-  .credibility-item.is-visible .credibility-question-text,
-  .credibility-item.is-visible .credibility-answer,
-  .credibility-item.is-visible .credibility-check path {
+  .credibility-item.is-done .credibility-question-text,
+  .credibility-item.is-done .credibility-check path {
     animation: none;
   }
 }

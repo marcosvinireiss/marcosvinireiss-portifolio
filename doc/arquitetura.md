@@ -49,3 +49,5 @@ Em serviços, os mocks com a lente aparecem só a partir de `lg`; abaixo disso, 
 - Ícone de tela inicial: `public/icons/` e `public/site.webmanifest`, gerados a partir do favicon. Regerar quando o logo mudar.
 - Sitemap pela integração `@astrojs/sitemap`; `robots.txt` em `src/pages/robots.txt.ts`.
 - Analytics: Vercel Analytics; identificadores opcionais em `analytics`, nas configurações.
+
+Em credibilidade, a resposta aparece conforme a rolagem (`--reveal`) e a pergunta é riscada perto do fim da leitura. Celular e tablet usam `answerShort`.
