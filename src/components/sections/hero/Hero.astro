@@ -41,19 +41,23 @@ const availabilityVariants = {
 const showAvailability = availability.showBadge;
 const availabilityMessage = availability.message;
 
-// Só a frase de destaque é "digitada": cada letra recebe seu tempo (c),
-// com pausa de 2 ticks entre palavras. A primeira frase já nasce visível.
+// Título "digitado": cada letra recebe seu tempo (c).
+// Pausa de 2 ticks entre palavras e 6 extras antes da linha destacada.
 let tick = 0;
 
-const highlightWords = content.highlight
-  .trim()
-  .split(/\s+/)
-  .map((word) => {
-    const letters = [...word].map((ch) => ({ ch, c: tick++ }));
-    tick += 2;
-    return letters;
+const tokenize = (text: string, endPause: number) => {
+  const words = text.trim().split(/\s+/);
+
+  return words.map((word, idx) => {
+    const items = [...word].map((ch) => ({ ch, c: tick++ }));
+    tick += idx === words.length - 1 ? endPause : 2;
+    return items;
   });
-const totalTicks = tick - 2;
+};
+
+const titleWords = tokenize(content.title, 6);
+const highlightWords = tokenize(content.highlight, 0);
+const totalTicks = tick;
 const fullTitle = `${content.title} ${content.highlight}`;
 ---
 
@@ -102,7 +106,20 @@ const fullTitle = `${content.title} ${content.highlight}`;
       >
         <span class="sr-only">{fullTitle}</span>
 
-        <span class="block" aria-hidden="true">{content.title}</span>
+        <span class="block" aria-hidden="true">
+          {titleWords.map((word, i) => (
+            <>
+              <span class="hv-word">
+                {word.map(({ ch, c }) => (
+                  <span class="hv-ch" data-c={c}>
+                    {ch}
+                  </span>
+                ))}
+              </span>
+              {i < titleWords.length - 1 && " "}
+            </>
+          ))}
+        </span>
 
         <span class="mt-2 block text-[1.15em] text-primary-text sm:mt-0 sm:text-[1em]" aria-hidden="true">
           {highlightWords.map((word, i) => (
