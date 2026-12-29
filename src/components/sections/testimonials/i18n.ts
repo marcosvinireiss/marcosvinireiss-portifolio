@@ -21,6 +21,7 @@ export const testimonialsCopy = {
     position: "de",
     testimonial: "Depoimento",
     results: "depoimentos encontrados",
+    translated: "Traduzido do português",
   },
 
   en: {
@@ -41,5 +42,6 @@ export const testimonialsCopy = {
     position: "of",
     testimonial: "Testimonial",
     results: "testimonials found",
+    translated: "Translated from Portuguese",
   },
 } satisfies Record<Lang, Record<string, string>>;

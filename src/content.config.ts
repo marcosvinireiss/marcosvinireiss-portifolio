@@ -213,12 +213,16 @@ const testimonials = defineCollection({
   schema: z.object({
     name: z.string().min(1),
     role: z.string().optional(),
+    roleEn: z.string().optional(),
     company: z.string().optional(),
 
     quote: z.string().min(1),
+    // Tradução exibida em /en/ quando o original é em português.
+    quoteEn: z.string().optional(),
 
     // Identifica a entrega sobre a qual o cliente está falando.
     context: z.string().optional(),
+    contextEn: z.string().optional(),
 
     language: z.enum(["pt-br", "en"]).default("pt-br"),
 

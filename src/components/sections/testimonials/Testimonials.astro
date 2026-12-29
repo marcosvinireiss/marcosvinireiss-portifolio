@@ -35,13 +35,25 @@ const items = entries.map((entry, index) => {
         : undefined
     : undefined;
 
+  const translated = lang === "en" && data.language === "pt-br";
+  const role = translated ? data.roleEn?.trim() || data.role : data.role;
+  const nameParts = data.name.trim().split(/\s+/);
+  const initials = [nameParts[0], ...nameParts.slice(1).slice(-1)]
+    .map((part) => part.charAt(0).toUpperCase())
+    .join("");
+
   return {
     id: entry.id,
     index,
     ...data,
+    translated,
+    initials,
+    role,
+    quote: ((translated && data.quoteEn) || data.quote).trim(),
+    context: translated ? data.contextEn?.trim() : data.context?.trim(),
     projectHref,
     projectExternal: project?.data.kind === "external",
-    attribution: [data.role, data.company].filter(Boolean).join(" · "),
+    attribution: [role, data.company].filter(Boolean).join(" · "),
   };
 });
 
@@ -111,7 +123,7 @@ const hasMultiple = total > 1;
 
             <figcaption class:list={["mt-8"]}>
               <div class:list={["flex", "items-center", "gap-4"]}>
-                {item.avatar && (
+                {item.avatar ? (
                   <img
                     class:list={[
                       "size-14",
@@ -127,6 +139,25 @@ const hasMultiple = total > 1;
                     loading="lazy"
                     decoding="async"
                   />
+                ) : (
+                  <span
+                    class:list={[
+                      "flex",
+                      "size-14",
+                      "shrink-0",
+                      "items-center",
+                      "justify-center",
+                      "rounded-full",
+                      "bg-surface-elevated",
+                      "font-heading",
+                      "text-base",
+                      "font-medium",
+                      "text-foreground",
+                    ]}
+                    aria-hidden="true"
+                  >
+                    {item.initials}
+                  </span>
                 )}
 
                 <div>
@@ -170,6 +201,12 @@ const hasMultiple = total > 1;
                   )}
                 </div>
               </div>
+
+              {item.translated && (
+                <p class:list={["mt-4", "mb-0", "text-xs", "text-muted"]}>
+                  {copy.translated}
+                </p>
+              )}
 
               {item.context && (
                 <div class:list={["mt-6", "max-w-[58ch]"]}>

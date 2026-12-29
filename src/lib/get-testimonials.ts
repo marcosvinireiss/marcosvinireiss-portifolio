@@ -8,9 +8,13 @@ export async function getTestimonials(lang: TestimonialsLang) {
   const language = lang === "en" ? "en" : "pt-br";
   const locale = lang === "en" ? "en" : "pt-BR";
 
+  // Em inglês também entram os depoimentos em português que têm tradução.
   const entries = await getCollection(
     "testimonials",
-    ({ data }) => data.published && data.language === language,
+    ({ data }) =>
+      data.published &&
+      (data.language === language ||
+        (lang === "en" && Boolean(data.quoteEn?.trim()))),
   );
 
   const collator = new Intl.Collator(locale, {

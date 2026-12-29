@@ -387,6 +387,12 @@ collections:
         widget: "string"
         required: false
 
+      - label: "Cargo / função em inglês"
+        name: "roleEn"
+        widget: "string"
+        required: false
+        hint: "Usado na versão em inglês. Se vazio, repete o cargo original."
+
       - label: "Empresa"
         name: "company"
         widget: "string"
@@ -397,11 +403,23 @@ collections:
         widget: "text"
         hint: "Use o texto autorizado pelo cliente, preservando o sentido original. Não é necessário inserir aspas."
 
+      - label: "Tradução do depoimento para inglês"
+        name: "quoteEn"
+        widget: "text"
+        required: false
+        hint: "Só para depoimento em português. Sem tradução, ele não aparece na versão em inglês."
+
       - label: "Contexto do trabalho"
         name: "context"
         widget: "string"
         required: false
         hint: "Ex.: Site institucional e painel de gerenciamento de conteúdo."
+
+      - label: "Contexto do trabalho em inglês"
+        name: "contextEn"
+        widget: "string"
+        required: false
+        hint: "Usado na versão em inglês. Se vazio, o contexto não aparece na tradução."
 
       - label: "Idioma original"
         name: "language"

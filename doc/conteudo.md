@@ -37,7 +37,7 @@ Renomear o `title` não renomeia o arquivo nem a URL.
 
 ## Depoimentos
 
-Um Markdown por registro em `src/content/testimonials/`. Obrigatórios: `name` e `quote`. `language` é `pt-br` ou `en` e define em qual versão aparece. `projectSlug` liga ao projeto. Destacados vêm primeiro, depois ordem alfabética.
+Um Markdown por registro em `src/content/testimonials/`. Obrigatórios: `name` e `quote`. `language` é `pt-br` ou `en`, o idioma original. Um depoimento em português só aparece em `/en/` com `quoteEn` preenchido, com o aviso de tradução; `roleEn` e `contextEn` são opcionais. Sem `avatar`, aparecem as iniciais. `projectSlug` (nome do arquivo do projeto, sem `.md`) cria o link para a página do projeto. Destacados vêm primeiro, depois ordem alfabética.
 
 Publicar somente depoimentos reais e autorizados.
 
