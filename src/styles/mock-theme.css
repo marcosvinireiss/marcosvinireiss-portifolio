@@ -40,7 +40,8 @@
 }
 
 .dark .mock-theme,
-.dark .svc-stage {
+.dark .svc-stage,
+.hm-light { /* peça que fica clara nos dois temas */
   /* Superfícies com maior separação entre papel e elevação */
   --hm-panel: #ffffff;
   --hm-surface: #f2efe7;

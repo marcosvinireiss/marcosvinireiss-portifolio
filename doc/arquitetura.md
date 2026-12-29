@@ -39,7 +39,7 @@ No hero, o `HeroMock.astro` desenha um site e um painel genéricos sempre no tem
 
 O botão do WhatsApp vira uma barra no rodapé no celular e some enquanto um `[data-primary-cta]` ou o footer estão na tela.
 
-Em serviços, a peça de sistemas é uma comparação com divisória (`SystemsCompare.astro`, sempre no tema claro), em todos os tamanhos de tela; as outras duas usam a lente e aparecem só a partir de `lg`; abaixo disso, `ServiceFlow.astro` mostra o antes e depois (textos `before` e `gains` em `services/i18n.ts`). Os textos dos mocks são traduzidos nas próprias peças, com `tr(pt, en)`.
+Em serviços, sistemas e sites são comparações com divisória (`Compare.astro`, sempre no tema claro), em todos os tamanhos de tela: `SystemsCompare.astro` e `SitesCompare.astro`, que reaproveita `Piece2Outside.astro` no lado novo (abaixo de `lg`, só o telefone). Integrações usa a lente, só a partir de `lg`; abaixo disso, `ServiceFlow.astro` mostra o antes e depois (textos `before` e `gains` em `services/i18n.ts`). Os textos dos mocks são traduzidos nas próprias peças, com `tr(pt, en)`.
 
 ## SEO e ícones
 

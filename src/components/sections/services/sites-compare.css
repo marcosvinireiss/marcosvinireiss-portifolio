@@ -1,0 +1,144 @@
+/* src/components/sections/services/sites-compare.css
+   Conteúdo da peça de sites. Posições iguais às do navegador e do telefone de
+   Piece2Outside, para os dois lados se encontrarem na divisória. */
+
+.sw-new > div {
+  height: 100%;
+}
+
+/* Fundo branco nos dois lados. */
+.sw-new [data-layer] > div:first-child {
+  background: var(--surface) !important;
+}
+
+.sw-device {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.sw-browser {
+  top: 3cqw;
+  left: 3cqw;
+  width: 90cqw;
+  height: 82cqw;
+  border-radius: 1.2cqw;
+  font-size: 2.3cqw;
+}
+
+.sw-phone {
+  top: 52cqw;
+  left: 68cqw;
+  width: 26cqw;
+  height: 46cqw;
+  border-width: 0.35cqw;
+  border-radius: 3cqw;
+  font-size: 0.66cqw; /* a página do computador, encolhida */
+}
+
+.sw-bar {
+  padding: 1em 1.4em;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--muted);
+}
+
+.sw-bar em {
+  margin-right: 1em;
+  color: var(--danger);
+  font-style: normal;
+}
+
+.sw-page {
+  padding: 1.6em 2em;
+  font-family: "Times New Roman", Times, serif;
+  text-align: center;
+}
+
+.sw-page p {
+  margin-bottom: 0.9em;
+}
+
+.sw-page .sw-title {
+  color: #7a0000;
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.sw-building {
+  background: #ffff66;
+}
+
+.sw-menu {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  color: #0000cc;
+}
+
+.sw-content {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1em;
+  margin-bottom: 0.9em;
+  text-align: left;
+}
+
+.sw-content span {
+  display: grid;
+  place-items: center;
+  min-height: 9em;
+  border: 1px dashed var(--border-strong);
+  color: var(--muted);
+}
+
+.sw-page hr {
+  margin: 1em 0;
+  border-color: var(--border);
+}
+
+.sw-foot {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+/* Computador: a etiqueta do lado novo sobe, para não cobrir o telefone. */
+@media (min-width: 64rem) {
+  .sw .cmp-tag--after {
+    top: 4.4cqw;
+    right: 9cqw;
+    bottom: auto;
+  }
+}
+
+/* Celular e tablet: só o telefone, centralizado. */
+@media (max-width: 63.99rem) {
+  .sw-browser {
+    display: none;
+  }
+
+  .sw-phone {
+    top: 4cqw;
+    left: 19.5cqw;
+    width: 61cqw;
+    height: 108cqw;
+    border-radius: 7cqw;
+    font-size: 1.55cqw;
+  }
+
+  /* Amplia Piece2Outside até o telefone dela ocupar o mesmo lugar. */
+  .sw-new > div {
+    /* A peça define largura e posição no próprio style: daí o !important. */
+    top: -118.2cqw;
+    left: -140.35cqw;
+    width: 235cqw !important;
+    height: auto;
+  }
+
+  /* Sem o navegador nem a moldura da peça ampliada. */
+  .sw-new > div > div:last-child,
+  .sw-new [data-part="browser"] {
+    display: none !important;
+  }
+}

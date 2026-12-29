@@ -5,6 +5,8 @@
 
 import "./systems-compare.css";
 
+import Compare from "./Compare.astro";
+
 import { getLangFromUrl } from "@/i18n/utils";
 
 interface Props {
@@ -15,9 +17,6 @@ const { label } = Astro.props;
 
 const copy = {
   pt: {
-    hint: "Arraste a divisória para comparar",
-    range: "Comparar antes e depois: quanto do “Hoje” aparece",
-    today: "Hoje",
     after: "Com o sistema",
     title: "Pedidos de hoje",
     live: "ao vivo",
@@ -37,9 +36,6 @@ const copy = {
     note: "Cobrar quem mesmo?",
   },
   en: {
-    hint: "Drag the divider to compare",
-    range: "Compare before and after: how much of “Today” shows",
-    today: "Today",
     after: "With the system",
     title: "Today's orders",
     live: "live",
@@ -69,9 +65,8 @@ const columns = [
 ];
 ---
 
-<div class="sx theme-light" data-compare role="group" aria-label={label}>
-  <!-- Com o sistema -->
-  <div class="sx-layer sx-after" aria-hidden="true">
+<Compare class="sx" label={label} afterTag={copy.after}>
+  <div slot="after" class="sx-after">
     <nav class="sx-side"><b></b><i class="is-on"></i><i></i><i></i></nav>
 
     <div class="sx-main">
@@ -103,11 +98,9 @@ const columns = [
         ))}
       </footer>
     </div>
-    <span class="sx-tag sx-tag--after">{copy.after}</span>
   </div>
 
-  <!-- Hoje -->
-  <div class="sx-layer sx-before" aria-hidden="true">
+  <div slot="before" class="sx-before">
     <div class="sx-sheet">
       <p>{copy.sheet}</p>
       <table>
@@ -122,84 +115,5 @@ const columns = [
     ))}
 
     <p class="sx-note">{copy.note}</p>
-    <span class="sx-tag sx-tag--before">{copy.today}</span>
   </div>
-
-
-  <span class="sx-divider" aria-hidden="true"><i>↔</i></span>
-  <input type="range" min="0" max="100" value="50" class="sr-only" aria-label={copy.range} />
-</div>
-
-<p class="sx-hint" aria-hidden="true">{copy.hint}</p>
-
-<script>
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-  document.querySelectorAll<HTMLElement>("[data-compare]").forEach((root) => {
-    const range = root.querySelector<HTMLInputElement>("input");
-    if (!range) return;
-
-    let frame = 0;
-    let used = false;
-
-    const set = (value: number) => {
-      const p = Math.min(Math.max(value, 0), 100);
-      root.style.setProperty("--p", `${p.toFixed(2)}%`);
-      range.value = String(Math.round(p));
-    };
-
-    const stop = () => {
-      used = true;
-      cancelAnimationFrame(frame);
-    };
-
-    const drag = (e: PointerEvent) => {
-      const box = root.getBoundingClientRect();
-      set(((e.clientX - box.left) / box.width) * 100);
-    };
-
-    root.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      stop();
-      root.setPointerCapture(e.pointerId);
-      // No toque, espera o gesto: rolar a página não move a divisória.
-      if (e.pointerType !== "touch") drag(e);
-    });
-
-    root.addEventListener("pointerup", (e) => {
-      if (root.hasPointerCapture(e.pointerId)) drag(e);
-    });
-
-    root.addEventListener("pointermove", (e) => {
-      if (root.hasPointerCapture(e.pointerId)) drag(e);
-    });
-
-    range.addEventListener("input", () => {
-      stop();
-      set(Number(range.value));
-    });
-
-    // Demonstração única: a divisória desliza quando a peça aparece.
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        if (used) return;
-
-        const start = performance.now();
-        const step = (now: number) => {
-          const t = Math.min((now - start) / 1600, 1);
-          set(88 - 38 * (1 - Math.pow(1 - t, 3)));
-          if (t < 1) frame = requestAnimationFrame(step);
-        };
-        frame = requestAnimationFrame(step);
-      },
-      { threshold: 0.6 },
-    );
-
-    observer.observe(root);
-  });
-</script>
+</Compare>

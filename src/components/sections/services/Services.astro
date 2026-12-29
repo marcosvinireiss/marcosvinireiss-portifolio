@@ -15,10 +15,9 @@ import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { servicesCopy } from "./i18n";
 import { buildContactLink } from "./contact";
 import ServiceFlow from "./ServiceFlow.astro";
+import SitesCompare from "./SitesCompare.astro";
 import SystemsCompare from "./SystemsCompare.astro";
 import {
-  Piece2Inside,
-  Piece2Outside,
   Piece3Inside,
   Piece3Outside,
 } from "./pieces";
@@ -27,12 +26,10 @@ const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 const copy = servicesCopy[lang];
 
 const pieces = {
-  2: { Outside: Piece2Outside, Inside: Piece2Inside },
   3: { Outside: Piece3Outside, Inside: Piece3Inside },
 } as const;
 
 const outsideVariants = {
-  2: "mockup",
   3: "mockup",
 } as const;
 
@@ -68,11 +65,13 @@ const closingLink = buildContactLink(copy.closing.message);
     <!-- Bancada: mobile empilhado, desktop em linhas editoriais -->
     <div class="mt-16 grid gap-20 lg:mt-24 lg:gap-0">
       {copy.services.map((service) => {
-        // A peça 1 é a comparação com divisória; as demais, a lente.
+        // Sistemas e sites comparam com divisória; a peça 3 ainda usa a lente.
+        const Compare =
+          service.piece === 1 ? SystemsCompare : service.piece === 2 ? SitesCompare : null;
         const lens =
-          service.piece === 1
-            ? null
-            : { ...pieces[service.piece], variant: outsideVariants[service.piece] };
+          service.piece === 3
+            ? { ...pieces[service.piece], variant: outsideVariants[service.piece] }
+            : null;
         const link = buildContactLink(service.cta.message);
 
         return (
@@ -83,11 +82,11 @@ const closingLink = buildContactLink(copy.closing.message);
           >
             {/* Coluna visual (só no computador): peça 1:1 */}
             <div class="svc-figure hidden w-full flex-col self-center lg:flex">
-              {!lens ? (
+              {Compare ? (
                 <div class="w-full self-center">
-                  <SystemsCompare label={service.pieceLabel.outside} />
+                  <Compare label={service.pieceLabel.outside} />
                 </div>
-              ) : (
+              ) : lens && (
                 <>
                   <div class="svc-piece svc-stage w-full self-center">
                     <div class="svc-layers" data-layers>
@@ -152,10 +151,10 @@ const closingLink = buildContactLink(copy.closing.message);
                 {service.headline}
               </h3>
 
-              {/* Celular e tablet: a comparação (sistemas) ou o antes e depois */}
-              {!lens ? (
+              {/* Celular e tablet: a comparação ou o antes e depois */}
+              {Compare ? (
                 <div class="mt-6 w-full max-w-md lg:hidden">
-                  <SystemsCompare label={service.pieceLabel.outside} />
+                  <Compare label={service.pieceLabel.outside} />
                 </div>
               ) : (
                 <ServiceFlow
@@ -172,7 +171,7 @@ const closingLink = buildContactLink(copy.closing.message);
               <div
                 class:list={[
                   "max-w-2xl divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:mt-6",
-                  lens ? "mt-6 hidden lg:grid" : "grid",
+                  Compare ? "grid" : "mt-6 hidden lg:grid",
                 ]}
               >
                 <div class="py-4 sm:pr-5">

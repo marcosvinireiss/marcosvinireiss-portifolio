@@ -1,0 +1,115 @@
+/* src/components/sections/services/compare.css
+   Base da comparação com divisória. Tamanhos em cqw. */
+
+.cmp {
+  --p: 50%;
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--foreground);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.cmp p {
+  margin: 0;
+}
+
+.cmp-layer {
+  position: absolute;
+  inset: 0;
+  line-height: 1.4;
+  background: var(--surface);
+}
+
+.cmp-before {
+  clip-path: inset(0 calc(100% - var(--p)) 0 0);
+}
+
+/* ---------- Divisória ---------- */
+
+.cmp-tag {
+  position: absolute;
+  bottom: 3cqw;
+  padding: 0.8cqw 2.4cqw;
+  border-radius: 5cqw;
+  font-size: 2.4cqw;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.cmp-tag--before {
+  left: 3cqw;
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.cmp-tag--after {
+  right: 3cqw;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.cmp-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--p);
+  width: 2px;
+  background: var(--primary);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.cmp-divider i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 7cqw;
+  height: 7cqw;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 3.6cqw;
+  font-style: normal;
+  translate: -50% -50%;
+}
+
+.cmp:has(input:focus-visible) .cmp-divider i {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.cmp-hint {
+  display: flex;
+  align-items: center;
+  height: 3rem;
+  margin: 0;
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+@media (max-width: 63.99rem) {
+  .cmp {
+    aspect-ratio: 4 / 5;
+  }
+
+  .cmp-tag {
+    font-size: 3.4cqw;
+  }
+
+  .cmp-divider i {
+    width: 11cqw;
+    height: 11cqw;
+    font-size: 5.6cqw;
+  }
+}

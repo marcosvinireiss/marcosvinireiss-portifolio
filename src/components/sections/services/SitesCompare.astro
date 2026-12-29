@@ -1,0 +1,74 @@
+---
+// src/components/sections/services/SitesCompare.astro
+// Peça de sites: o site antigo (Hoje) e o novo, no computador e no celular.
+// Abaixo de lg, só o celular. O site novo reaproveita Piece2Outside.
+
+import "@/styles/mock-theme.css";
+import "./sites-compare.css";
+
+import Compare from "./Compare.astro";
+import Piece2Outside from "./pieces/Piece2Outside.astro";
+import { getLangFromUrl } from "@/i18n/utils";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+
+const copy = {
+  pt: {
+    after: "Com o novo site",
+    url: "suaempresa.com.br",
+    insecure: "Não seguro",
+    title: "Bem-vindo ao nosso site!!!",
+    building: "*** Página em construção ***",
+    menu: ["Home", "Quem somos", "Produtos", "Fotos", "Contato"],
+    text: "Somos uma empresa com tradição no mercado, sempre buscando a melhor qualidade para nossos clientes e amigos. Navegue pelo nosso site e conheça nossos produtos e serviços.",
+    image: "imagem não encontrada",
+    call: "Para orçamentos, ligue no horário comercial ou envie um fax.",
+    visits: "Visitante nº 000142",
+    updated: "Última atualização: março de 2014",
+  },
+  en: {
+    after: "With the new site",
+    url: "yourcompany.com",
+    insecure: "Not secure",
+    title: "Welcome to our website!!!",
+    building: "*** Page under construction ***",
+    menu: ["Home", "About us", "Products", "Photos", "Contact"],
+    text: "We are a company with a long tradition, always seeking the best quality for our customers and friends. Browse our website to learn about our products and services.",
+    image: "image not found",
+    call: "For quotes, call during business hours or send us a fax.",
+    visits: "Visitor no. 000142",
+    updated: "Last updated: March 2014",
+  },
+}[getLangFromUrl(Astro.url) === "en" ? "en" : "pt"];
+---
+
+<Compare class="sw" label={label} afterTag={copy.after}>
+  <div slot="after" class="sw-new hm-light">
+    <Piece2Outside />
+  </div>
+
+  <Fragment slot="before">
+    {/* A mesma página nos dois: no celular ela só encolhe. */}
+    {["browser", "phone"].map((device) => (
+      <div class={`sw-device sw-${device}`}>
+        <div class="sw-bar"><em>⚠ {copy.insecure}</em> {copy.url}</div>
+        <div class="sw-page">
+          <p class="sw-title">{copy.title}</p>
+          <p class="sw-building">{copy.building}</p>
+          <p class="sw-menu">{copy.menu.map((item) => <u>{item}</u>)}</p>
+          <div class="sw-content">
+            <p>{copy.text}</p>
+            <span>✕ {copy.image}</span>
+          </div>
+          <p>{copy.call}</p>
+          <hr />
+          <p class="sw-foot">{copy.visits} · {copy.updated}</p>
+        </div>
+      </div>
+    ))}
+  </Fragment>
+</Compare>

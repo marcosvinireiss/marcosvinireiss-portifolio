@@ -138,7 +138,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
             "Olá, Marcos! Vi seu portfólio e quero conversar sobre um site ou landing page.",
         },
         pieceLabel: {
-          outside: "Ilustração de um site aberto no navegador e no celular",
+          outside: "Comparação: um site antigo, ilegível no celular, ao lado do site novo",
           inside:
             "Esquema técnico da página: seções, carregamento, SEO e blocos editáveis",
         },
@@ -288,7 +288,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
             "Hi Marcos! I saw your portfolio and I'd like to talk about a website or landing page.",
         },
         pieceLabel: {
-          outside: "Illustration of a website open in a browser and on a phone",
+          outside: "Comparison: an old website, unreadable on a phone, next to the new one",
           inside:
             "Technical diagram of the page: sections, loading, SEO and editable blocks",
         },

@@ -1,24 +1,5 @@
 /* src/components/sections/services/systems-compare.css
-   Comparação "Hoje x Com o sistema". Tamanhos em cqw: a peça é quadrada. */
-
-.sx {
-  --p: 50%;
-  position: relative;
-  aspect-ratio: 1;
-  container-type: inline-size;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--foreground);
-  cursor: ew-resize;
-  touch-action: pan-y;
-  user-select: none;
-}
-
-.sx p {
-  margin: 0;
-}
+   Conteúdo da peça de sistemas. A divisória fica em compare.css. */
 
 .sx b {
   font-weight: 600;
@@ -28,11 +9,10 @@
   font-style: normal;
 }
 
-.sx-layer {
-  position: absolute;
-  inset: 0;
+.sx-after,
+.sx-before {
+  height: 100%;
   font-size: 2.5cqw;
-  line-height: 1.4;
 }
 
 /* ---------- Com o sistema ---------- */
@@ -185,11 +165,6 @@
 
 /* ---------- Hoje ---------- */
 
-.sx-before {
-  background: var(--surface);
-  clip-path: inset(0 calc(100% - var(--p)) 0 0);
-}
-
 .sx-sheet {
   position: absolute;
   top: 4cqw;
@@ -247,81 +222,11 @@
   rotate: -4deg;
 }
 
-/* ---------- Divisória ---------- */
-
-.sx-tag {
-  position: absolute;
-  bottom: 3cqw;
-  padding: 0.8cqw 2.4cqw;
-  border-radius: 5cqw;
-  font-size: 2.4cqw;
-  font-weight: 600;
-  pointer-events: none;
-}
-
-.sx-tag--before {
-  left: 3cqw;
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.sx-tag--after {
-  right: 3cqw;
-  background: var(--primary);
-  color: var(--on-primary);
-}
-
-.sx-divider {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--p);
-  width: 2px;
-  background: var(--primary);
-  translate: -50% 0;
-  pointer-events: none;
-}
-
-.sx-divider i {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 7cqw;
-  height: 7cqw;
-  border-radius: 50%;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-size: 3.6cqw;
-  font-style: normal;
-  translate: -50% -50%;
-}
-
-.sx:has(input:focus-visible) .sx-divider i {
-  outline: 3px solid var(--foreground);
-  outline-offset: 2px;
-}
-
-.sx-hint {
-  display: flex;
-  align-items: center;
-  height: 3rem;
-  margin: 0;
-  font-family: var(--font-code);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-
 /* ---------- Celular e tablet: lista em vez de colunas, letras maiores ---------- */
 
 @media (max-width: 63.99rem) {
-  .sx {
-    aspect-ratio: 4 / 5;
-  }
-
-  .sx-layer {
+  .sx-after,
+  .sx-before {
     font-size: 3.8cqw;
   }
 
@@ -428,16 +333,6 @@
   .sx-note {
     top: 109cqw;
     left: 52cqw;
-  }
-
-  .sx-tag {
-    font-size: 3.4cqw;
-  }
-
-  .sx-divider i {
-    width: 11cqw;
-    height: 11cqw;
-    font-size: 5.6cqw;
   }
 }
 
