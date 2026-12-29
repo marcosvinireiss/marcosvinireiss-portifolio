@@ -92,7 +92,7 @@ const professionalLinks = [
       >
         <div
           class:list={[
-            "aspect-9/16 overflow-hidden",
+            "aspect-4/5 overflow-hidden min-[900px]:aspect-9/16",
             "bg-surface-elevated",
           ]}
         >
@@ -104,7 +104,7 @@ const professionalLinks = [
             loading="lazy"
             decoding="async"
             style={`object-position: ${portrait.position};`}
-            class:list={["block h-full w-full", "aspect-9/16 object-cover"]}
+            class:list={["block h-full w-full object-cover"]}
           />
         </div>
 
@@ -113,7 +113,7 @@ const professionalLinks = [
             "mt-[0.85rem] flex items-center gap-[0.7rem]",
             "text-muted",
             "font-mono",
-            "text-[0.65rem] leading-[1.6] tracking-[0.04em]",
+            "text-xs leading-[1.6] tracking-[0.04em]",
           ]}
         >
           <span
@@ -212,7 +212,7 @@ const professionalLinks = [
             class:list={[
               "mb-[0.3rem] block",
               "font-mono",
-              "text-[0.65rem] uppercase tracking-wider",
+              "text-xs uppercase tracking-wider",
               "text-foreground",
             ]}
           >
