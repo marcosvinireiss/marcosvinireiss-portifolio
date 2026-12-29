@@ -125,36 +125,31 @@ const cards = targetIds
             rel={project.external ? "noopener noreferrer" : undefined}
             class="flex flex-col no-underline"
           >
-            {/* Imagem: no celular, o computador e o celular inteiros, sem recorte */}
+            {/* Imagem: no celular, só o print mobile inteiro; a partir de sm, o de computador */}
             <div
               class:list={[
-                "relative w-full overflow-hidden border border-border bg-surface sm:aspect-video",
-                project.mobileImage ? "aspect-4/3" : "aspect-video",
+                "relative w-full overflow-hidden sm:aspect-video sm:border sm:border-border sm:bg-surface",
+                !project.mobileImage && "aspect-video border border-border bg-surface",
               ]}
             >
               {project.image && (
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  loading="lazy"
-                  decoding="async"
-                  class:list={[
-                    "block transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:static sm:size-full sm:border-0 sm:object-cover sm:shadow-none",
-                    project.mobileImage
-                      ? "absolute top-[9%] left-[4%] h-auto w-[80%] rounded-sm border border-foreground/15 shadow-lg"
-                      : "size-full object-cover",
-                  ]}
-                />
-              )}
-
-              {project.mobileImage && (
-                <img
-                  src={project.mobileImage}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  class="absolute right-[4%] bottom-[5%] h-[84%] w-auto rounded-xl border-4 border-foreground/80 shadow-xl sm:hidden!"
-                />
+                <picture>
+                  {project.mobileImage && (
+                    <source media="(max-width: 639px)" srcset={project.mobileImage} />
+                  )}
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    loading="lazy"
+                    decoding="async"
+                    class:list={[
+                      "transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:size-full sm:rounded-none sm:border-0 sm:object-cover",
+                      project.mobileImage
+                        ? "mx-auto h-72 w-auto rounded-2xl border border-border"
+                        : "size-full object-cover",
+                    ]}
+                  />
+                </picture>
               )}
             </div>
 
