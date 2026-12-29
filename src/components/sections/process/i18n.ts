@@ -41,6 +41,8 @@ type ProcessCopy = {
     steps: MobileStep[];
     pricingTitle: string;
     pricingNote: string;
+    /** Mensagem genérica: no celular não se sabe o tipo de projeto. */
+    message: string;
   };
   agreements: {
     title: string;
@@ -61,9 +63,9 @@ export const processCopy: Record<Lang, ProcessCopy> = {
     conversation: {
       title: "Primeiro, uma conversa sem compromisso.",
       description:
-        "Agendamos pelo WhatsApp uma chamada de vídeo gratuita. Geralmente dura de 50 minutos a 1 hora, com o tempo necessário para entender seu negócio. O que conversamos vira um resumo para alinhar os próximos passos.",
+        "Agendamos pelo WhatsApp uma chamada de vídeo gratuita. Dura cerca de 1 hora, o tempo necessário para entender seu negócio. O que conversamos vira um resumo para alinhar os próximos passos.",
       mobileDescription:
-        "Chamada gratuita de até 1h pelo WhatsApp para entender seu negócio e alinhar os próximos passos por escrito.",
+        "Chamada gratuita de cerca de 1 hora pelo WhatsApp para entender seu negócio e alinhar os próximos passos por escrito.",
     },
     mobile: {
       stepsTitle: "Como funciona na prática",
@@ -90,7 +92,9 @@ export const processCopy: Record<Lang, ProcessCopy> = {
           delivery: "Projeto no ar",
         },
       ],
-      pricingTitle: "Referência por tipo de projeto",
+      pricingTitle: "Valores a partir de, por tipo de projeto",
+      message:
+        "Olá, Marcos! Vi como funciona seu processo e gostaria de agendar uma conversa gratuita sobre o meu projeto.",
       pricingNote: "Prazo e valor finais são fechados após o alinhamento.",
     },
     agreements: [
@@ -225,9 +229,9 @@ export const processCopy: Record<Lang, ProcessCopy> = {
     conversation: {
       title: "First, a conversation with no commitment.",
       description:
-        "We schedule a free video call over WhatsApp. It usually takes 50 minutes to an hour, with enough time to understand your business. The conversation becomes a written summary to align the next steps.",
+        "We schedule a free video call over WhatsApp. It takes about 1 hour, enough time to understand your business. The conversation becomes a written summary to align the next steps.",
       mobileDescription:
-        "Free video call up to 1h on WhatsApp to understand your business and align the next steps in writing.",
+        "Free video call of about 1 hour on WhatsApp to understand your business and align the next steps in writing.",
     },
     mobile: {
       stepsTitle: "How it works in practice",
@@ -253,7 +257,9 @@ export const processCopy: Record<Lang, ProcessCopy> = {
           delivery: "Live project",
         },
       ],
-      pricingTitle: "Starting reference by project",
+      pricingTitle: "Starting prices by project type",
+      message:
+        "Hi Marcos! I saw how your process works and would like to schedule a free conversation about my project.",
       pricingNote:
         "Final timeline and price are defined after scope alignment.",
     },
