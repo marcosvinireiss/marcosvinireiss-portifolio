@@ -1,0 +1,118 @@
+---
+// src/components/sections/services/ApisCompare.astro
+// Peça de integrações: o mesmo pedido feito na mão (Hoje) e como fluxo automático,
+// no estilo de um diagrama de automação. Os dois lados usam as mesmas posições.
+
+import "./apis-compare.css";
+
+import {
+  BellRing, Clock, Copy, CreditCard, Database, MessageCircle, Search, Send, ShoppingCart, User,
+} from "lucide-react";
+
+import Compare from "./Compare.astro";
+import { getLangFromUrl } from "@/i18n/utils";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+
+const copy = {
+  pt: {
+    after: "Com a automação",
+    title: ["Automação de pedidos", "Pedido feito na mão"],
+    status: ["Ativa", "Manual"],
+    yes: "Sim",
+    no: "Não",
+    auto: [
+      ["Novo pedido", "começa sozinho"],
+      ["Salvar no sistema", "sem digitar"],
+      ["Pagou?", "confere no banco"],
+      ["Avisar cliente", "na hora"],
+      ["Lembrar de pagar", "automático"],
+    ],
+    manual: [
+      ["Chegou mensagem", "alguém precisa ver"],
+      ["Copiar na planilha", "digitar tudo"],
+      ["Abrir o extrato", "procurar um a um"],
+      ["Avisar cliente", "quando der"],
+      ["Cobrar", "esqueceram"],
+    ],
+  },
+  en: {
+    after: "With automation",
+    title: ["Order automation", "Order handled by hand"],
+    status: ["Active", "Manual"],
+    yes: "Yes",
+    no: "No",
+    auto: [
+      ["New order", "starts by itself"],
+      ["Save to system", "no typing"],
+      ["Paid?", "checks the bank"],
+      ["Notify customer", "instantly"],
+      ["Payment reminder", "automatic"],
+    ],
+    manual: [
+      ["Message arrives", "someone must see"],
+      ["Copy to sheet", "type it all"],
+      ["Open statement", "search one by one"],
+      ["Notify customer", "when possible"],
+      ["Chase payment", "forgotten"],
+    ],
+  },
+}[getLangFromUrl(Astro.url) === "en" ? "en" : "pt"];
+
+// Posição de cada passo, em % da peça.
+const spots = [
+  { x: 50, y: 20 },
+  { x: 50, y: 38 },
+  { x: 50, y: 56 },
+  { x: 26, y: 78 },
+  { x: 74, y: 78 },
+];
+const sides = [
+  { name: "after", steps: copy.auto, icons: [ShoppingCart, Database, CreditCard, Send, BellRing], i: 0 },
+  { name: "before", steps: copy.manual, icons: [MessageCircle, Copy, Search, User, Clock], i: 1 },
+];
+---
+
+<Compare class="ax" label={label} afterTag={copy.after}>
+  {sides.map((side) => (
+    <div slot={side.name} class={`ax-flow ax-${side.name}`}>
+      <header class="ax-top">
+        <b>{copy.title[side.i]}</b>
+        <span>{copy.status[side.i]}</span>
+      </header>
+
+      <svg class="ax-wires" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M50 20V56" />
+        <path d="M50 56V67H26V78" />
+        <path d="M50 67H74V78" />
+      </svg>
+
+      {side.name === "after" ? (
+        <>
+          <span class="ax-branch" style="left:32%">{copy.yes}</span>
+          <span class="ax-branch" style="left:68%">{copy.no}</span>
+        </>
+      ) : (
+        <>
+          <span class="ax-break" style="left:50%; top:29%">✕</span>
+          <span class="ax-break" style="left:50%; top:47%">✕</span>
+          <span class="ax-break" style="left:38%; top:67%">✕</span>
+        </>
+      )}
+
+      {side.steps.map(([title, detail], i) => {
+        const Icon = side.icons[i];
+        return (
+          <div class="ax-node" style={`left:${spots[i].x}%; top:${spots[i].y}%`}>
+            <span class="ax-icon"><Icon /></span>
+            <p><b>{title}</b><small>{detail}</small></p>
+          </div>
+        );
+      })}
+    </div>
+  ))}
+</Compare>

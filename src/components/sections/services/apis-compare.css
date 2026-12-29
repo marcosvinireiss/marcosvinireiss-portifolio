@@ -1,0 +1,214 @@
+/* src/components/sections/services/apis-compare.css
+   Conteúdo da peça de integrações. A divisória fica em compare.css. */
+
+.ax-flow {
+  position: absolute;
+  inset: 0;
+  font-size: 2.5cqw;
+  background-image: radial-gradient(var(--border) 0.35cqw, transparent 0.35cqw);
+  background-size: 5cqw 5cqw;
+}
+
+.ax-top {
+  position: absolute;
+  top: 3cqw;
+  right: 3cqw;
+  left: 3cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 3.6cqw;
+}
+
+.ax b {
+  font-weight: 600;
+}
+
+.ax-top span {
+  padding: 0.6cqw 2.2cqw;
+  border: 1px solid currentColor;
+  border-radius: 5cqw;
+  background: var(--surface);
+  color: var(--success);
+  font-family: var(--font-body);
+  font-size: 2.3cqw;
+  font-weight: 600;
+}
+
+.ax-before .ax-top span {
+  color: var(--danger);
+}
+
+.ax-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ax-wires path {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+  vector-effect: non-scaling-stroke;
+  animation: ax-flow 0.8s linear infinite;
+}
+
+.ax-before .ax-wires path {
+  stroke: var(--border-strong);
+  stroke-dasharray: 3 7;
+  animation: none;
+}
+
+.ax-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  width: 44cqw;
+  height: 12cqw;
+  padding: 0 2cqw;
+  border: 1px solid var(--border-strong);
+  border-radius: 2.4cqw;
+  background: var(--surface);
+  box-shadow: 0 1cqw 2.4cqw #00000014;
+  translate: -50% -50%;
+  transition:
+    border-color 0.2s,
+    scale 0.2s;
+}
+
+.ax-node:hover {
+  border-color: var(--primary);
+  scale: 1.04;
+}
+
+/* O gatilho tem o lado esquerdo arredondado, como nos editores de fluxo. */
+.ax-after .ax-node:first-of-type {
+  border-radius: 6cqw 2.4cqw 2.4cqw 6cqw;
+}
+
+.ax-before .ax-node {
+  border-style: dashed;
+  rotate: -2deg;
+}
+
+.ax-before .ax-node:nth-of-type(even) {
+  rotate: 2deg;
+}
+
+.ax-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 8cqw;
+  height: 8cqw;
+  border-radius: 1.8cqw;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.ax-before .ax-icon {
+  background: var(--surface-elevated);
+  color: var(--muted);
+}
+
+.ax-icon svg {
+  width: 4.6cqw;
+  height: 4.6cqw;
+}
+
+.ax-node p {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.ax-node b,
+.ax-node small {
+  display: block;
+}
+
+.ax-node small {
+  color: var(--muted);
+  font-size: 0.86em;
+}
+
+.ax-branch,
+.ax-break {
+  position: absolute;
+  translate: -50% -50%;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.ax-branch {
+  top: 67%;
+  padding: 0.2cqw 1.6cqw;
+  border: 1px solid var(--primary);
+  border-radius: 5cqw;
+  color: var(--primary-text);
+}
+
+.ax-break {
+  padding: 0 1cqw;
+  color: var(--danger);
+  font-size: 3.4cqw;
+}
+
+@keyframes ax-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .ax-flow {
+    font-size: 3.3cqw;
+  }
+
+  .ax-top {
+    font-size: 4.6cqw;
+  }
+
+  .ax-top span {
+    font-size: 3.2cqw;
+  }
+
+  .ax-node {
+    gap: 1.6cqw;
+    width: 46cqw;
+    height: 16cqw;
+    padding: 0 1.6cqw;
+  }
+
+  /* Os três passos do tronco têm espaço para ser mais largos. */
+  .ax-node:nth-of-type(-n + 3) {
+    width: 62cqw;
+  }
+
+  .ax-icon {
+    width: 9cqw;
+    height: 9cqw;
+  }
+
+  .ax-icon svg {
+    width: 5.4cqw;
+    height: 5.4cqw;
+  }
+
+  .ax-break {
+    font-size: 4.4cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-wires path {
+    animation: none;
+  }
+
+  .ax-node {
+    transition: none;
+  }
+}

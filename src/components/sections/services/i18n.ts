@@ -8,9 +8,6 @@ export type Service = {
   headline: string;
   today: string;
   after: string;
-  /** Exemplos ilustrativos do antes e depois, mostrados no celular e tablet. */
-  before: string[];
-  gains: string[];
   chips: string[];
   proof: {
     project: string;
@@ -18,7 +15,7 @@ export type Service = {
     text: string;
   };
   cta: { label: string; message: string };
-  pieceLabel: { outside: string; inside: string };
+  pieceLabel: string;
 };
 
 export type ServicesCopy = {
@@ -29,10 +26,6 @@ export type ServicesCopy = {
     today: string;
     after: string;
     proof: string;
-    showInside: string;
-    showOutside: string;
-    lensHint: string;
-    lensLabel: string;
   };
   services: Service[];
   closing: {
@@ -53,10 +46,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
       today: "Hoje",
       after: "Como fica",
       proof: "Já fiz",
-      showInside: "Ver por dentro",
-      showOutside: "Ver resultado",
-      lensHint: "Passe o mouse para ver por dentro",
-      lensLabel: "por dentro",
     },
     services: [
       {
@@ -69,16 +58,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           "A operação vive em planilhas, WhatsApp e na memória de quem trabalha.",
         after:
           "Tudo centralizado em um único painel, com perfis de acesso e dados atualizados em tempo real.",
-        before: [
-          "Planilha “controle_final_v3”",
-          "“Vocês viram meu pedido?”",
-          "“Quem ficou de cobrar?”",
-        ],
-        gains: [
-          "Pedidos e clientes num só painel",
-          "Cada pessoa vê o que precisa",
-          "Pendência sempre com responsável",
-        ],
         chips: [
           "Painéis administrativos",
           "Sistemas de gestão",
@@ -95,12 +74,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           message:
             "Olá, Marcos! Vi seu portfólio e quero conversar sobre um sistema web para o meu negócio.",
         },
-        pieceLabel: {
-          outside:
-            "Comparação: planilha e mensagens soltas viram um quadro com os pedidos do dia",
-          inside:
-            "Esquema técnico do painel: perfis de acesso e relações entre as informações do sistema",
-        },
+        pieceLabel: "Comparação: planilha e mensagens soltas viram um quadro com os pedidos do dia",
       },
       {
         id: "sites",
@@ -111,16 +85,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         today: "O cliente busca seu nome e encontra um site antigo, ou nada.",
         after:
           "Uma página rápida, clara e responsiva que posiciona sua marca e transforma visitas em contatos.",
-        before: [
-          "Site desatualizado",
-          "Difícil de ler no celular",
-          "Cliente não acha como falar com você",
-        ],
-        gains: [
-          "Abre rápido em qualquer tela",
-          "Mostra com clareza o que você faz",
-          "WhatsApp a um toque",
-        ],
         chips: [
           "Sites institucionais",
           "Landing pages",
@@ -137,11 +101,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           message:
             "Olá, Marcos! Vi seu portfólio e quero conversar sobre um site ou landing page.",
         },
-        pieceLabel: {
-          outside: "Comparação: um site antigo, ilegível no celular, ao lado do site novo",
-          inside:
-            "Esquema técnico da página: seções, carregamento, SEO e blocos editáveis",
-        },
+        pieceLabel: "Comparação: um site antigo, ilegível no celular, ao lado do site novo",
       },
       {
         id: "apis",
@@ -152,16 +112,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         today: "Alguém copia dados de um sistema para outro todos os dias.",
         after:
           "Os sistemas conversam sozinhos: uma ação acontece e as informações se sincronizam sem retrabalho.",
-        before: [
-          "Copiar o pedido para a planilha",
-          "Conferir o pagamento na mão",
-          "Avisar um cliente de cada vez",
-        ],
-        gains: [
-          "Pedido registrado sozinho",
-          "Pagamento confirmado no sistema",
-          "Cliente avisado na hora",
-        ],
         chips: [
           "APIs REST",
           "Integração entre sistemas",
@@ -178,11 +128,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           message:
             "Olá, Marcos! Vi seu portfólio e quero conversar sobre uma API ou integração entre sistemas.",
         },
-        pieceLabel: {
-          outside: "Ilustração de dois sistemas conectados e sincronizados",
-          inside:
-            "Esquema técnico da conexão: requisição, resposta e dados trafegando entre os sistemas",
-        },
+        pieceLabel: "Comparação: um pedido feito na mão ao lado do mesmo pedido como fluxo automático",
       },
     ],
     closing: {
@@ -203,10 +149,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
       today: "Today",
       after: "How it works",
       proof: "Done before",
-      showInside: "See inside",
-      showOutside: "See result",
-      lensHint: "Move your mouse to see inside",
-      lensLabel: "inside",
     },
     services: [
       {
@@ -218,16 +160,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           "Operations live in spreadsheets, WhatsApp and in people's heads.",
         after:
           "Everything centralized in a single dashboard, with access roles and real-time data.",
-        before: [
-          "“final_v3” spreadsheet",
-          "“Did you see my order?”",
-          "“Who was going to follow up?”",
-        ],
-        gains: [
-          "Orders and customers in one dashboard",
-          "Each person sees what they need",
-          "Every pending item has an owner",
-        ],
         chips: [
           "Admin panels",
           "Management systems",
@@ -244,12 +176,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           message:
             "Hi Marcos! I saw your portfolio and I'd like to talk about a web system for my business.",
         },
-        pieceLabel: {
-          outside:
-            "Comparison: a spreadsheet and scattered messages become a board with the day's orders",
-          inside:
-            "Technical diagram of the panel: access roles and how the data relates",
-        },
+        pieceLabel: "Comparison: a spreadsheet and scattered messages become a board with the day's orders",
       },
       {
         id: "sites",
@@ -261,16 +188,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           "Customers search your name and find an outdated site, or nothing.",
         after:
           "A fast, clear, responsive page that positions your brand and turns visits into inquiries.",
-        before: [
-          "Outdated website",
-          "Hard to read on a phone",
-          "Customers can't find how to reach you",
-        ],
-        gains: [
-          "Loads fast on any screen",
-          "Shows clearly what you do",
-          "WhatsApp one tap away",
-        ],
         chips: [
           "Corporate websites",
           "Landing pages",
@@ -287,11 +204,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           message:
             "Hi Marcos! I saw your portfolio and I'd like to talk about a website or landing page.",
         },
-        pieceLabel: {
-          outside: "Comparison: an old website, unreadable on a phone, next to the new one",
-          inside:
-            "Technical diagram of the page: sections, loading, SEO and editable blocks",
-        },
+        pieceLabel: "Comparison: an old website, unreadable on a phone, next to the new one",
       },
       {
         id: "apis",
@@ -301,16 +214,6 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         today: "Someone copies data from one system to another every day.",
         after:
           "Your systems talk to each other automatically: an action occurs and data syncs without manual work.",
-        before: [
-          "Copying orders into a spreadsheet",
-          "Checking payments by hand",
-          "Messaging customers one by one",
-        ],
-        gains: [
-          "Orders are recorded automatically",
-          "Payments confirmed in the system",
-          "Customers notified right away",
-        ],
         chips: [
           "REST APIs",
           "System integration",
@@ -327,11 +230,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           message:
             "Hi Marcos! I saw your portfolio and I'd like to talk about an API or system integration.",
         },
-        pieceLabel: {
-          outside: "Illustration of two connected, synchronized systems",
-          inside:
-            "Technical diagram of the connection: request, response and data flowing between systems",
-        },
+        pieceLabel: "Comparison: an order handled by hand next to the same order as an automated flow",
       },
     ],
     closing: {
