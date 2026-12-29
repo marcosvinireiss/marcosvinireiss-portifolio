@@ -1,10 +1,13 @@
 ---
 // src/components/sections/services/pieces/Piece3Inside.astro
+import { getLangFromUrl } from "@/i18n/utils";
 import { DotGrid, Root, St, Svg, v, type PieceProps } from "./kit";
 
 type Props = PieceProps;
 
 const { class: cls, className } = Astro.props;
+const tr = (pt: string, en: string) =>
+  getLangFromUrl(Astro.url) === "en" ? en : pt;
 const finalClass = cls ?? className;
 
 const nodes = [
@@ -102,7 +105,7 @@ const nodes = [
     </St>
 
     <St x={17.5} y={6} s={2} fill="text" weight={500}>
-      workflow · pedidos
+      {tr("workflow · pedidos", "workflow · orders")}
     </St>
 
     {/* Toggle Active */}
@@ -379,7 +382,7 @@ const nodes = [
       n8n engine · webhook trigger
     </St>
     <St x={95} y={95.5} s={1.7} fill="primary-text" anchor="end">
-      4/5 nodes executados
+      {tr("4/5 nodes executados", "4/5 nodes executed")}
     </St>
   </Svg>
 </Root>

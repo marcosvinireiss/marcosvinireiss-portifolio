@@ -14,6 +14,7 @@ import Eyebrow from "@/components/ui/Eyebrow.astro";
 
 import { servicesCopy } from "./i18n";
 import { buildContactLink } from "./contact";
+import ServiceFlow from "./ServiceFlow.astro";
 import {
   Piece1Inside,
   Piece1Outside,
@@ -80,13 +81,8 @@ const closingLink = buildContactLink(copy.closing.message);
             data-service={service.id}
             aria-labelledby={`svc-${service.id}`}
           >
-            {/* Coluna visual: mockup 1:1 + controles da lente */}
-            <div class="svc-figure flex w-full flex-col self-center">
-              {/* Até a largura de tablet a categoria vira o título acima da peça */}
-              <p class="m-0 mb-5 font-heading text-xl font-medium leading-tight tracking-tight text-primary-text sm:text-2xl lg:hidden">
-                {service.label}
-              </p>
-
+            {/* Coluna visual (só no computador): mockup 1:1 + controles da lente */}
+            <div class="svc-figure hidden w-full flex-col self-center lg:flex">
               <div class="svc-piece svc-stage w-full self-center">
                 <div class="svc-layers" data-layers>
                   <div
@@ -136,20 +132,30 @@ const closingLink = buildContactLink(copy.closing.message);
             {/* Coluna editorial de texto */}
             <div class="relative flex flex-col self-center pt-7 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border-strong after:absolute after:-top-1 after:left-0 after:size-2 after:rounded-full after:bg-primary-text lg:pt-0 lg:before:hidden lg:after:hidden">
               {/* Numeração e categoria */}
-              <p class="m-0 hidden font-mono text-[0.8rem] font-medium uppercase tracking-[0.08em] text-primary-text lg:block">
+              <p class="m-0 font-mono text-[0.8rem] font-medium uppercase tracking-[0.08em] text-primary-text">
                 {service.label}
               </p>
 
               {/* Título principal do serviço com mais destaque */}
               <h3
                 id={`svc-${service.id}`}
-                class="max-w-2xl font-heading text-2xl font-semibold leading-[1.14] tracking-[-0.03em] text-foreground sm:text-[1.85rem] lg:mt-3 lg:text-[2.15rem]"
+                class="mt-3 max-w-2xl font-heading text-2xl font-semibold leading-[1.14] tracking-[-0.03em] text-foreground sm:text-[1.85rem] lg:text-[2.15rem]"
               >
                 {service.headline}
               </h3>
 
-              {/* Hoje vs. Como fica (leitura editorial limpa) */}
-              <div class="mt-6 grid max-w-2xl divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              {/* Celular e tablet: antes e depois visual */}
+              <ServiceFlow
+                todayLabel={copy.ui.today}
+                today={service.today}
+                before={service.before}
+                afterLabel={copy.ui.after}
+                after={service.after}
+                gains={service.gains}
+              />
+
+              {/* Computador: Hoje vs. Como fica (leitura editorial limpa) */}
+              <div class="mt-6 hidden max-w-2xl lg:grid divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                 <div class="py-4 sm:pr-5">
                   <span class="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted">
                     {copy.ui.today}
@@ -170,7 +176,7 @@ const closingLink = buildContactLink(copy.closing.message);
               </div>
 
               {/* Chips informativos */}
-              <ul class="mt-6 flex list-none flex-wrap gap-1.5 p-0">
+              <ul class="mt-6 hidden list-none flex-wrap gap-1.5 p-0 lg:flex">
                 {service.chips.map((chip) => (
                   <li class="border border-border px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.02em] text-muted">
                     {chip}
@@ -222,7 +228,7 @@ const closingLink = buildContactLink(copy.closing.message);
         {copy.closing.text}
       </p>
 
-      <div class="flex flex-col gap-3 lg:items-end">
+      <div data-primary-cta class="flex flex-col gap-3 lg:items-end">
         <Button
           href={closingLink.href}
           variant="primary"

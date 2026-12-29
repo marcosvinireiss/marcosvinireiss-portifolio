@@ -72,7 +72,6 @@ const cards = targetIds
       category: copy.categories[data.category],
       subtitle: presentation.subtitle,
       image: data.thumb.desktop || data.gallery[0]?.src || "",
-      mobileImage: data.thumb.mobile,
       alt: `${copy.screenshot} ${title}`,
       href: isExternal
         ? (data.links.liveUrl ?? "#")
@@ -125,31 +124,16 @@ const cards = targetIds
             rel={project.external ? "noopener noreferrer" : undefined}
             class="flex flex-col no-underline"
           >
-            {/* Imagem: no celular, só o print mobile inteiro; a partir de sm, o de computador */}
-            <div
-              class:list={[
-                "relative w-full overflow-hidden sm:aspect-video sm:border sm:border-border sm:bg-surface",
-                !project.mobileImage && "aspect-video border border-border bg-surface",
-              ]}
-            >
+            {/* Imagem */}
+            <div class="relative aspect-video w-full overflow-hidden border border-border bg-surface">
               {project.image && (
-                <picture>
-                  {project.mobileImage && (
-                    <source media="(max-width: 639px)" srcset={project.mobileImage} />
-                  )}
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    decoding="async"
-                    class:list={[
-                      "transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:size-full sm:rounded-none sm:border-0 sm:object-cover",
-                      project.mobileImage
-                        ? "mx-auto h-124 w-auto rounded-2xl border border-border"
-                        : "size-full object-cover",
-                    ]}
-                  />
-                </picture>
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="block size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
               )}
             </div>
 

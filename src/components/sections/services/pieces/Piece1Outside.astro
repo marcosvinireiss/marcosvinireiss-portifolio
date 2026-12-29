@@ -1,5 +1,6 @@
 ---
 // src/components/sections/services/pieces/Piece1Outside.astro
+import { getLangFromUrl } from "@/i18n/utils";
 import { Abs, Root, Txt, box, v, HAIR, MONO, type PieceProps } from "./kit";
 
 type Props = PieceProps & {
@@ -16,6 +17,8 @@ type Lot = {
 type Block = { c: number; r: number; dy: number };
 
 const { class: cls, className, variant = "mockup" } = Astro.props;
+const tr = (pt: string, en: string) =>
+  getLangFromUrl(Astro.url) === "en" ? en : pt;
 const finalClass = cls ?? className;
 
 const P = 2.9; // lot pitch
@@ -76,15 +79,15 @@ const lotStyle = (s: Lot["state"]) =>
       : box("transparent", v("muted"), 0.5);
 
 const approvals = [
-  { name: "M. Costa", sub: "Lote 14 · Q3", chip: "Novo", w: 8, hot: true },
-  { name: "R. Alves", sub: "Lote 52 · Q6", chip: "Análise", w: 11, hot: false },
-  { name: "T. Nunes", sub: "Lote 71 · Q7", chip: "Revisão", w: 11, hot: false },
+  { name: "M. Costa", sub: tr("Lote 14 · Q3", "Lot 14 · B3"), chip: tr("Novo", "New"), w: 8, hot: true },
+  { name: "R. Alves", sub: tr("Lote 52 · Q6", "Lot 52 · B6"), chip: tr("Análise", "Review"), w: 11, hot: false },
+  { name: "T. Nunes", sub: tr("Lote 71 · Q7", "Lot 71 · B7"), chip: tr("Revisão", "Check"), w: 11, hot: false },
 ];
 
 const stats = [
-  { k: "Lotes", n: lots.length, f: 1 },
-  { k: "Vendidos", n: count("sold"), f: count("sold") / lots.length },
-  { k: "Livres", n: count("free"), f: count("free") / lots.length },
+  { k: tr("Lotes", "Lots"), n: lots.length, f: 1 },
+  { k: tr("Vendidos", "Sold"), n: count("sold"), f: count("sold") / lots.length },
+  { k: tr("Livres", "Free"), n: count("free"), f: count("free") / lots.length },
 ];
 ---
 
@@ -149,9 +152,9 @@ const stats = [
       style={{ borderBottom: `${HAIR} solid ${v("line")}` }}
     />
     <Txt x={9.5} y={2.8} s={1.9} mono data-part="breadcrumb">
-      <span style={{ color: v("muted") }}>Loteamento</span>
+      <span style={{ color: v("muted") }}>{tr("Loteamento", "Development")}</span>
       <span style={{ color: v("faint") }}> / </span>
-      <span style={{ color: v("text"), fontWeight: 500 }}>Lotes</span>
+      <span style={{ color: v("text"), fontWeight: 500 }}>{tr("Lotes", "Lots")}</span>
     </Txt>
     <Abs
       x={79.5}
@@ -161,7 +164,7 @@ const stats = [
       style={{ borderRadius: "50%", background: v("primary") }}
     />
     <Txt x={81.6} y={2.9} s={1.8} mono c="muted">
-      ao vivo
+      {tr("ao vivo", "live")}
     </Txt>
     <Abs
       x={93.4}
@@ -173,7 +176,7 @@ const stats = [
 
     {/* map */}
     <Txt x={9} y={9.5} s={1.8} mono c="muted" weight={500}>
-      MAPA DE LOTES
+      {tr("MAPA DE LOTES", "LOT MAP")}
     </Txt>
     <Abs
       data-part="map"
@@ -191,7 +194,7 @@ const stats = [
 
     {labels.map((l) => (
       <Txt x={l.x} y={l.y} s={1.8} mono c="muted">
-        Q{l.q}
+        {tr("Q", "B")}{l.q}
       </Txt>
     ))}
     {lots.map((l) => (
@@ -210,9 +213,9 @@ const stats = [
     {/* legend */}
     <div data-part="legend">
       {[
-        { k: "free", t: "Livre", x: 12 },
-        { k: "reserved", t: "Reservado", x: 24.5 },
-        { k: "sold", t: "Vendido", x: 41.5 },
+        { k: "free", t: tr("Livre", "Free"), x: 12 },
+        { k: "reserved", t: tr("Reservado", "Reserved"), x: 24.5 },
+        { k: "sold", t: tr("Vendido", "Sold"), x: 41.5 },
       ].map((i) => (
         <div>
           <Abs
@@ -276,10 +279,10 @@ const stats = [
       style={box(v("surface"), v("line"), 1)}
     >
       <Txt x={2.2} y={3} s={2.6} weight={600}>
-        Aprovações
+        {tr("Aprovações", "Approvals")}
       </Txt>
       <Txt x={2.2} y={6.6} s={2.4} c="muted">
-        pendentes
+        {tr("pendentes", "pending")}
       </Txt>
       <Txt x={18} y={3.2} w={6.8} s={1.9} mono c="muted" align="right">
         03
@@ -342,7 +345,7 @@ const stats = [
         color: v("primary-text"),
       }}
     >
-      Aprovar todas
+      {tr("Aprovar todas", "Approve all")}
     </Abs>
   </Root>
 )}

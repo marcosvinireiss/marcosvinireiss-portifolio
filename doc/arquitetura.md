@@ -39,6 +39,8 @@ No hero, `HeroMock.astro` aparece a partir de `lg` e `HeroFlow.astro` abaixo dis
 
 O botão do WhatsApp vira uma barra no rodapé no celular e some enquanto um `[data-primary-cta]` ou o footer estão na tela.
 
+Em serviços, os mocks com a lente aparecem só a partir de `lg`; abaixo disso, `ServiceFlow.astro` mostra o antes e depois (textos `before` e `gains` em `services/i18n.ts`). Os textos dos mocks são traduzidos nas próprias peças, com `tr(pt, en)`.
+
 ## SEO e ícones
 
 - `BaseLayout` gera título, descrição, canonical, Open Graph, Twitter Cards, `hreflang` e JSON-LD.

@@ -1,10 +1,13 @@
 ---
 // src/components/sections/services/pieces/Piece2Inside.astro
+import { getLangFromUrl } from "@/i18n/utils";
 import { DotGrid, Root, St, Svg, v, type PieceProps } from "./kit";
 
 type Props = PieceProps;
 
 const { class: cls, className } = Astro.props;
+const tr = (pt: string, en: string) =>
+  getLangFromUrl(Astro.url) === "en" ? en : pt;
 const finalClass = cls ?? className;
 
 const dash = {
@@ -15,9 +18,9 @@ const dash = {
 };
 
 const tags = [
-  { t: "<title>", x: 3, w: 11 },
-  { t: "meta description", x: 15.5, w: 20.5 },
-  { t: "responsivo", x: 37.5, w: 14 },
+  { t: "<title>", label: "<title>", x: 3, w: 11 },
+  { t: "meta description", label: "meta description", x: 15.5, w: 20.5 },
+  { t: "responsivo", label: tr("responsivo", "responsive"), x: 37.5, w: 14 },
 ];
 ---
 
@@ -121,7 +124,7 @@ const tags = [
         {...dash}
       />
       <St x={7.6} y={54.9} s={1.8} fill="muted" weight={500}>
-        prova
+        {tr("prova", "proof")}
       </St>
       {[0, 1, 2].map((i) => (
         <rect
@@ -139,7 +142,7 @@ const tags = [
       {/* destaque */}
       <rect x="6" y="63.6" width="84" height="16.2" rx="0.9" {...dash} />
       <St x={7.6} y={66.9} s={1.8} fill="muted" weight={500}>
-        destaque
+        {tr("destaque", "feature")}
       </St>
 
       {/* rodape */}
@@ -153,17 +156,17 @@ const tags = [
         {...dash}
       />
       <St x={88.6} y={83.1} s={1.75} fill="muted" anchor="end">
-        rodapé
+        {tr("rodapé", "footer")}
       </St>
     </g>
 
     {/* performance */}
     <g data-part="performance">
       <St x={62} y={21.2} s={1.8} fill="muted">
-        carregamento
+        {tr("carregamento", "load time")}
       </St>
       <St x={89} y={21.2} s={2.2} fill="primary-text" anchor="end" weight={600}>
-        0,9 s
+        {tr("0,9 s", "0.9 s")}
       </St>
       <rect x="62" y="23.2" width="27" height="1.5" rx="0.75" fill={v("bar")} />
       <rect
@@ -180,7 +183,7 @@ const tags = [
     {/* page builder */}
     <g data-part="cms">
       <St x={62} y={30.2} s={1.8} fill="muted">
-        blocos editáveis
+        {tr("blocos editáveis", "editable blocks")}
       </St>
       {[0, 1, 2].map((i) => (
         <g data-row={i}>
@@ -286,7 +289,7 @@ const tags = [
             s={1.8}
             fill={t.t === "responsivo" ? "primary-text" : "soft"}
           >
-            {t.t}
+            {t.label}
           </St>
         </g>
       ))}

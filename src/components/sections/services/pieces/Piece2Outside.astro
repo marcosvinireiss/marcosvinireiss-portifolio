@@ -1,5 +1,6 @@
 ---
 // src/components/sections/services/pieces/Piece2Outside.astro
+import { getLangFromUrl } from "@/i18n/utils";
 import { Abs, Root, Txt, box, v, HAIR, type PieceProps } from "./kit";
 
 type Props = PieceProps & {
@@ -7,12 +8,14 @@ type Props = PieceProps & {
 };
 
 const { class: cls, className, variant = "mockup" } = Astro.props;
+const tr = (pt: string, en: string) =>
+  getLangFromUrl(Astro.url) === "en" ? en : pt;
 const finalClass = cls ?? className;
 
 const proofs = [
-  { metric: "+148%", label: "Conversão média", accent: true },
-  { metric: "0,9 s", label: "Carregamento", accent: false },
-  { metric: "99/100", label: "Nota no Google", accent: false },
+  { metric: "+148%", label: tr("Conversão média", "Avg. conversion"), accent: true },
+  { metric: tr("0,9 s", "0.9 s"), label: tr("Carregamento", "Load time"), accent: false },
+  { metric: "99/100", label: tr("Nota no Google", "Google score"), accent: false },
 ];
 ---
 
@@ -116,7 +119,7 @@ const proofs = [
         style={box(v("panel"), v("line"), 2.1)}
       />
       <Txt x={13} y={1.4} w={42} h={4.2} s={1.85} mono c="muted" align="center">
-        suaempresa.com.br
+        {tr("suaempresa.com.br", "yourcompany.com")}
       </Txt>
 
       {/* decorative glow & rings on hero */}
@@ -147,7 +150,7 @@ const proofs = [
         style={{ ...box(v("surface"), v("border"), 0.9), padding: "1.4cqw" }}
       >
         <Txt x={1.8} y={1.8} s={1.5} mono c="muted">
-          LEADS / MÊS
+          {tr("LEADS / MÊS", "LEADS / MONTH")}
         </Txt>
         <Txt x={1.8} y={4.4} s={3.1} weight={700} c="text">
           342
@@ -181,16 +184,16 @@ const proofs = [
         style={box(v("primary"), undefined, 0.6)}
       />
       <Txt x={8.6} y={9.8} s={2} weight={600} c="text">
-        SuaMarca
+        {tr("SuaMarca", "YourBrand")}
       </Txt>
       <Txt x={45} y={10} s={1.7} c="muted">
-        Serviços
+        {tr("Serviços", "Services")}
       </Txt>
       <Txt x={55} y={10} s={1.7} c="muted">
         Cases
       </Txt>
       <Txt x={63} y={10} s={1.7} c="muted">
-        Sobre
+        {tr("Sobre", "About")}
       </Txt>
       <Abs
         x={72}
@@ -207,7 +210,7 @@ const proofs = [
           color: v("soft"),
         }}
       >
-        Contato
+        {tr("Contato", "Contact")}
       </Abs>
 
       {/* hero */}
@@ -242,7 +245,7 @@ const proofs = [
               color: v("primary-text"),
             }}
           >
-            ALTA CONVERSÃO
+            {tr("ALTA CONVERSÃO", "HIGH CONVERSION")}
           </span>
         </Abs>
 
@@ -255,7 +258,7 @@ const proofs = [
           c="text"
           style={{ letterSpacing: "-0.02em" }}
         >
-          Sites que transformam
+          {tr("Sites que transformam", "Websites that turn")}
         </Txt>
         <Txt
           x={5}
@@ -265,15 +268,15 @@ const proofs = [
           c="text"
           style={{ letterSpacing: "-0.02em" }}
         >
-          visitas em clientes.
+          {tr("visitas em clientes.", "visits into clients.")}
         </Txt>
 
         {/* subtitle */}
         <Txt x={5} y={30.2} s={1.85} c="soft">
-          Design rápido, claro e pensado para gerar
+          {tr("Design rápido, claro e pensado para gerar", "Fast, clear design built to bring you")}
         </Txt>
         <Txt x={5} y={32.8} s={1.85} c="soft">
-          orçamentos todos os dias no seu WhatsApp.
+          {tr("orçamentos todos os dias no seu WhatsApp.", "quote requests on WhatsApp every day.")}
         </Txt>
 
         {/* primary CTA + secondary link */}
@@ -293,10 +296,10 @@ const proofs = [
             color: v("panel"),
           }}
         >
-          Solicitar proposta →
+          {tr("Solicitar proposta →", "Request a quote →")}
         </Abs>
         <Txt x={29.5} y={39.3} s={1.8} weight={500} c="soft">
-          Ver projetos
+          {tr("Ver projetos", "View work")}
         </Txt>
       </div>
 
@@ -352,10 +355,10 @@ const proofs = [
             style={{ ...box(v("panel"), v("border"), 0.7), padding: "1.2cqw" }}
           >
             <Txt x={1.4} y={1.5} s={1.5} weight={600} c="text">
-              SEO & Velocidade
+              {tr("SEO & Velocidade", "SEO & Speed")}
             </Txt>
             <Txt x={1.4} y={4.2} s={1.4} mono c="primary-text">
-              ✓ 100% responsivo
+              {tr("✓ 100% responsivo", "✓ 100% responsive")}
             </Txt>
           </Abs>
           <Abs
@@ -368,16 +371,16 @@ const proofs = [
         </Abs>
 
         <Txt x={40.5} y={60.6} s={2.4} weight={600} c="text">
-          Estrutura pronta para vender
+          {tr("Estrutura pronta para vender", "A structure ready to sell")}
         </Txt>
         <Txt x={40.5} y={64.4} s={1.75} c="soft">
-          Textos persuasivos, carregamento instantâneo
+          {tr("Textos persuasivos, carregamento instantâneo", "Persuasive copy, instant loading")}
         </Txt>
         <Txt x={40.5} y={67} s={1.75} c="soft">
-          e painel simples para você editar quando quiser.
+          {tr("e painel simples para você editar quando quiser.", "and a simple panel to edit anytime.")}
         </Txt>
         <Txt x={40.5} y={70.8} s={1.65} mono weight={500} c="primary-text">
-          ✓ Google PageSpeed 99+ ✓ Domínio & SSL
+          {tr("✓ Google PageSpeed 99+ ✓ Domínio & SSL", "✓ Google PageSpeed 99+ ✓ Domain & SSL")}
         </Txt>
       </div>
 
@@ -394,10 +397,10 @@ const proofs = [
         }}
       >
         <Txt x={5} y={1.3} s={1.5} mono c="muted">
-          © 2026 SuaMarca
+          © 2026 {tr("SuaMarca", "YourBrand")}
         </Txt>
         <Txt x={46} y={1.3} s={1.5} c="muted">
-          Política de Privacidade · Termos
+          {tr("Política de Privacidade · Termos", "Privacy Policy · Terms")}
         </Txt>
       </Abs>
     </Abs>
@@ -433,7 +436,7 @@ const proofs = [
         style={box(v("primary"), undefined, 0.4)}
       />
       <Txt x={5} y={3.5} s={1.5} weight={600} c="text">
-        SuaMarca
+        {tr("SuaMarca", "YourBrand")}
       </Txt>
       <Abs x={21.5} y={3.8} w={2} h={0.3} style={{ background: v("soft") }} />
       <Abs x={21.5} y={4.6} w={2} h={0.3} style={{ background: v("soft") }} />
@@ -447,7 +450,7 @@ const proofs = [
         c="text"
         style={{ letterSpacing: "-0.02em" }}
       >
-        Sites que geram
+        {tr("Sites que geram", "Websites that")}
       </Txt>
       <Txt
         x={2.4}
@@ -457,13 +460,13 @@ const proofs = [
         c="text"
         style={{ letterSpacing: "-0.02em" }}
       >
-        mais clientes.
+        {tr("mais clientes.", "bring clients.")}
       </Txt>
       <Txt x={2.4} y={13.6} s={1.45} c="soft">
-        Rápido, claro e direto
+        {tr("Rápido, claro e direto", "Fast, clear, direct")}
       </Txt>
       <Txt x={2.4} y={15.5} s={1.45} c="soft">
-        no seu WhatsApp.
+        {tr("no seu WhatsApp.", "to your WhatsApp.")}
       </Txt>
 
       {/* mobile CTA */}
@@ -483,13 +486,13 @@ const proofs = [
           color: v("panel"),
         }}
       >
-        Solicitar proposta
+        {tr("Solicitar proposta", "Request a quote")}
       </Abs>
 
       {/* mobile proof mini-cards */}
       {[
         { m: "+148%", l: "Conv." },
-        { m: "0,9 s", l: "Load" },
+        { m: tr("0,9 s", "0.9 s"), l: "Load" },
         { m: "99", l: "SEO" },
       ].map((item, i) => (
         <Abs
@@ -541,7 +544,7 @@ const proofs = [
             342 leads
           </Txt>
           <Txt x={1.2} y={3.4} s={1.25} mono c="primary-text">
-            +28% mês
+            {tr("+28% mês", "+28% month")}
           </Txt>
         </Abs>
       </Abs>
