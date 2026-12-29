@@ -38,8 +38,8 @@
   },
   "branding": {
     "favicon": "/uploads/favicon.png",
-    "logoLight": "/uploads/logo-tema-claro.png",
-    "logoDark": "/uploads/logo-tema-escuro.png",
+    "logoLight": "/uploads/logo-tema-claro.webp",
+    "logoDark": "/uploads/logo-tema-escuro.webp",
     "defaultOgImage": "/og-image.png"
   },
   "seo": {

@@ -128,8 +128,8 @@ stack:
 startDate: 29-09-2025
 launchDate: 15-11-2025
 thumb:
-  desktop: /uploads/verto-capa.png
-  mobile: /uploads/verto-capa-mobile.png
+  desktop: /uploads/verto-capa.webp
+  mobile: /uploads/verto-capa-mobile.webp
 links:
   liveUrl: https://vertobrasil.vercel.app
 gallery: []

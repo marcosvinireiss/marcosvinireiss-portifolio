@@ -156,24 +156,24 @@ stack:
 startDate: 07-11-2025
 launchDate: 12-01-2026
 thumb:
-  desktop: /uploads/firecloud-catalogo.png
-  mobile: /uploads/firecloud-capa-mobile.png
+  desktop: /uploads/firecloud-catalogo.webp
+  mobile: /uploads/firecloud-capa-mobile.webp
 links:
   liveUrl: https://firecloud.vercel.app/
 gallery:
-  - src: /uploads/firecloud-catalogo.png
+  - src: /uploads/firecloud-catalogo.webp
     title: "Catálogo dinâmico de produtos"
     description: "Vitrine mobile first com busca instantânea, filtros combinados por nome, categoria e marca, além da exibição clara de preços e disponibilidade."
     alt: "Tela do catálogo de produtos da FireCloud Tabacaria com filtros e listagem de itens"
-  - src: /uploads/firecloud-carrinho-passo-1.png
+  - src: /uploads/firecloud-carrinho-passo-1.webp
     title: "Carrinho de compras e revisão de itens"
     description: "Primeira etapa do checkout persistente, permitindo revisar os produtos selecionados, ajustar quantidades e conferir o subtotal em tempo real."
     alt: "Primeira etapa do carrinho de compras exibindo produtos, quantidades e subtotal"
-  - src: /uploads/firecloud-carrinho-passo-2.png
+  - src: /uploads/firecloud-carrinho-passo-2.webp
     title: "Checkout estruturado e envio ao WhatsApp"
     description: "Segunda etapa da finalização com validação dos dados do comprador, escolha da forma de pagamento e geração automática da ordem de serviço formatada."
     alt: "Segunda etapa do checkout com formulário de dados do cliente e opções de pagamento"
-  - src: /uploads/firecloud-painel-storiblock-cms.png
+  - src: /uploads/firecloud-painel-storiblock-cms.webp
     title: "Gerenciamento de conteúdo via Storyblok"
     description: "Painel administrativo utilizado pela loja para cadastrar e atualizar produtos, categorias, marcas e links da página inicial sem depender de alterações no código."
     alt: "Interface do Storyblok CMS exibindo o gerenciamento de produtos e conteúdo da FireCloud Tabacaria"

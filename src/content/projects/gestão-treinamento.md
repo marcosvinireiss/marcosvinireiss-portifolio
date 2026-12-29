@@ -150,19 +150,19 @@ thumb:
 links:
   liveUrl: https://gestaotreinamento.com.br/
 gallery:
-  - src: /uploads/gt-painel.png
+  - src: /uploads/gt-painel.webp
     title: "Visão geral do CMS próprio"
     description: "Painel administrativo simplificado desenvolvido na própria aplicação Next.js, oferecendo navegação direta para a equipe gerenciar cursos, professores e categorias."
     alt: "Tela inicial do painel administrativo e CMS próprio da Gestão Treinamento"
-  - src: /uploads/gt-editar-curso.png
+  - src: /uploads/gt-editar-curso.webp
     title: "Cadastro e edição de cursos"
     description: "Formulário intuitivo para publicar e atualizar treinamentos, incluindo ementa, carga horária, vinculação de instrutores, categoria e materiais no Cloudflare R2."
     alt: "Tela de cadastro e edição de cursos no painel administrativo da Gestão Treinamento"
-  - src: /uploads/gt-editar-professor.png
+  - src: /uploads/gt-editar-professor.webp
     title: "Gestão do corpo docente"
     description: "Interface dedicada ao cadastro e atualização dos 22 professores da plataforma, organizando currículos, especialidades e fotos exibidas no catálogo."
     alt: "Formulário de edição de perfil de professor no CMS da Gestão Treinamento"
-  - src: /uploads/gt-editar-categoria.png
+  - src: /uploads/gt-editar-categoria.webp
     title: "Organização de categorias de ensino"
     description: "Módulo de estruturação das áreas temáticas de capacitação voltadas à administração pública, alimentando os filtros e a navegação do site institucional."
     alt: "Tela de gerenciamento e edição de categorias de cursos no painel administrativo"

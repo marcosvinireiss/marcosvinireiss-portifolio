@@ -194,5 +194,5 @@ links:
 gallery: []
 video:
   src: https://pub-a7e90950960f409c954c1a6a936cb460.r2.dev/prismaflow-demo.mp4
-  poster: /uploads/prismaflow-capa.png
+  poster: /uploads/prismaflow-capa.webp
 ---

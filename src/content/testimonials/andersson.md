@@ -9,7 +9,7 @@ quote: "O Marcos é um excelente profissional, a comunicação se deu de forma
   novamente. "
 language: pt-br
 clientWebsite: https://bicicreteiro.com/
-avatar: /uploads/andresson-bicicreteiro.jpg
+avatar: /uploads/andresson-bicicreteiro.webp
 featured: true
 published: true
 order: 0

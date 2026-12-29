@@ -143,8 +143,8 @@ stack:
 startDate: 17-06-2025
 launchDate: 15-07-2025
 thumb:
-  desktop: /uploads/midas-hero-section.png
-  mobile: /uploads/midas-capa-mobile.png
+  desktop: /uploads/midas-hero-section.webp
+  mobile: /uploads/midas-capa-mobile.webp
 links:
   liveUrl: https://somosmds.vercel.app/
 gallery: []

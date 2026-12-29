@@ -125,22 +125,36 @@ const cards = targetIds
             rel={project.external ? "noopener noreferrer" : undefined}
             class="flex flex-col no-underline"
           >
-            {/* Imagem */}
-            <div class="relative aspect-4/3 w-full overflow-hidden border border-border bg-surface sm:aspect-video">
+            {/* Imagem: no celular, o computador e o celular inteiros, sem recorte */}
+            <div
+              class:list={[
+                "relative w-full overflow-hidden border border-border bg-surface sm:aspect-video",
+                project.mobileImage ? "aspect-4/3" : "aspect-video",
+              ]}
+            >
               {project.image && (
-                <picture>
-                  {/* No celular, mostra a versão mobile do projeto */}
-                  {project.mobileImage && (
-                    <source media="(max-width: 639px)" srcset={project.mobileImage} />
-                  )}
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    decoding="async"
-                    class="block size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:object-center"
-                  />
-                </picture>
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class:list={[
+                    "block transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:static sm:size-full sm:border-0 sm:object-cover sm:shadow-none",
+                    project.mobileImage
+                      ? "absolute top-[9%] left-[4%] h-auto w-[80%] rounded-sm border border-foreground/15 shadow-lg"
+                      : "size-full object-cover",
+                  ]}
+                />
+              )}
+
+              {project.mobileImage && (
+                <img
+                  src={project.mobileImage}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="absolute right-[4%] bottom-[5%] h-[84%] w-auto rounded-xl border-4 border-foreground/80 shadow-xl sm:hidden!"
+                />
               )}
             </div>
 

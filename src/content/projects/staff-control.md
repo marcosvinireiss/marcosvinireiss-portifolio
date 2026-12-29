@@ -90,25 +90,25 @@ startDate: 04-06-2026
 launchDate: 26-06-2026
 
 thumb:
-  desktop: /uploads/staffcontrol-painel.png
+  desktop: /uploads/staffcontrol-painel.webp
 
 gallery:
-  - src: /uploads/staffcontrol-painel.png
+  - src: /uploads/staffcontrol-painel.webp
     title: Painel de eventos
     description: Visão centralizada dos eventos, prazos de inscrição, ocupação de vagas, cotas femininas e links públicos.
     alt: Painel administrativo de gerenciamento de eventos do StaffControl.
 
-  - src: /uploads/staffcontrol-formulario-colaborador.png
+  - src: /uploads/staffcontrol-formulario-colaborador.webp
     title: Inscrição de colaboradores
     description: Formulário público exclusivo para cada evento, com coleta de dados pessoais, fotografia e informações profissionais.
     alt: Formulário mobile de inscrição de colaboradores freelancers.
 
-  - src: /uploads/staffcontrol-detalhes-evento.png
+  - src: /uploads/staffcontrol-detalhes-evento.webp
     title: Operação do evento
     description: Listagem de colaboradores inscritos, consulta de informações, controle de presença e acesso rápido aos dados necessários durante o evento.
     alt: Tela de detalhes de um evento com gerenciamento de colaboradores e presença.
 
-  - src: /uploads/staffcontrol-colaborador-detalhes.png
+  - src: /uploads/staffcontrol-colaborador-detalhes.webp
     title: Ficha do colaborador
     description: Visualização dos dados individuais, fotografia, chave PIX, registro de presença e observações sobre a atuação do freelancer.
     alt: Tela de detalhes de um colaborador no StaffControl.
