@@ -47,7 +47,8 @@
     "siteDescription": "Desenvolvimento de sistemas web, sites e integrações sob medida."
   },
   "analytics": {
-    "googleAnalyticsId": "",
+    "gtmId": "GTM-NTKB7D6R",
+    "clarityId": "100qg1sk487",
     "metaPixelId": ""
   }
 }

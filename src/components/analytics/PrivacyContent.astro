@@ -1,0 +1,59 @@
+---
+// src/components/analytics/PrivacyContent.astro
+
+import Container from "@/components/ui/Container.astro";
+import { siteSettings } from "@/data/site-settings";
+import type { Language } from "@/i18n/utils";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const { email } = siteSettings.contact;
+
+const copy = {
+  "pt-br": {
+    title: "Privacidade",
+    intro: "Este é o site de portfólio de Marcos Reis. Aqui está o que ele mede e como você controla isso.",
+    sections: [
+      ["O que é medido", "Páginas visitadas, tipo de aparelho e navegador, origem da visita e cliques em contatos, projetos e outros elementos do site."],
+      ["Ferramentas", "O Vercel Web Analytics conta as visitas sem cookies. Com o seu aceite, o site também usa o Google Analytics, por meio do Google Tag Manager, e o Microsoft Clarity, que registra a navegação em mapas de calor e gravações."],
+      ["Sua escolha", "O Google Analytics e o Clarity só são carregados se você aceitar. Você pode mudar de ideia a qualquer momento em “Preferências de cookies”, no rodapé."],
+      ["Para que serve", "Para entender o que ajuda quem visita o site e melhorar o conteúdo. Os dados não são vendidos."],
+    ],
+    contact: "Dúvidas ou pedidos sobre os seus dados",
+  },
+  en: {
+    title: "Privacy",
+    intro: "This is Marcos Reis's portfolio website. Here is what it measures and how you control it.",
+    sections: [
+      ["What is measured", "Pages visited, device and browser type, where the visit came from and clicks on contacts, projects and other parts of the site."],
+      ["Tools", "Vercel Web Analytics counts visits without cookies. If you accept, the site also uses Google Analytics, through Google Tag Manager, and Microsoft Clarity, which records browsing as heatmaps and session recordings."],
+      ["Your choice", "Google Analytics and Clarity load only if you accept. You can change your mind at any time under “Cookie preferences” in the footer."],
+      ["Why", "To understand what helps visitors and improve the content. The data is not sold."],
+    ],
+    contact: "Questions or requests about your data",
+  },
+}[lang];
+---
+
+<Container>
+  <article class="max-w-2xl py-28 sm:py-36">
+    <h1 class="m-0 font-heading text-4xl font-bold">{copy.title}</h1>
+    <p class="mt-4 leading-relaxed text-muted">{copy.intro}</p>
+
+    {copy.sections.map(([heading, text]) => (
+      <>
+        <h2 class="mt-10 mb-2 font-heading text-xl font-semibold">{heading}</h2>
+        <p class="m-0 leading-relaxed text-muted">{text}</p>
+      </>
+    ))}
+
+    {email && (
+      <p class="mt-10 leading-relaxed">
+        {copy.contact}: <a class="underline underline-offset-4" href={`mailto:${email}`}>{email}</a>
+      </p>
+    )}
+  </article>
+</Container>

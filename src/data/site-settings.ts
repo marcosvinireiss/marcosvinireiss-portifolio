@@ -62,7 +62,8 @@ export const siteSettingsSchema = z.object({
   }),
 
   analytics: z.object({
-    googleAnalyticsId: z.string().optional(),
+    gtmId: z.string().optional(),
+    clarityId: z.string().optional(),
     metaPixelId: z.string().optional(),
   }),
 });

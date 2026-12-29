@@ -1,0 +1,249 @@
+---
+// src/components/analytics/Tracking.astro
+// Aviso de cookies, carregamento do GTM, do Clarity e do Meta Pixel só depois do
+// aceite, e eventos enviados ao dataLayer.
+
+import { siteSettings } from "@/data/site-settings";
+import type { Language } from "@/i18n/utils";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "pt-br" } = Astro.props;
+const { gtmId, clarityId, metaPixelId } = siteSettings.analytics;
+const enabled = Boolean(gtmId || clarityId || metaPixelId);
+
+const copy = {
+  "pt-br": {
+    label: "Aviso de cookies",
+    text: "Posso usar cookies para medir as visitas e entender como o site é usado?",
+    more: "Saiba mais",
+    href: "/privacidade/",
+    accept: "Aceitar",
+    reject: "Recusar",
+  },
+  en: {
+    label: "Cookie notice",
+    text: "May I use cookies to measure visits and understand how the site is used?",
+    more: "Learn more",
+    href: "/en/privacy/",
+    accept: "Accept",
+    reject: "Decline",
+  },
+}[lang];
+
+const buttonClass =
+  "min-h-11 flex-1 rounded-lg border border-border-strong bg-surface px-5 text-sm font-semibold text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text sm:flex-none";
+---
+
+{
+  enabled && (
+    <div
+      data-consent
+      data-gtm={gtmId}
+      data-clarity={clarityId}
+      data-pixel={metaPixelId}
+      data-host={Astro.site?.hostname}
+      data-resume={siteSettings.contact.resumeUrl}
+      role="region"
+      aria-label={copy.label}
+      class="fixed inset-x-3 bottom-3 z-[100] flex flex-col gap-3 rounded-xl border border-border-strong bg-surface-elevated p-4 shadow-2xl sm:right-auto sm:left-4 sm:max-w-md"
+      hidden
+    >
+      <p class="m-0 text-sm leading-relaxed text-foreground">
+        {copy.text}{" "}
+        <a class="underline underline-offset-4" href={copy.href}>
+          {copy.more}
+        </a>
+      </p>
+      <div class="flex gap-3">
+        <button type="button" class={buttonClass} data-consent-choice="denied">
+          {copy.reject}
+        </button>
+        <button type="button" class={buttonClass} data-consent-choice="granted">
+          {copy.accept}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  /* As classes de layout do Tailwind venceriam o atributo hidden. */
+  [data-consent][hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  type Consent = "granted" | "denied";
+  type Win = Window & {
+    dataLayer: unknown[];
+    clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
+    fbq?: ((...args: unknown[]) => void) & Record<string, unknown>;
+  };
+
+  const banner = document.querySelector<HTMLElement>("[data-consent]");
+
+  if (banner) {
+    const KEY = "portfolio-consent";
+    const w = window as unknown as Win;
+    const { gtm, clarity, pixel, host, resume } = banner.dataset;
+    let loaded = false;
+
+    w.dataLayer = w.dataLayer || [];
+
+    // O Google exige o objeto arguments, não um array.
+    function gtag(..._args: unknown[]) {
+      w.dataLayer.push(arguments);
+    }
+
+    const consentState = (value: Consent) => ({
+      analytics_storage: value,
+      ad_storage: pixel ? value : "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+
+    const read = (): Consent | null => {
+      try {
+        const value = localStorage.getItem(KEY);
+        return value === "granted" || value === "denied" ? value : null;
+      } catch {
+        return null;
+      }
+    };
+
+    let consent = read();
+
+    const inject = (src: string) => {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = src;
+      document.head.appendChild(script);
+    };
+
+    const load = () => {
+      // Fora do domínio publicado (localhost, prévias) nada é enviado.
+      if (loaded || location.hostname !== host) return;
+      loaded = true;
+
+      if (gtm) {
+        w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        inject(`https://www.googletagmanager.com/gtm.js?id=${gtm}`);
+      }
+
+      if (clarity) {
+        w.clarity =
+          w.clarity ||
+          function () {
+            (w.clarity!.q = w.clarity!.q || []).push(arguments);
+          };
+        inject(`https://www.clarity.ms/tag/${clarity}`);
+        w.clarity("consent");
+      }
+
+      if (pixel) {
+        const queue: unknown[] = [];
+        const fbq: any = function () {
+          fbq.callMethod
+            ? fbq.callMethod.apply(fbq, arguments)
+            : queue.push(arguments);
+        };
+        Object.assign(fbq, { push: fbq, loaded: true, version: "2.0", queue });
+        w.fbq = (w as any)._fbq = fbq;
+        inject("https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", pixel);
+        fbq("track", "PageView");
+      }
+    };
+
+    const clearCookies = () => {
+      document.cookie.split(";").forEach((cookie) => {
+        const name = cookie.split("=")[0].trim();
+        if (!/^(_ga|_gid|_clck|_clsk|_fbp)/.test(name)) return;
+        for (const domain of ["", `; domain=${location.hostname}`, `; domain=.${location.hostname}`]) {
+          document.cookie = `${name}=; path=/; max-age=0${domain}`;
+        }
+      });
+    };
+
+    const choose = (value: Consent) => {
+      const revoked = consent === "granted" && value === "denied";
+      consent = value;
+      try {
+        localStorage.setItem(KEY, value);
+      } catch {
+        // Sem armazenamento, a escolha vale só nesta página.
+      }
+      banner.hidden = true;
+      gtag("consent", "update", consentState(value));
+
+      if (value === "granted") return load();
+
+      if (revoked) {
+        w.clarity?.("consent", false);
+        clearCookies();
+        // Recarregar tira da página o que já tinha sido carregado.
+        location.reload();
+      }
+    };
+
+    gtag("consent", "default", consentState("denied"));
+    if (consent) gtag("consent", "update", consentState(consent));
+    if (consent === "granted") load();
+    banner.hidden = consent !== null;
+
+    const track = (event: string, params: Record<string, string>) => {
+      if (consent === "granted") w.dataLayer.push({ event, ...params });
+    };
+
+    const placeOf = (el: Element) => {
+      if (el.closest("[data-floating-whatsapp]")) return "floating";
+      if (el.closest("header")) return "header";
+      if (el.closest("footer")) return "footer";
+      const service = el.closest<HTMLElement>("[data-service]")?.dataset.service;
+      return service ?? el.closest("section[id]")?.id ?? "page";
+    };
+
+    const usedCompare = new WeakSet<Element>();
+    const trackCompare = (target: EventTarget | null) => {
+      const root = (target as Element | null)?.closest?.("[data-compare]");
+      if (!root || consent !== "granted" || usedCompare.has(root)) return;
+      usedCompare.add(root);
+      track("compare_use", { place: placeOf(root) });
+    };
+    // Rolar a página pelo toque gera pointercancel, não pointerup.
+    document.addEventListener("pointerup", (e) => trackCompare(e.target), true);
+    document.addEventListener("input", (e) => trackCompare(e.target), true);
+
+    document.addEventListener("click", (e) => {
+      const target = e.target as Element;
+
+      if (target.closest("[data-consent-open]")) {
+        banner.hidden = false;
+        banner.querySelector<HTMLButtonElement>("button")?.focus();
+        return;
+      }
+
+      const choice = target.closest<HTMLElement>("[data-consent-choice]");
+      if (choice) return choose(choice.dataset.consentChoice as Consent);
+
+      const link = target.closest<HTMLAnchorElement>("a[href]");
+      if (!link) return;
+      const url = new URL(link.href);
+      const place = placeOf(link);
+      const project = url.pathname.match(/^\/(?:projetos|en\/projects)\/([^/]+)/);
+      const isEnglish = (path: string) => /^\/en(\/|$)/.test(path);
+
+      if (url.hostname === "wa.me") track("whatsapp_click", { place });
+      else if (url.protocol === "mailto:") track("email_click", { place });
+      else if (resume && link.getAttribute("href") === resume) track("resume_open", { place });
+      else if (url.origin !== location.origin) return;
+      else if (isEnglish(url.pathname) !== isEnglish(location.pathname)) {
+        track("language_switch", { place: isEnglish(url.pathname) ? "en" : "pt" });
+      } else if (project) track("project_open", { place, project: decodeURIComponent(project[1]) });
+    });
+  }
+</script>

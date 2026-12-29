@@ -682,11 +682,17 @@ collections:
             widget: "object"
             fields:
               - {
-                  label: "Google Analytics Measurement ID",
-                  name: "googleAnalyticsId",
+                  label: "ID do contêiner do Google Tag Manager",
+                  name: "gtmId",
                   widget: "string",
                   required: false,
-                  hint: "Ex.: G-XXXXXXXXXX",
+                  hint: "Ex.: GTM-XXXXXXX. O GA4 é configurado dentro do GTM.",
+                }
+              - {
+                  label: "ID do projeto do Microsoft Clarity",
+                  name: "clarityId",
+                  widget: "string",
+                  required: false,
                 }
               - {
                   label: "Meta Pixel ID",

@@ -12,17 +12,22 @@ interface Props {
 
 const { lang = "pt-br" } = Astro.props;
 const homePath = lang === "en" ? "/en/" : "/";
+const privacyPath = lang === "en" ? "/en/privacy/" : "/privacidade/";
 
 const content = {
   "pt-br": {
     ariaLabel: "Redes sociais",
     description: "Construindo experiências digitais com propósito.",
     tagline: "Projetado e desenvolvido com cuidado.",
+    privacy: "Privacidade",
+    cookies: "Preferências de cookies",
   },
   en: {
     ariaLabel: "Social media",
     description: "Building digital experiences with purpose.",
     tagline: "Designed and developed with care.",
+    privacy: "Privacy",
+    cookies: "Cookie preferences",
   },
 }[lang];
 
@@ -78,6 +83,10 @@ const emailUrl = contact.email ? `mailto:${contact.email}` : undefined;
 
     <div class="flex flex-col justify-between gap-3 border-t border-border pt-5 font-mono text-[10px] text-muted sm:flex-row">
       <span>© {new Date().getFullYear()} Marcos Reis</span>
+      <span class="flex flex-wrap gap-x-4 gap-y-2">
+        <a href={privacyPath} class="underline underline-offset-4">{content.privacy}</a>
+        <button type="button" class="cursor-pointer underline underline-offset-4" data-consent-open>{content.cookies}</button>
+      </span>
       <span>{content.tagline}</span>
     </div>
   </Container>

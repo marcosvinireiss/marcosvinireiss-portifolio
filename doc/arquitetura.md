@@ -48,6 +48,9 @@ Em serviços, as três peças são comparações com divisória (`Compare.astro`
 - Ícone da aba: `branding.favicon`.
 - Ícone de tela inicial: `public/icons/` e `public/site.webmanifest`, gerados a partir do favicon. Regerar quando o logo mudar.
 - Sitemap pela integração `@astrojs/sitemap`; `robots.txt` em `src/pages/robots.txt.ts`.
-- Analytics: Vercel Analytics; identificadores opcionais em `analytics`, nas configurações.
+- Analytics: Vercel Analytics sempre; GTM (`gtmId`), Clarity (`clarityId`) e Meta Pixel (`metaPixelId`) em `analytics`, nas configurações.
+  - `components/analytics/Tracking.astro` mostra o aviso de cookies e só carrega essas ferramentas depois do aceite, e só no domínio de `site` (localhost e prévias não enviam nada). O GA4 é configurado dentro do GTM.
+  - Eventos enviados ao `dataLayer`: `whatsapp_click`, `email_click`, `project_open`, `resume_open`, `language_switch` e `compare_use`, com o parâmetro `place` (`project_open` também leva `project`).
+  - Páginas de privacidade em `/privacidade/` e `/en/privacy/`; o rodapé reabre o aviso.
 
 Em credibilidade, a resposta aparece conforme a rolagem (`--reveal`) e a pergunta é riscada perto do fim da leitura. Celular e tablet usam `answerShort`.

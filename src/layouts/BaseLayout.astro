@@ -7,6 +7,7 @@ import Analytics from "@vercel/analytics/astro";
 
 import Header from "@/components/layout/Header.astro";
 import Footer from "@/components/layout/Footer.astro";
+import Tracking from "@/components/analytics/Tracking.astro";
 import SkipLink from "@/components/ui/SkipLink.astro";
 
 import type { Language } from "@/i18n/utils";
@@ -33,7 +34,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const { personal, contact, location, branding, seo, analytics } = siteSettings;
+const { personal, contact, location, branding, seo } = siteSettings;
 
 const pageTitle = title || seo.siteTitle;
 const pageDescription = description || seo.siteDescription;
@@ -136,16 +137,6 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
   "\\u003c",
 );
 
-const gaId = analytics.googleAnalyticsId?.trim();
-const pixelId = analytics.metaPixelId?.trim();
-
-const gaInit = gaId
-  ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(gaId)});`
-  : "";
-
-const pixelInit = pixelId
-  ? `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${JSON.stringify(pixelId)});fbq('track','PageView');`
-  : "";
 ---
 
 <!doctype html>
@@ -220,19 +211,6 @@ const pixelInit = pixelId
     )}
 
     <script type="application/ld+json" set:html={structuredDataJson} />
-
-    {gaId && (
-      <>
-        <script
-          is:inline
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-        ></script>
-        <script is:inline set:html={gaInit} />
-      </>
-    )}
-
-    {pixelId && <script is:inline set:html={pixelInit} />}
 
     <script is:inline>
       (() => {
@@ -333,6 +311,7 @@ const pixelInit = pixelId
   <body class="flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
     <SkipLink lang={lang} />
     <Analytics />
+    <Tracking lang={lang} />
 
     <Header lang={lang} alternateUrl={alternateUrl} />
 
