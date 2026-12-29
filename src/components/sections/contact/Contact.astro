@@ -1,6 +1,7 @@
 ---
 /* src/components/sections/contact/Contact.astro */
 
+import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 
@@ -129,7 +130,7 @@ const primaryHref = whatsappHref ?? emailHref;
                 "motion-reduce:transition-none",
               ]}
             >
-              ↗
+              <ArrowUpRight className="icon-inline" aria-hidden="true" />
             </span>
           </a>
 
@@ -174,7 +175,7 @@ const primaryHref = whatsappHref ?? emailHref;
                   aria-hidden="true"
                   class:list={["shrink-0 text-primary-text"]}
                 >
-                  ↗
+                  <ArrowUpRight className="icon-inline" aria-hidden="true" />
                 </span>
               </a>
 

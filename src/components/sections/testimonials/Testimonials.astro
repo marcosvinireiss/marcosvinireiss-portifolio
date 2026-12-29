@@ -1,6 +1,7 @@
 ---
 /* src/components/sections/testimonials/Testimonials.astro */
 
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import "./testimonials.css";
 
 import { getCollection } from "astro:content";
@@ -263,7 +264,7 @@ const hasMultiple = total > 1;
                       }
                     >
                       {copy.project}
-                      <span aria-hidden="true">↗</span>
+                      <ArrowUpRight className="icon-inline" aria-hidden="true" />
                     </a>
                   )}
 
@@ -283,7 +284,7 @@ const hasMultiple = total > 1;
                       rel="noopener noreferrer"
                     >
                       {copy.source}
-                      <span aria-hidden="true">↗</span>
+                      <ArrowUpRight className="icon-inline" aria-hidden="true" />
                     </a>
                   )}
                 </div>
@@ -334,7 +335,7 @@ const hasMultiple = total > 1;
               aria-controls="testimonials-reader"
               disabled
             >
-              <span aria-hidden="true">←</span>
+              <ArrowLeft className="icon-inline" aria-hidden="true" />
               {copy.previous}
             </button>
 
@@ -377,7 +378,7 @@ const hasMultiple = total > 1;
               aria-controls="testimonials-reader"
             >
               {copy.next}
-              <span aria-hidden="true">→</span>
+              <ArrowRight className="icon-inline" aria-hidden="true" />
             </button>
           </nav>
         </div>

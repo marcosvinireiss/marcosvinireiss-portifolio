@@ -3,6 +3,7 @@
 // Comparação "Hoje x depois" com divisória arrastável, sempre no tema claro.
 // O conteúdo de cada lado vem pelos slots "before" e "after".
 
+import { MoveHorizontal } from "lucide-react";
 import "./compare.css";
 
 import { getLangFromUrl } from "@/i18n/utils";
@@ -40,7 +41,7 @@ const copy = {
     <span class="cmp-tag cmp-tag--before">{copy.today}</span>
   </div>
 
-  <span class="cmp-divider" aria-hidden="true"><i>↔</i></span>
+  <span class="cmp-divider" aria-hidden="true"><i><MoveHorizontal className="icon-inline" aria-hidden="true" /></i></span>
   <input type="range" min="0" max="100" value="50" class="sr-only" aria-label={copy.range} />
 </div>
 

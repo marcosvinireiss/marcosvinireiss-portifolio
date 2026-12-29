@@ -1,6 +1,7 @@
 ---
 /* src/components/sections/credibility/Credibility.astro */
 
+import { ArrowUpRight } from "lucide-react";
 import "./credibility.css";
 
 import { getLangFromUrl } from "@/i18n/utils";
@@ -213,7 +214,7 @@ const bridgeLink = buildContactLink(copy.bridgeMessage);
                       ]}
                       aria-hidden="true"
                     >
-                      ↗
+                      <ArrowUpRight className="icon-inline" aria-hidden="true" />
                     </span>
                   </a>
 
@@ -284,7 +285,7 @@ const bridgeLink = buildContactLink(copy.bridgeMessage);
             ]}
             aria-hidden="true"
           >
-            ↗
+            <ArrowUpRight className="icon-inline" aria-hidden="true" />
           </span>
         </a>
       </div>

@@ -3,6 +3,7 @@
 // Peça de sites: o site antigo (Hoje) e o novo, no computador e no celular.
 // Abaixo de lg, só o celular. O site novo reaproveita Piece2Outside.
 
+import { ImageOff, TriangleAlert } from "lucide-react";
 import "@/styles/mock-theme.css";
 import "./sites-compare.css";
 
@@ -55,14 +56,14 @@ const copy = {
     {/* A mesma página nos dois: no celular ela só encolhe. */}
     {["browser", "phone"].map((device) => (
       <div class={`sw-device sw-${device}`}>
-        <div class="sw-bar"><em>⚠ {copy.insecure}</em> {copy.url}</div>
+        <div class="sw-bar"><em><TriangleAlert className="icon-inline" aria-hidden="true" /> {copy.insecure}</em> {copy.url}</div>
         <div class="sw-page">
           <p class="sw-title">{copy.title}</p>
           <p class="sw-building">{copy.building}</p>
           <p class="sw-menu">{copy.menu.map((item) => <u>{item}</u>)}</p>
           <div class="sw-content">
             <p>{copy.text}</p>
-            <span>✕ {copy.image}</span>
+            <span><ImageOff className="icon-inline" aria-hidden="true" /> {copy.image}</span>
           </div>
           <p>{copy.call}</p>
           <hr />

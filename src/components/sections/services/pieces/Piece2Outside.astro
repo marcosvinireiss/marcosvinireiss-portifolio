@@ -1,5 +1,6 @@
 ---
 // src/components/sections/services/pieces/Piece2Outside.astro
+import { ArrowRight, Check } from "lucide-react";
 import { getLangFromUrl } from "@/i18n/utils";
 import { Abs, Root, Txt, box, v, HAIR, type PieceProps } from "./kit";
 
@@ -296,7 +297,7 @@ const proofs = [
             color: v("panel"),
           }}
         >
-          {tr("Solicitar proposta →", "Request a quote →")}
+          {tr("Solicitar proposta", "Request a quote")}&nbsp;<ArrowRight className="icon-inline" aria-hidden="true" />
         </Abs>
         <Txt x={29.5} y={39.3} s={1.8} weight={500} c="soft">
           {tr("Ver projetos", "View work")}
@@ -358,7 +359,7 @@ const proofs = [
               {tr("SEO & Velocidade", "SEO & Speed")}
             </Txt>
             <Txt x={1.4} y={4.2} s={1.4} mono c="primary-text">
-              {tr("✓ 100% responsivo", "✓ 100% responsive")}
+              <Check className="icon-inline" aria-hidden="true" /> {tr("100% responsivo", "100% responsive")}
             </Txt>
           </Abs>
           <Abs
@@ -380,7 +381,7 @@ const proofs = [
           {tr("e painel simples para você editar quando quiser.", "and a simple panel to edit anytime.")}
         </Txt>
         <Txt x={40.5} y={70.8} s={1.65} mono weight={500} c="primary-text">
-          {tr("✓ Google PageSpeed 99+ ✓ Domínio & SSL", "✓ Google PageSpeed 99+ ✓ Domain & SSL")}
+          <Check className="icon-inline" aria-hidden="true" /> Google PageSpeed 99+ <Check className="icon-inline" aria-hidden="true" /> {tr("Domínio & SSL", "Domain & SSL")}
         </Txt>
       </div>
 

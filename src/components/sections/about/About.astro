@@ -1,6 +1,7 @@
 ---
 /* src/components/sections/about/About.astro */
 
+import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 
@@ -264,7 +265,7 @@ const professionalLinks = [
                         "motion-reduce:transition-none",
                       ]}
                     >
-                      ↗
+                      <ArrowUpRight className="icon-inline" aria-hidden="true" />
                     </span>
                   </a>
                 </li>

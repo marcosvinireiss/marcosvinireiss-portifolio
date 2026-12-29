@@ -5,9 +5,7 @@
 
 import "./apis-compare.css";
 
-import {
-  BellRing, Clock, Copy, CreditCard, Database, MessageCircle, Search, Send, ShoppingCart, User,
-} from "lucide-react";
+import { BellRing, Clock, Copy, CreditCard, Database, MessageCircle, Search, Send, ShoppingCart, User, X } from "lucide-react";
 
 import Compare from "./Compare.astro";
 import { getLangFromUrl } from "@/i18n/utils";
@@ -98,9 +96,9 @@ const sides = [
         </>
       ) : (
         <>
-          <span class="ax-break" style="left:50%; top:29%">✕</span>
-          <span class="ax-break" style="left:50%; top:47%">✕</span>
-          <span class="ax-break" style="left:38%; top:67%">✕</span>
+          <span class="ax-break" style="left:50%; top:29%"><X className="icon-inline" aria-hidden="true" /></span>
+          <span class="ax-break" style="left:50%; top:47%"><X className="icon-inline" aria-hidden="true" /></span>
+          <span class="ax-break" style="left:38%; top:67%"><X className="icon-inline" aria-hidden="true" /></span>
         </>
       )}
 

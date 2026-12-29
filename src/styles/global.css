@@ -249,3 +249,12 @@ summary {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Ícone Lucide no meio do texto: acompanha o tamanho e a cor da fonte. */
+.icon-inline {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}

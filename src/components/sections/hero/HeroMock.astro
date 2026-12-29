@@ -3,6 +3,7 @@
 // Site e painel genéricos, sempre no tema claro.
 // Telefone com o site à frente; atrás, o painel (computador) ou o site (abaixo de lg).
 
+import { Star, TrendingUp } from "lucide-react";
 import "./styles/product-mock.css";
 
 import { heroCopy } from "./i18n";
@@ -70,7 +71,7 @@ const funnel = [
               <p class="hx-headline">{site.headline}</p>
               <p class="hx-sub">{site.sub}</p>
               <span class="hx-button">{site.cta}</span>
-              <p class="hx-rating"><em>★★★★★</em> {site.rating}</p>
+              <p class="hx-rating"><em>{Array.from({ length: 5 }, () => <Star className="icon-inline" fill="currentColor" aria-hidden="true" />)}</em> {site.rating}</p>
             </div>
 
             <svg viewBox="0 0 120 120" class="hx-art">
@@ -161,12 +162,12 @@ const funnel = [
           <div>
             <span>{panel.revenueLabel}</span>
             <b>{panel.revenue}</b>
-            <em>▲ 18%</em>
+            <em><TrendingUp className="icon-inline" aria-hidden="true" /> 18%</em>
           </div>
           <div>
             <span>{panel.ordersLabel}</span>
             <b>{panel.orders}</b>
-            <em>▲ 12%</em>
+            <em><TrendingUp className="icon-inline" aria-hidden="true" /> 12%</em>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 ---
 // src/components/layout/Footer.astro
 
+import { ArrowUpRight } from "lucide-react";
 import { siteSettings } from "@/data/site-settings";
 import type { Language } from "@/i18n/utils";
 import Container from "../ui/Container.astro";
@@ -60,7 +61,7 @@ const emailUrl = contact.email ? `mailto:${contact.email}` : undefined;
             rel="noopener noreferrer"
             class="text-sm font-medium transition-colors hover:text-primary-text"
           >
-            {link.label} ↗
+            {link.label} <ArrowUpRight className="icon-inline" aria-hidden="true" />
           </a>
         ))}
 
@@ -69,7 +70,7 @@ const emailUrl = contact.email ? `mailto:${contact.email}` : undefined;
             href={emailUrl}
             class="text-sm font-medium transition-colors hover:text-primary-text"
           >
-            Email ↗
+            Email <ArrowUpRight className="icon-inline" aria-hidden="true" />
           </a>
         )}
       </nav>

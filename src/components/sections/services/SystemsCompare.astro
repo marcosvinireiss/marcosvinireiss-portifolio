@@ -3,6 +3,7 @@
 // Peça de sistemas: a divisória compara o "Hoje" com o quadro de pedidos.
 // Sempre no tema claro. Nomes e pedidos são ilustrativos.
 
+import { Check } from "lucide-react";
 import "./systems-compare.css";
 
 import Compare from "./Compare.astro";
@@ -85,7 +86,7 @@ const columns = [
                 <small>{card.detail}</small>
                 {"accept" in card && <span class="sx-button">{copy.accept}</span>}
                 {"progress" in card && <span class="sx-progress"><i style={`width:${card.progress}%`}></i></span>}
-                {"paid" in card && <em>✓ {copy.paid}</em>}
+                {"paid" in card && <em><Check className="icon-inline" aria-hidden="true" /> {copy.paid}</em>}
               </div>
             ))}
           </div>
